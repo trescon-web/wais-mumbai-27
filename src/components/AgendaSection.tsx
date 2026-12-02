@@ -22,6 +22,8 @@ export const AgendaSection: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgVideoRef = useRef<HTMLVideoElement>(null);
   const pointerStartX = useRef<number | null>(null);
   const total = TALKING_POINTS.length;
   const maxIndex = Math.max(0, total - visibleCount);
@@ -37,6 +39,28 @@ export const AgendaSection: React.FC = () => {
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
   }, [total]);
+
+  // Auto-pause background AI processor video when scrolled offscreen or under reduced motion
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = bgVideoRef.current;
+        if (!video) return;
+        if (entry.isIntersecting && !shouldReduceMotion) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [shouldReduceMotion]);
 
   const handleStep = useCallback(
     (direction: 'prev' | 'next') => {
@@ -75,6 +99,7 @@ export const AgendaSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="agenda"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -82,8 +107,33 @@ export const AgendaSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative overflow-hidden border-t border-[#E2E8F0] bg-white py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-t border-white/15 bg-[#0A2252] py-20 sm:py-24 lg:py-28"
     >
+      {/* Full-Bleed AI Silicon Processor Looping Video Background */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <video
+          key="agenda-ai-processor-bg"
+          ref={bgVideoRef}
+          autoPlay={!shouldReduceMotion}
+          loop
+          muted
+          playsInline
+          poster={assetUrl('/images/speakers-ai-processor-bg.jpg')}
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.64] brightness-[1.12] contrast-[1.06] saturate-[1.18]"
+        >
+          <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
+        </video>
+
+        {/* Soft Translucent Sapphire Veil — lets the blue & gold AI silicon glow shine clearly behind crisp white cards */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(10, 34, 82, 0.56) 0%, rgba(12, 44, 102, 0.42) 48%, rgba(8, 28, 70, 0.72) 100%)',
+          }}
+        />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Exact Approved Header */}
         <motion.div
@@ -94,11 +144,11 @@ export const AgendaSection: React.FC = () => {
           className="mb-10 sm:mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
-            <h2 className="type-h2 text-[#071224]">
+            <h2 className="type-h2 text-white">
               Five Talking Points.{' '}
-              <span className="text-[#D49B00]">Two Days.</span>
+              <span className="text-[#F4C542]">Two Days.</span>
             </h2>
-            <p className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-[#475569]">
+            <p className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-[#D8E7FA]">
               Workforce restructuring, operating-model change, and verified ROI run across all five.
             </p>
           </div>
@@ -107,7 +157,7 @@ export const AgendaSection: React.FC = () => {
             href={OFFICIAL_LINKS.agenda}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.22)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
           >
             <span>Explore the Agenda</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -142,7 +192,7 @@ export const AgendaSection: React.FC = () => {
                   style={{
                     flex: `0 0 calc((100% - ${(visibleCount - 1) * GAP_PX}px) / ${visibleCount})`,
                   }}
-                  className="group relative flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0091F0]/60 hover:shadow-[0_24px_56px_rgba(7,18,36,0.12)]"
+                  className="group relative flex flex-col overflow-hidden rounded-[10px] border border-white/25 bg-white shadow-[0_20px_54px_rgba(3,12,32,0.36)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F4C542] hover:shadow-[0_28px_68px_rgba(3,12,32,0.48)]"
                 >
                   {/* Clean Unmerged Top AI Visual with Crisp Gold Cut */}
                   <div className="pointer-events-none relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-[1/0.86] w-full shrink-0 overflow-hidden border-b-[2px] border-[#F4C542] bg-[#071224]">
@@ -180,7 +230,7 @@ export const AgendaSection: React.FC = () => {
               type="button"
               onClick={() => handleStep('prev')}
               aria-label="Previous talking point"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#06183D] active:scale-95"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -198,8 +248,8 @@ export const AgendaSection: React.FC = () => {
                     onClick={() => setCurrentIndex(idx)}
                     className={`h-2 rounded-full transition-all duration-300 ${
                       isCurrent
-                        ? 'w-9 bg-[#D49B00]'
-                        : 'w-2 bg-[#071224]/20 hover:bg-[#071224]/45'
+                        ? 'w-9 bg-[#F4C542]'
+                        : 'w-2 bg-white/30 hover:bg-white/60'
                     }`}
                   />
                 );
@@ -210,7 +260,7 @@ export const AgendaSection: React.FC = () => {
               type="button"
               onClick={() => handleStep('next')}
               aria-label="Next talking point"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#06183D] active:scale-95"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -219,7 +269,7 @@ export const AgendaSection: React.FC = () => {
               type="button"
               onClick={() => setIsAutoPlay((prev) => !prev)}
               aria-label={isAutoPlay ? 'Pause agenda slider' : 'Play agenda slider'}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#475569] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#D8E7FA] backdrop-blur-sm transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#06183D]"
             >
               {isAutoPlay ? (
                 <Pause className="h-4 w-4" aria-hidden="true" />
