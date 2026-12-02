@@ -10,7 +10,7 @@ export default defineConfig({
     port: 5175,
     strictPort: true,
     watch: {
-      ignored: ['**/public/**'],
+      ignored: ['**/public/videos/**'],
     },
   },
   build: {
