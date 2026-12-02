@@ -5,6 +5,7 @@ import { OFFICIAL_LINKS, PAST_SPEAKERS } from '../data/siteData';
 import { AnimatedVortex } from './AnimatedVortex';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
+import { assetUrl } from '../utils/assetUrl';
 
 type StageTier = 'mobile' | 'tablet' | 'laptop' | 'desktop';
 
@@ -39,8 +40,32 @@ export const SpeakersSection: React.FC = () => {
   );
 
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgVideoRef = useRef<HTMLVideoElement>(null);
   const pointerStartX = useRef<number | null>(null);
   const total = PAST_SPEAKERS.length;
+
+  // Pause background AI processor video when scrolled offscreen or under reduced motion
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = bgVideoRef.current;
+        if (!video) return;
+        if (entry.isIntersecting && !shouldReduceMotion) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [shouldReduceMotion]);
 
   useEffect(() => {
     const onResize = () => setTier(getStageTier(window.innerWidth));
@@ -130,6 +155,7 @@ export const SpeakersSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="speakers"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -137,16 +163,34 @@ export const SpeakersSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative overflow-hidden border-t border-[#1A4B9C]/50 py-20 sm:py-24 lg:py-28 text-white"
-      style={{
-        background:
-          'radial-gradient(85% 65% at 50% 18%, #0E4EA8 0%, #093275 48%, #061D4A 100%)',
-      }}
+      className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-20 sm:py-24 lg:py-28 text-white"
     >
-      {/* Subtle Digital Matrix Dot Texture + Brandbook Top-Right Vortex */}
+      {/* Full-Bleed AI Silicon Processor Background Video + Cobalt Glaze + Animated Brandbook Vortex */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <video
+          key="speakers-ai-processor-bg"
+          ref={bgVideoRef}
+          autoPlay={!shouldReduceMotion}
+          loop
+          muted
+          playsInline
+          poster={assetUrl('/images/speakers-ai-processor-bg.jpg')}
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.48] contrast-[1.08] saturate-[1.15]"
+        >
+          <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
+        </video>
+
+        {/* Royal Cobalt Sapphire Stage Glaze — preserves blue-and-gold AI silicon glow while keeping portraits & text razor crisp */}
         <div
-          className="absolute inset-0 opacity-[0.18]"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(85% 65% at 50% 18%, rgba(14, 78, 168, 0.62) 0%, rgba(9, 50, 117, 0.72) 52%, rgba(6, 29, 74, 0.88) 100%)',
+          }}
+        />
+
+        <div
+          className="absolute inset-0 opacity-[0.16]"
           style={{
             backgroundImage:
               'radial-gradient(circle, rgba(165, 224, 255, 0.55) 1px, transparent 1px)',
@@ -159,7 +203,7 @@ export const SpeakersSection: React.FC = () => {
         <AnimatedVortex
           theme="dark"
           speed={1.75}
-          className="ml-auto w-[86%] sm:w-[72%] lg:w-[60%] max-w-[920px] translate-x-[6%] -translate-y-[6%]"
+          className="relative ml-auto w-[86%] sm:w-[72%] lg:w-[60%] max-w-[920px] translate-x-[6%] -translate-y-[6%]"
         />
 
         {/* Soft bottom radial stage floor illumination */}
@@ -167,7 +211,7 @@ export const SpeakersSection: React.FC = () => {
           className="absolute inset-x-0 bottom-0 h-56"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6, 29, 74, 0) 0%, rgba(4, 18, 48, 0.72) 100%)',
+              'linear-gradient(180deg, rgba(6, 29, 74, 0) 0%, rgba(4, 18, 48, 0.78) 100%)',
           }}
         />
       </div>
