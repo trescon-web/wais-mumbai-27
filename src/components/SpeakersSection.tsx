@@ -163,9 +163,9 @@ export const SpeakersSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative overflow-hidden border-t border-[#3B9BFF]/35 bg-[#1565C8] py-20 sm:py-24 lg:py-28 text-white"
+      className="relative overflow-hidden border-t border-[#2E7CE0]/40 bg-[#1560C4] py-20 sm:py-24 lg:py-28 text-white"
     >
-      {/* Full-Bleed AI Silicon Processor Background Video + Bright Royal Azure Glaze + Animated Brandbook Vortex */}
+      {/* Full-Bleed Lighter AI Silicon Processor Background Video + Luminous Royal-Blue Glaze + Animated Brandbook Vortex */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <video
           key="speakers-ai-processor-bg"
@@ -175,25 +175,25 @@ export const SpeakersSection: React.FC = () => {
           muted
           playsInline
           poster={assetUrl('/images/speakers-ai-processor-bg.jpg')}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.36] brightness-[1.32] contrast-[1.06] saturate-[1.15]"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.42] brightness-[1.45] contrast-[0.96] saturate-[1.08] mix-blend-screen"
         >
           <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
         </video>
 
-        {/* Luminous Royal Azure Stage Glaze — brighter, airy royal blue keeping AI silicon depth + white/gold text razor crisp */}
+        {/* Bright Luminous Royal Cobalt Stage Glaze */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(88% 72% at 50% 16%, rgba(44, 152, 248, 0.58) 0%, rgba(22, 106, 208, 0.68) 54%, rgba(14, 72, 160, 0.78) 100%)',
+              'radial-gradient(88% 70% at 50% 20%, rgba(42, 144, 248, 0.32) 0%, rgba(21, 96, 196, 0.42) 55%, rgba(13, 68, 152, 0.58) 100%)',
           }}
         />
 
         <div
-          className="absolute inset-0 opacity-[0.20]"
+          className="absolute inset-0 opacity-[0.18]"
           style={{
             backgroundImage:
-              'radial-gradient(circle, rgba(224, 244, 255, 0.7) 1px, transparent 1px)',
+              'radial-gradient(circle, rgba(200, 236, 255, 0.65) 1px, transparent 1px)',
             backgroundSize: '26px 26px',
             maskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
             WebkitMaskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
@@ -206,12 +206,12 @@ export const SpeakersSection: React.FC = () => {
           className="relative ml-auto w-[86%] sm:w-[72%] lg:w-[60%] max-w-[920px] translate-x-[6%] -translate-y-[6%]"
         />
 
-        {/* Soft bottom radial stage floor illumination */}
+        {/* Soft bottom radial stage floor tint (keeps captions crisp without darkening the stage) */}
         <div
-          className="absolute inset-x-0 bottom-0 h-48"
+          className="absolute inset-x-0 bottom-0 h-52"
           style={{
             background:
-              'linear-gradient(180deg, rgba(14, 72, 160, 0) 0%, rgba(11, 56, 132, 0.48) 100%)',
+              'linear-gradient(180deg, rgba(13, 68, 152, 0) 0%, rgba(11, 56, 130, 0.42) 100%)',
           }}
         />
       </div>
@@ -223,7 +223,7 @@ export const SpeakersSection: React.FC = () => {
             Past Series{' '}
             <span className="text-[#F4C542]">Speakers</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[58ch] text-[15px] sm:text-[16px] leading-relaxed text-[#E6F3FF]">
+          <p className="mx-auto mt-3 max-w-[58ch] text-[15px] sm:text-[16px] leading-relaxed text-[#CDE1FA]">
             Senior government directors, bank managing directors, CIOs, CTOs, and enterprise AI leaders who have anchored World AI Show stages across India.
           </p>
 
