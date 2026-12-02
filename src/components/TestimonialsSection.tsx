@@ -9,7 +9,7 @@ import {
 } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { ScrollReveal } from './ScrollReveal';
-import { assetUrl } from '../utils/assetUrl';
+import { TestimonialsAiBackground } from './TestimonialsAiBackground';
 
 const PARTNER_MONOGRAMS: Record<string, string> = {
   microsoft: 'MS',
@@ -36,33 +36,9 @@ export const TestimonialsSection: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const bgVideoRef = useRef<HTMLVideoElement>(null);
   const pointerStartX = useRef<number | null>(null);
   const activeLogos = logoWallTab === 'sponsors' ? PAST_SPONSORS : GOVERNMENTS_AND_ASSOCIATIONS;
   const total = TESTIMONIALS.length;
-
-  // Pause testimonials ambient background video when scrolled out of view
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const video = bgVideoRef.current;
-        if (!video) return;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.1) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: [0, 0.1, 0.3] }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
 
   const handleStep = useCallback(
     (direction: 'prev' | 'next') => {
@@ -105,28 +81,17 @@ export const TestimonialsSection: React.FC = () => {
 
   return (
     <section
-      ref={sectionRef}
       id="testimonials"
       className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-20 sm:py-24 lg:py-28"
     >
-      {/* Full-Bleed Animated Motion Video Background — Luminous Flowing Azure Silk Currents */}
+      {/* Bespoke 60fps Light-Mode AI Neural Constellation & Silicon Circuit Bus Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <video
-          key="testimonials-azure-waves"
-          ref={bgVideoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="h-full w-full object-cover object-center opacity-[0.30] brightness-[1.22] saturate-[0.82]"
-        >
-          <source src={assetUrl('/videos/testimonials-azure-waves.mp4')} type="video/mp4" />
-        </video>
+        <TestimonialsAiBackground />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(235, 246, 254, 0.72) 0%, rgba(235, 246, 254, 0.34) 38%, rgba(235, 246, 254, 0.30) 64%, rgba(235, 246, 254, 0.76) 100%)',
+              'linear-gradient(180deg, rgba(235, 246, 254, 0.45) 0%, rgba(235, 246, 254, 0.04) 22%, rgba(235, 246, 254, 0.04) 78%, rgba(235, 246, 254, 0.48) 100%)',
           }}
         />
       </div>
