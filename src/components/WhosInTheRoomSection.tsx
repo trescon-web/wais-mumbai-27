@@ -53,7 +53,7 @@ export const WhosInTheRoomSection: React.FC = () => {
   return (
     <section
       id="networking"
-      className="relative border-t border-[#D8E2EE] bg-[#F6F8FC] py-20 sm:py-24 lg:py-28"
+      className="relative border-t border-[#E2E8F0] bg-white py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Header Row */}
@@ -154,11 +154,11 @@ export const WhosInTheRoomSection: React.FC = () => {
           <div className="relative space-y-3.5 overflow-hidden py-1">
             {/* Soft Left & Right Edge Fades */}
             <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20 bg-gradient-to-r from-[#F6F8FC] via-[#F6F8FC]/80 to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20 bg-gradient-to-r from-white via-white/80 to-transparent"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20 bg-gradient-to-l from-[#F6F8FC] via-[#F6F8FC]/80 to-transparent"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20 bg-gradient-to-l from-white via-white/80 to-transparent"
               aria-hidden="true"
             />
 
@@ -248,7 +248,7 @@ export const WhosInTheRoomSection: React.FC = () => {
               href={OFFICIAL_LINKS.standards}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center rounded-[4px] border border-[#BCCBDF] bg-[#F6F8FC] px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:border-[#0052A8] hover:text-[#0052A8]"
+              className="inline-flex h-10 items-center rounded-[4px] border border-[#BCCBDF] bg-white px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:border-[#0052A8] hover:text-[#0052A8]"
             >
               Commercial Standards
             </a>
