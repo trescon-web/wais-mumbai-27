@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
+import { assetUrl } from '../utils/assetUrl';
 
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -95,10 +96,10 @@ export const HeroSection: React.FC = () => {
             loop
             muted
             playsInline
-            poster="/images/mumbai-stage-cinema.jpg"
+            poster={assetUrl('/images/mumbai-stage-cinema.jpg')}
             className="hero-video-grade h-full w-full object-cover object-center"
           >
-            <source src="/videos/wais-mumbai-hero-banner.mp4" type="video/mp4" />
+            <source src={assetUrl('/videos/wais-mumbai-hero-banner.mp4')} type="video/mp4" />
             <source
               src="https://worldaishow.com/mumbai/enterprise/videos/wais-mumbai-hero-banner.mp4"
               type="video/mp4"

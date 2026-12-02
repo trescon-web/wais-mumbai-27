@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface SmartImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
   src: string;
@@ -40,7 +41,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
 
   return (
     <img
-      src={stage === 'local' ? src : fallbackSrc}
+      src={stage === 'local' ? assetUrl(src) : fallbackSrc}
       alt={alt}
       className={className}
       onError={handleError}

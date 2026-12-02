@@ -8,6 +8,7 @@ import {
   TESTIMONIALS,
 } from '../data/siteData';
 import { SmartImage } from './SmartImage';
+import { assetUrl } from '../utils/assetUrl';
 
 const PARTNER_MONOGRAMS: Record<string, string> = {
   microsoft: 'MS',
@@ -118,7 +119,7 @@ export const TestimonialsSection: React.FC = () => {
           playsInline
           className="h-full w-full object-cover object-center opacity-[0.30] brightness-[1.22] saturate-[0.82]"
         >
-          <source src="/videos/testimonials-azure-waves.mp4" type="video/mp4" />
+          <source src={assetUrl('/videos/testimonials-azure-waves.mp4')} type="video/mp4" />
         </video>
         <div
           className="absolute inset-0"

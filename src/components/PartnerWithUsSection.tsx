@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, STRATEGIC_MEDIA_PARTNERS } from '../data/siteData';
 import { AnimatedVortex } from './AnimatedVortex';
 import { SmartImage } from './SmartImage';
+import { assetUrl } from '../utils/assetUrl';
 
 const MEDIA_DELIVERABLES = [
   'Accredited access to main-stage keynotes & closed executive briefings',
@@ -72,7 +73,7 @@ export const PartnerWithUsSection: React.FC = () => {
           <article className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]">
             <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2px] border-[#F4C542] bg-[#0B1220]">
               <img
-                src="/images/media-partner-on-air.png"
+                src={assetUrl('/images/media-partner-on-air.png')}
                 alt="Live On Air executive media partner interview studio"
                 loading="lazy"
                 className="h-full w-full scale-[1.04] object-cover object-[50%_24%] transition-transform duration-700 ease-out group-hover:scale-[1.09]"
@@ -133,7 +134,7 @@ export const PartnerWithUsSection: React.FC = () => {
           <article className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]">
             <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2px] border-[#F4C542] bg-[#0B1220]">
               <img
-                src="/images/association-partner-dialogue.jpg?v=3"
+                src={assetUrl('/images/association-partner-dialogue.jpg?v=3')}
                 alt="Senior association and enterprise leaders conversing at World AI Show"
                 loading="lazy"
                 className="h-full w-full object-cover object-[50%_22%] transition-transform duration-700 ease-out group-hover:scale-[1.05]"

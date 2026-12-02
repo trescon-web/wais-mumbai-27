@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { SITE_META } from '../data/siteData';
+import { assetUrl } from '../utils/assetUrl';
 
 export const AftermovieSection: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -134,7 +135,7 @@ export const AftermovieSection: React.FC = () => {
                 className="group relative block h-full w-full text-left"
               >
                 <motion.img
-                  src="/images/mumbai-stage-cinema.jpg"
+                  src={assetUrl('/images/mumbai-stage-cinema.jpg')}
                   alt="World AI Show India Edition Event Aftermovie"
                   width={1408}
                   height={768}

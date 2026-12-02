@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, TALKING_POINTS } from '../data/siteData';
+import { assetUrl } from '../utils/assetUrl';
 
 interface NeuralNode {
   x: number;
@@ -352,7 +353,7 @@ export const AgendaSection: React.FC = () => {
                 {/* Cropped Top Showcase Visual (Trims Lower Empty Space So Copy Sits Tightly Below) */}
                 <div className="pointer-events-none relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-[1/0.94] w-full shrink-0 overflow-hidden">
                   <img
-                    src={pillar.image}
+                    src={assetUrl(pillar.image)}
                     alt={pillar.title}
                     loading="lazy"
                     className="h-full w-full object-cover object-[50%_18%] lg:object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
