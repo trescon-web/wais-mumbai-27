@@ -10,6 +10,7 @@ import {
 import { SmartImage } from './SmartImage';
 import { ScrollReveal } from './ScrollReveal';
 import { TestimonialsAiBackground } from './TestimonialsAiBackground';
+import { assetUrl } from '../utils/assetUrl';
 
 const PARTNER_MONOGRAMS: Record<string, string> = {
   microsoft: 'MS',
@@ -84,14 +85,22 @@ export const TestimonialsSection: React.FC = () => {
       id="testimonials"
       className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-20 sm:py-24 lg:py-28"
     >
-      {/* Bespoke 60fps Light-Mode AI Neural Constellation & Silicon Circuit Bus Background */}
+      {/* Rich Light-Mode 3D Sculpted AI Quantum Processor & Synaptic Ring Backdrop + Live AI Pulse Overlay */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <TestimonialsAiBackground />
+        <img
+          src={assetUrl('/images/testimonials-ai-bg.jpg')}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.88] saturate-[1.05]"
+        />
+        <div className="absolute inset-0 opacity-[0.55]">
+          <TestimonialsAiBackground />
+        </div>
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(235, 246, 254, 0.45) 0%, rgba(235, 246, 254, 0.04) 22%, rgba(235, 246, 254, 0.04) 78%, rgba(235, 246, 254, 0.48) 100%)',
+              'linear-gradient(180deg, rgba(235, 246, 254, 0.42) 0%, rgba(235, 246, 254, 0.06) 18%, rgba(235, 246, 254, 0.06) 82%, rgba(235, 246, 254, 0.46) 100%)',
           }}
         />
       </div>
