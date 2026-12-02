@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import { OFFICIAL_LINKS, PAST_SPEAKERS } from '../data/siteData';
 import { AnimatedVortex } from './AnimatedVortex';
+import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 
 type StageTier = 'mobile' | 'tablet' | 'laptop' | 'desktop';
@@ -173,7 +174,7 @@ export const SpeakersSection: React.FC = () => {
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-10">
         {/* Centered Executive Stage Header */}
-        <div className="mx-auto max-w-[740px] text-center">
+        <ScrollReveal y={28} className="mx-auto max-w-[740px] text-center">
           <h2 className="type-h2 text-white">
             Past Series{' '}
             <span className="text-[#F4C542]">Speakers</span>
@@ -193,17 +194,18 @@ export const SpeakersSection: React.FC = () => {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </ScrollReveal>
 
-        {/* Stepped Arched Keynote Lineup Stage */}
-        <div
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Past Series Speakers"
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          className="mt-12 sm:mt-14 select-none cursor-grab active:cursor-grabbing"
-        >
+        {/* Stepped Keynote Lineup Stage */}
+        <ScrollReveal y={36} scale={0.97} duration={0.68} delay={0.1}>
+          <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Past Series Speakers"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            className="mt-12 sm:mt-14 select-none cursor-grab active:cursor-grabbing"
+          >
           <div className="flex items-end justify-center gap-2.5 sm:gap-4 lg:gap-3 2xl:gap-3.5">
             {offsets.map((rel) => {
               const idx = (activeIndex + rel + total) % total;
@@ -291,7 +293,7 @@ export const SpeakersSection: React.FC = () => {
             })}
           </div>
 
-          {/* Mobile Active Speaker Caption (Clean, Uncramped Below the 3-Arch Trio) */}
+          {/* Mobile Active Speaker Caption (Clean, Uncramped Below the 3-Card Trio) */}
           {tier === 'mobile' && (
             <div className="mx-auto mt-5 max-w-[300px] text-center">
               <div className="font-company text-[12.5px] font-bold uppercase leading-none tracking-[0.07em] text-[#F4C542]">
@@ -305,10 +307,11 @@ export const SpeakersSection: React.FC = () => {
               </p>
             </div>
           )}
-        </div>
+          </div>
+        </ScrollReveal>
 
         {/* Centered Navigation Controls & Expanding Gold Indicators */}
-        <div className="mt-9 sm:mt-11 flex flex-wrap items-center justify-center gap-3.5">
+        <ScrollReveal y={18} delay={0.18} className="mt-9 sm:mt-11 flex flex-wrap items-center justify-center gap-3.5">
           <button
             type="button"
             onClick={() => handleStep('prev')}
@@ -360,7 +363,7 @@ export const SpeakersSection: React.FC = () => {
               <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
             )}
           </button>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

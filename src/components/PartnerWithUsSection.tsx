@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, STRATEGIC_MEDIA_PARTNERS } from '../data/siteData';
 import { AnimatedVortex } from './AnimatedVortex';
+import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -38,10 +39,10 @@ export const PartnerWithUsSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Editorial Header Row */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
@@ -70,7 +71,13 @@ export const PartnerWithUsSection: React.FC = () => {
         {/* Matching Light Editorial Two-Tile Split */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
           {/* Tile 1: Media Partner (Clean Unmerged Photo Cut + Light Editorial Card) */}
-          <article className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]">
+          <motion.article
+            initial={{ opacity: 0, y: 34, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]"
+          >
             <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2px] border-[#F4C542] bg-[#0B1220]">
               <img
                 src={assetUrl('/images/media-partner-on-air.png')}
@@ -128,10 +135,16 @@ export const PartnerWithUsSection: React.FC = () => {
                 </a>
               </div>
             </div>
-          </article>
+          </motion.article>
 
           {/* Tile 2: Association Partner (Clean Unmerged Photo Cut + Light Editorial Card) */}
-          <article className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]">
+          <motion.article
+            initial={{ opacity: 0, y: 34, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.62, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="group flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white text-[#071224] shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0091F0]/55 hover:shadow-[0_22px_54px_rgba(7,18,36,0.10)]"
+          >
             <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b-[2px] border-[#F4C542] bg-[#0B1220]">
               <img
                 src={assetUrl('/images/association-partner-dialogue.jpg?v=3')}
@@ -189,11 +202,11 @@ export const PartnerWithUsSection: React.FC = () => {
                 </a>
               </div>
             </div>
-          </article>
+          </motion.article>
         </div>
 
         {/* Clean Strategic & Media Partners Strip */}
-        <div className="mt-14">
+        <ScrollReveal y={26} delay={0.08} className="mt-14">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#0B1220]">
               Strategic &amp; Media Partners
@@ -204,9 +217,13 @@ export const PartnerWithUsSection: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
-            {STRATEGIC_MEDIA_PARTNERS.map((partner) => (
-              <div
+            {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => (
+              <motion.div
                 key={partner.name}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.48, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 className="group flex min-h-[108px] flex-col items-center justify-between overflow-hidden bg-white px-4 py-3.5 text-center transition-colors hover:bg-[#FAFBFD]"
               >
                 <div className="flex flex-1 items-center justify-center w-full">
@@ -222,10 +239,10 @@ export const PartnerWithUsSection: React.FC = () => {
                 <span className="mt-2 line-clamp-2 text-[11px] font-medium leading-tight text-[#526075]">
                   {partner.name}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

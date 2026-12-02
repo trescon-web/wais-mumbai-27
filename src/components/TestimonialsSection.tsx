@@ -8,6 +8,7 @@ import {
   TESTIMONIALS,
 } from '../data/siteData';
 import { SmartImage } from './SmartImage';
+import { ScrollReveal } from './ScrollReveal';
 import { assetUrl } from '../utils/assetUrl';
 
 const PARTNER_MONOGRAMS: Record<string, string> = {
@@ -132,7 +133,10 @@ export const TestimonialsSection: React.FC = () => {
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Section Header + CTA */}
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <ScrollReveal
+          y={26}
+          className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
           <div>
             <h2 className="type-h2 text-[#071224]">Testimonials</h2>
             <p className="mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#3D4F69]">
@@ -149,10 +153,16 @@ export const TestimonialsSection: React.FC = () => {
             <span>Book Tickets</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
-        </div>
+        </ScrollReveal>
 
         {/* ================= PART 1: LOGO WALL OF PAST SERIES PARTNERS & SPONSORS ================= */}
-        <div className="mb-14 rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md">
+        <ScrollReveal
+          y={32}
+          scale={0.985}
+          duration={0.65}
+          delay={0.06}
+          className="mb-14 rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
+        >
           <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-lg sm:text-xl font-semibold text-[#071224]">
@@ -226,7 +236,7 @@ export const TestimonialsSection: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* ================= PART 2: 3D DEPTH COVERFLOW PARTNER TESTIMONIALS ================= */}
         <div
@@ -238,22 +248,23 @@ export const TestimonialsSection: React.FC = () => {
           }}
         >
           {/* Centered Main-Style Heading */}
-          <div className="mb-8 text-center">
+          <ScrollReveal y={24} className="mb-8 text-center">
             <h3 className="type-h2 text-[#071224]">
               What our{' '}
               <span className="text-[#D49B00]">partners say</span>
             </h3>
-          </div>
+          </ScrollReveal>
 
           {/* 3D Depth Coverflow Stage */}
-          <div
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Partner testimonials"
-            onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
-            className="relative mx-auto flex min-h-[455px] sm:min-h-[450px] max-w-[980px] select-none items-center justify-center py-4 sm:py-6 cursor-grab active:cursor-grabbing"
-          >
+          <ScrollReveal y={34} scale={0.96} duration={0.68} delay={0.08}>
+            <div
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Partner testimonials"
+              onPointerDown={onPointerDown}
+              onPointerUp={onPointerUp}
+              className="relative mx-auto flex min-h-[455px] sm:min-h-[450px] max-w-[980px] select-none items-center justify-center py-4 sm:py-6 cursor-grab active:cursor-grabbing"
+            >
             {/* Cards Stack */}
             {TESTIMONIALS.map((item, idx) => {
               const slot = getSlot(idx);
@@ -494,6 +505,7 @@ export const TestimonialsSection: React.FC = () => {
               )}
             </button>
           </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'fr
 import { Play } from 'lucide-react';
 import { SITE_META } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
+import { ScrollReveal } from './ScrollReveal';
 
 export const AftermovieSection: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -88,7 +89,7 @@ export const AftermovieSection: React.FC = () => {
     >
       {/* Editorial Header — Center Aligned Above Video Stage */}
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        <div className="mb-8 sm:mb-10 text-center">
+        <ScrollReveal y={26} className="mb-8 sm:mb-10 text-center">
           <h2 className="type-h2 text-[#071224]">
             Highlights &amp;{' '}
             <span className="text-[#D49B00]">Event Aftermovie</span>
@@ -96,7 +97,7 @@ export const AftermovieSection: React.FC = () => {
           <p className="mx-auto mt-2.5 max-w-[54ch] text-[15.5px] leading-relaxed text-[#475569]">
             Step inside the World AI Show India stage — direct voices from enterprise executives, speakers, and global technology partners.
           </p>
-        </div>
+        </ScrollReveal>
       </div>
 
       {/* Apple-Style Scroll-Expanding Full-Width Cinema Viewport (capped at 76svh height so it never overflows vertically) */}

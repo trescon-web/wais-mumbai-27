@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion';
+import { ScrollProgressBar } from './components/ScrollReveal';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SeriesHighlightsSection } from './components/SeriesHighlightsSection';
@@ -17,6 +18,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#030814] text-[#071224]">
+        {/* Subtle Global Top Scroll Progress Rail */}
+        <ScrollProgressBar />
+
         {/* 1. Nav (sticky) */}
         <Navbar />
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { REACH_METRICS, SERIES_HIGHLIGHTS } from '../data/siteData';
+import { AnimatedCounter, EXECUTIVE_EASE, REVEAL_VIEWPORT, ScrollReveal } from './ScrollReveal';
 
 type MetricsTab = 'highlights' | 'reach';
 
@@ -46,7 +47,10 @@ export const SeriesHighlightsSection: React.FC = () => {
 
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Compact Header + Segmented Tab Switcher */}
-        <div className="mb-7 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <ScrollReveal
+          y={24}
+          className="mb-7 flex flex-col justify-between gap-5 lg:flex-row lg:items-end"
+        >
           <div>
             <h2 className="type-h2 text-[#071224]">
               {current.headingLead}{' '}
@@ -95,44 +99,56 @@ export const SeriesHighlightsSection: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Compact Unboxed 5-Column Typographic Ledger (Zero-Glitch Dividers Across Mobile/Tablet/Desktop) */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            id={`metrics-panel-${activeTab}`}
-            role="tabpanel"
-            aria-labelledby={`metrics-tab-${activeTab}`}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-px border-y border-[#E2E8F0] bg-[#E2E8F0]"
-          >
-            {current.metrics.map((item, idx) => {
-              const spanClass =
-                idx === 0
-                  ? 'col-span-2 sm:col-span-2 lg:col-span-1'
-                  : idx < 3
-                    ? 'col-span-1 sm:col-span-2 lg:col-span-1'
-                    : 'col-span-1 sm:col-span-3 lg:col-span-1';
+        <ScrollReveal y={26} delay={0.08}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              id={`metrics-panel-${activeTab}`}
+              role="tabpanel"
+              aria-labelledby={`metrics-tab-${activeTab}`}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: EXECUTIVE_EASE }}
+              className="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-px border-y border-[#E2E8F0] bg-[#E2E8F0]"
+            >
+              {current.metrics.map((item, idx) => {
+                const spanClass =
+                  idx === 0
+                    ? 'col-span-2 sm:col-span-2 lg:col-span-1'
+                    : idx < 3
+                      ? 'col-span-1 sm:col-span-2 lg:col-span-1'
+                      : 'col-span-1 sm:col-span-3 lg:col-span-1';
 
-              return (
-                <div
-                  key={item.label}
-                  className={`${spanClass} group relative flex flex-col justify-center bg-white px-4 py-5 sm:px-6 sm:py-7 lg:first:pl-0 transition-colors hover:bg-[#FAFBFD]`}
-                >
-                  <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
-                  <div className="type-kpi text-[#071224]">{item.value}</div>
-                  <div className="mt-2 font-sans text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] text-[#475569]">
-                    {item.label}
-                  </div>
-                </div>
-              );
-            })}
-          </motion.div>
-        </AnimatePresence>
+                return (
+                  <motion.div
+                    key={item.label}
+                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={REVEAL_VIEWPORT}
+                    transition={{
+                      duration: 0.5,
+                      delay: idx * 0.06,
+                      ease: EXECUTIVE_EASE,
+                    }}
+                    className={`${spanClass} group relative flex flex-col justify-center bg-white px-4 py-5 sm:px-6 sm:py-7 lg:first:pl-0 transition-colors hover:bg-[#FAFBFD]`}
+                  >
+                    <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
+                    <div className="type-kpi text-[#071224]">
+                      <AnimatedCounter value={item.value} />
+                    </div>
+                    <div className="mt-2 font-sans text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] text-[#475569]">
+                      {item.label}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
+        </ScrollReveal>
       </div>
     </section>
   );

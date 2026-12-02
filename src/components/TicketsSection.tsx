@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, SITE_META } from '../data/siteData';
+import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 
 const PASS_DETAILS = [
@@ -19,7 +20,7 @@ export const TicketsSection: React.FC = () => {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left 4 Columns: Calm Human Editorial Context */}
-          <div className="lg:col-span-4">
+          <ScrollReveal y={28} className="lg:col-span-4">
             <h2 className="type-h2 text-white">Tickets</h2>
             <p className="mt-3 font-display text-[22px] sm:text-[24px] font-semibold leading-snug tracking-[-0.015em] text-[#F4C542]">
               Curated rooms, not open doors.
@@ -42,10 +43,10 @@ export const TicketsSection: React.FC = () => {
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right 8 Columns: Tactile Physical Conference Pass (Ivory Paper Stock + Perforated Gold Stub) */}
-          <div className="lg:col-span-8">
+          <ScrollReveal y={38} scale={0.96} duration={0.7} delay={0.1} className="lg:col-span-8">
             <div className="relative flex flex-col overflow-hidden rounded-[12px] shadow-[0_32px_80px_rgba(0,0,0,0.55)] md:flex-row">
               {/* Main Credential Body — Warm Ivory Editorial Print Stock */}
               <div className="relative flex-1 bg-[#FAF8F3] p-5 sm:p-8 xl:p-10 text-[#0B1220]">
@@ -176,7 +177,7 @@ export const TicketsSection: React.FC = () => {
                 </a>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

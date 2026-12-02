@@ -304,10 +304,10 @@ export const AgendaSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Exact Approved Header */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
@@ -344,10 +344,10 @@ export const AgendaSection: React.FC = () => {
             return (
               <motion.article
                 key={pillar.index}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 32, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className={`${tabletSpan} group relative flex flex-col overflow-hidden rounded-[8px] border border-white/14 bg-[#060A12]/90 backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F4C542] hover:shadow-[0_24px_54px_rgba(0,0,0,0.58)]`}
               >
                 {/* Cropped Top Showcase Visual (Trims Lower Empty Space So Copy Sits Tightly Below) */}

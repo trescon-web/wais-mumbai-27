@@ -58,10 +58,10 @@ export const WhosInTheRoomSection: React.FC = () => {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Header Row */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div>
@@ -94,10 +94,10 @@ export const WhosInTheRoomSection: React.FC = () => {
             return (
               <motion.article
                 key={profile.index}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.42, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 28, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.56, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="group flex flex-col justify-between bg-white p-6 transition-colors hover:bg-[#FAFBFD]"
               >
                 <div>
@@ -121,7 +121,13 @@ export const WhosInTheRoomSection: React.FC = () => {
         </div>
 
         {/* Approved 12 Priority Industries — Dual Counter-Scrolling Infinite Sliders */}
-        <div className="mt-12">
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.62, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12"
+        >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#071224]">
               PRIORITY INDUSTRIES REPRESENTED
@@ -224,10 +230,16 @@ export const WhosInTheRoomSection: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Bottom Sponsorship Callout Strip */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[4px] border border-[#D8E2EE] bg-white px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.56, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[4px] border border-[#D8E2EE] bg-white px-6 py-5 sm:flex-row sm:items-center sm:px-8"
+        >
           <p className="text-[14.5px] font-medium text-[#344660]">
             Position your enterprise solutions in front of all four buying-unit functions through standardized 30-min stage slots and 15-CXO closed boardrooms.
           </p>
@@ -250,7 +262,7 @@ export const WhosInTheRoomSection: React.FC = () => {
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

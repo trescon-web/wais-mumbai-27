@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { FAQ_ITEMS, OFFICIAL_LINKS } from '../data/siteData';
+import { EXECUTIVE_EASE, REVEAL_VIEWPORT, ScrollReveal } from './ScrollReveal';
 
 export const FaqSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
@@ -14,63 +15,65 @@ export const FaqSection: React.FC = () => {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Sticky Swiss Reading Room Left Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 lg:sticky lg:top-28 2xl:top-32 lg:self-start"
-          >
-            <h2 className="type-h2 text-[#071224]">
-              Frequently asked{' '}
-              <span className="text-[#D49B00]">
-                questions.
-              </span>
-            </h2>
-            <p className="mt-4 text-[15px] leading-[1.65] text-[#3D4F69]">
-              Key details on delegate qualification, the five content pillars, Mumbai 2027 scheduling, and sponsor commercial standards.
-            </p>
-
-            <div className="mt-7 rounded-[4px] border border-[#D8E2EE] bg-white p-5">
-              <span className="font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#0052A8]">
-                MUMBAI 2027 CONCIERGE
-              </span>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[#3D4F69]">
-                Need direct guidance on qualification, speaking slots, or commercial boardrooms?
+          <div className="lg:col-span-4 lg:sticky lg:top-28 2xl:top-32 lg:self-start">
+            <ScrollReveal y={26}>
+              <h2 className="type-h2 text-[#071224]">
+                Frequently asked{' '}
+                <span className="text-[#D49B00]">
+                  questions.
+                </span>
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.65] text-[#3D4F69]">
+                Key details on delegate qualification, the five content pillars, Mumbai 2027 scheduling, and sponsor commercial standards.
               </p>
-              <div className="mt-4 flex flex-col gap-2">
-                <a
-                  href={OFFICIAL_LINKS.delegate}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-between rounded-[3px] bg-[#F4C542] px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:bg-[#E7B62D]"
-                >
-                  <span>Check Delegate Qualification</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-                <a
-                  href={OFFICIAL_LINKS.standards}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-between rounded-[3px] border border-[#BCCBDF] bg-[#F6F8FC] px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:border-[#0052A8] hover:text-[#0052A8]"
-                >
-                  <span>Commercial Standards</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+
+              <div className="mt-7 rounded-[4px] border border-[#D8E2EE] bg-white p-5">
+                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#0052A8]">
+                  MUMBAI 2027 CONCIERGE
+                </span>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-[#3D4F69]">
+                  Need direct guidance on qualification, speaking slots, or commercial boardrooms?
+                </p>
+                <div className="mt-4 flex flex-col gap-2">
+                  <a
+                    href={OFFICIAL_LINKS.delegate}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-between rounded-[3px] bg-[#F4C542] px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:bg-[#E7B62D]"
+                  >
+                    <span>Check Delegate Qualification</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={OFFICIAL_LINKS.standards}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-between rounded-[3px] border border-[#BCCBDF] bg-[#F6F8FC] px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:border-[#0052A8] hover:text-[#0052A8]"
+                  >
+                    <span>Commercial Standards</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </ScrollReveal>
+          </div>
 
           {/* 7-Item Accessible Accordion */}
-          <div className="lg:col-span-8">
+          <ScrollReveal y={28} delay={0.08} className="lg:col-span-8">
             <div className="overflow-hidden rounded-[4px] border border-[#D8E2EE] bg-white divide-y divide-[#D8E2EE]">
-              {FAQ_ITEMS.map((item) => {
+              {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openId === item.id;
                 const buttonId = `faq-btn-${item.id}`;
                 const panelId = `faq-panel-${item.id}`;
 
                 return (
-                  <div key={item.id}>
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={REVEAL_VIEWPORT}
+                    transition={{ duration: 0.45, delay: idx * 0.045, ease: EXECUTIVE_EASE }}
+                  >
                     <h3>
                       <button
                         id={buttonId}
@@ -111,11 +114,11 @@ export const FaqSection: React.FC = () => {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

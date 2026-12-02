@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { SITE_META } from '../data/siteData';
+import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
 
 export const OrganizerSection: React.FC = () => {
@@ -11,7 +12,10 @@ export const OrganizerSection: React.FC = () => {
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col items-start border-b border-white/12 pb-7 lg:col-span-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
+          <ScrollReveal
+            y={26}
+            className="flex flex-col items-start border-b border-white/12 pb-7 lg:col-span-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10"
+          >
             <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#A8BEDB]">
               ORGANISED BY
             </span>
@@ -32,9 +36,9 @@ export const OrganizerSection: React.FC = () => {
               <span className="h-1 w-1 rounded-full bg-[#F4C542]" aria-hidden="true" />
               <span>52K+ CXOS</span>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-8">
+          <ScrollReveal y={26} delay={0.1} className="lg:col-span-8">
             <h2 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-white">
               Organised by Trescon
             </h2>
@@ -62,7 +66,7 @@ export const OrganizerSection: React.FC = () => {
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
