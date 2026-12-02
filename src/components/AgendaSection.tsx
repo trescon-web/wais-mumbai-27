@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, TALKING_POINTS } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
@@ -23,6 +23,19 @@ export const AgendaSection: React.FC = () => {
     active: false,
   });
   const shouldReduceMotion = useReducedMotion();
+
+  // Continuous scroll-linked parallax elevation for the AI robot centerpiece
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.5,
+  });
+  const robotParallaxY = useTransform(smoothScroll, [0, 0.55, 1], [46, 0, -24]);
+  const robotParallaxScale = useTransform(smoothScroll, [0, 0.5, 1], [0.94, 1.02, 1.04]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -304,34 +317,99 @@ export const AgendaSection: React.FC = () => {
 
       {/* ================= FOREGROUND CONTENT ================= */}
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        {/* Exact Approved Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
-        >
-          <div>
+        {/* Editorial Split Header + On-Scroll Sculpted AI Robot Showcase */}
+        <div className="mb-10 sm:mb-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left: Exact Approved Headline, Subtitle & CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
+          >
             <h2 className="type-h2 text-[#071224]">
               Five Talking Points.{' '}
               <span className="text-[#D49B00]">Two Days.</span>
             </h2>
-            <p className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-[#475569]">
+            <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-[#475569]">
               Workforce restructuring, operating-model change, and verified ROI run across all five.
             </p>
-          </div>
 
-          <a
-            href={OFFICIAL_LINKS.agenda}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.22)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
-          >
-            <span>Explore the Agenda</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
-        </motion.div>
+            <div className="mt-6">
+              <a
+                href={OFFICIAL_LINKS.agenda}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.22)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+              >
+                <span>Explore the Agenda</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right: Sculptural Enterprise AI Humanoid Robot with Scroll-Triggered Appearance + Parallax */}
+          <div className="relative flex justify-center lg:col-span-5 lg:justify-end">
+            <motion.div
+              style={
+                shouldReduceMotion
+                  ? undefined
+                  : { y: robotParallaxY, scale: robotParallaxScale }
+              }
+              className="relative flex items-center justify-center will-change-transform"
+            >
+              {/* Expanding Luminous Cyan & Gold Orbital Halo Behind the Robot */}
+              <motion.div
+                aria-hidden="true"
+                initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.68 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute h-[210px] w-[210px] sm:h-[250px] sm:w-[250px] lg:h-[268px] lg:w-[268px] rounded-full border border-[#0091F0]/22"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(0, 145, 240, 0.14) 0%, rgba(244, 197, 66, 0.10) 48%, rgba(255, 255, 255, 0) 74%)',
+                }}
+              />
+              <motion.div
+                aria-hidden="true"
+                initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.78 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 1.05, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute h-[244px] w-[244px] sm:h-[288px] sm:w-[288px] lg:h-[310px] lg:w-[310px] rounded-full border border-dashed border-[#D49B00]/28"
+              />
+
+              {/* Dramatic On-Scroll Robot Rise-In + Subtle Zero-Gravity Levitation */}
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: 74, scale: 0.84, rotate: 4 }
+                }
+                whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 w-[200px] sm:w-[240px] lg:w-[262px] xl:w-[288px]"
+              >
+                <motion.img
+                  src={assetUrl('/images/agenda-ai-robot.jpg')}
+                  alt="Enterprise AI humanoid intelligence sculpture"
+                  width={768}
+                  height={842}
+                  loading="lazy"
+                  animate={shouldReduceMotion ? undefined : { y: [0, -7, 0] }}
+                  transition={
+                    shouldReduceMotion
+                      ? undefined
+                      : { duration: 5.4, repeat: Infinity, ease: 'easeInOut' }
+                  }
+                  className="pointer-events-none h-auto w-full select-none mix-blend-multiply"
+                />
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
 
         {/* 5 Crisp White Editorial Concept Cards — Zero-Orphan Responsive Grid Across Mobile, Tablet & Desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 lg:grid-cols-5 gap-4 xl:gap-5">
