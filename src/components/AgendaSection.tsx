@@ -94,112 +94,100 @@ export const AgendaSection: React.FC = () => {
       {/* ================= EDITORIAL CYBERNETIC AI SHOWCASE STAGE ================= */}
       <div
         ref={heroStageRef}
-        className="relative overflow-hidden bg-gradient-to-b from-[#DCE2E8] via-[#E5EAF0] to-white"
+        className="relative overflow-hidden bg-gradient-to-b from-[#DCE2E8] via-[#E3E8EE] to-white"
       >
-        {/* Desktop Full-Bleed Scroll-Animated Cybernetic AI Muse Layer */}
-        <motion.div
-          style={shouldReduceMotion ? undefined : { y: museY, scale: museScale }}
-          className="pointer-events-none absolute inset-0 hidden lg:block will-change-transform"
-          aria-hidden="true"
-        >
-          <motion.img
-            src={assetUrl('/images/agenda-cybernetic-muse.jpg')}
-            alt=""
-            loading="lazy"
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 0, y: 48, scale: 1.06 }
-            }
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full w-full object-cover object-[56%_22%] xl:translate-x-[8%] select-none"
-          />
-          {/* Subtle Left Editorial Readability Cushion (keeps headline crystal sharp) */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(220, 226, 232, 0.94) 0%, rgba(224, 230, 236, 0.78) 28%, rgba(224, 230, 236, 0.16) 52%, rgba(224, 230, 236, 0) 68%)',
-            }}
-          />
-          {/* Seamless Soft White Mist Fade Into the Slider Cards Below */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-44"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, #FFFFFF 100%)',
-            }}
-          />
-        </motion.div>
+        <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-14 sm:pt-18 lg:pt-12 lg:pb-16">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            {/* Left Column: Headline, Subtitle & CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-20 lg:col-span-6 lg:pb-10"
+            >
+              <h2 className="type-h2 text-[#071224]">
+                Five Talking Points.{' '}
+                <span className="text-[#D49B00]">Two Days.</span>
+              </h2>
+              <p className="mt-3.5 max-w-[48ch] text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#334155]">
+                Workforce restructuring, operating-model change, and verified ROI run across all five.
+              </p>
 
-        {/* Foreground Header Content + Responsive Mobile/Tablet Cybernetic Visual */}
-        <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10 pt-16 sm:pt-20 lg:pt-24 lg:pb-32 xl:pb-36">
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-[540px] lg:max-w-[490px] xl:max-w-[530px]"
-          >
-            <h2 className="type-h2 text-[#071224]">
-              Five Talking Points.{' '}
-              <span className="text-[#D49B00]">Two Days.</span>
-            </h2>
-            <p className="mt-3.5 max-w-[48ch] text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#334155]">
-              Workforce restructuring, operating-model change, and verified ROI run across all five.
-            </p>
+              <div className="mt-6">
+                <a
+                  href={OFFICIAL_LINKS.agenda}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14.5px] font-semibold text-[#071224] shadow-[0_12px_30px_rgba(244,197,66,0.28)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+                >
+                  <span>Explore the Agenda</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </a>
+              </div>
+            </motion.div>
 
-            <div className="mt-6">
-              <a
-                href={OFFICIAL_LINKS.agenda}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14.5px] font-semibold text-[#071224] shadow-[0_12px_30px_rgba(244,197,66,0.28)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+            {/* Right Column: Cybernetic AI Muse Anchored Cleanly on the Right Side with Scroll Emergence + Parallax */}
+            <div className="relative flex justify-center lg:col-span-6 lg:justify-end">
+              <motion.div
+                style={shouldReduceMotion ? undefined : { y: museY, scale: museScale }}
+                className="relative w-full max-w-[480px] sm:max-w-[540px] lg:max-w-[600px] xl:max-w-[640px] lg:-mr-6 xl:-mr-10 will-change-transform"
               >
-                <span>Explore the Agenda</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
+                <motion.div
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, y: 46, scale: 0.94 }
+                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative overflow-hidden"
+                  style={{
+                    maskImage:
+                      'linear-gradient(90deg, transparent 0%, #000 18%, #000 84%, transparent 100%)',
+                    WebkitMaskImage:
+                      'linear-gradient(90deg, transparent 0%, #000 18%, #000 84%, transparent 100%)',
+                  }}
+                >
+                  <img
+                    src={assetUrl('/images/agenda-cybernetic-muse.jpg')}
+                    alt="Futuristic Enterprise AI cybernetic visual"
+                    loading="lazy"
+                    className="h-[280px] sm:h-[340px] lg:h-[370px] xl:h-[400px] w-full object-cover object-[54%_18%] select-none"
+                  />
+                  {/* Soft Top & Bottom Seamless Mist Transitions */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-12"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(220, 226, 232, 0.85) 0%, rgba(220, 226, 232, 0) 100%)',
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.78) 62%, #FFFFFF 100%)',
+                    }}
+                  />
+                </motion.div>
+              </motion.div>
             </div>
-          </motion.div>
-
-          {/* Mobile & Tablet Dedicated Cybernetic AI Muse Showcase (clean, zero text overlap) */}
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 0, y: 42, scale: 0.96 }
-            }
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="relative -mx-4 sm:-mx-8 mt-8 lg:hidden overflow-hidden"
-          >
-            <img
-              src={assetUrl('/images/agenda-cybernetic-muse.jpg')}
-              alt="Futuristic Enterprise AI cybernetic visual"
-              loading="lazy"
-              className="h-[270px] sm:h-[360px] w-full object-cover object-[50%_20%] select-none"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-16"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(226, 232, 238, 0.92) 0%, rgba(226, 232, 238, 0) 100%)',
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 65%, #FFFFFF 100%)',
-              }}
-            />
-          </motion.div>
+          </div>
         </div>
+
+        {/* Full-Width Bottom Pure-White Blend Leading Cleanly Into the 4-Up Slider */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #FFFFFF 100%)',
+          }}
+        />
       </div>
 
       {/* ================= 4-UP EDITORIAL PILLAR SLIDER (ALL 5 TALKING POINTS) ================= */}
@@ -210,7 +198,7 @@ export const AgendaSection: React.FC = () => {
           if (e.key === 'ArrowLeft') handleStep('prev');
           if (e.key === 'ArrowRight') handleStep('next');
         }}
-        className="relative z-20 mx-auto -mt-4 sm:-mt-6 lg:-mt-14 max-w-[1320px] px-4 sm:px-8 lg:px-10"
+        className="relative z-20 mx-auto -mt-4 sm:-mt-6 lg:-mt-12 max-w-[1320px] px-4 sm:px-8 lg:px-10"
       >
         <div
           role="region"
