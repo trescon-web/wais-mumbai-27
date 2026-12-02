@@ -1,12 +1,74 @@
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import { OFFICIAL_LINKS, TALKING_POINTS } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
 
+function getVisibleCards(width: number): number {
+  if (width >= 1024) return 4;
+  if (width >= 768) return 3;
+  if (width >= 640) return 2;
+  return 1;
+}
+
 export const AgendaSection: React.FC = () => {
   const heroStageRef = useRef<HTMLDivElement>(null);
+  const pointerStartX = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
+
+  const [visibleCount, setVisibleCount] = useState<number>(() =>
+    typeof window !== 'undefined' ? getVisibleCards(window.innerWidth) : 4
+  );
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAutoPlay, setIsAutoPlay] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const total = TALKING_POINTS.length;
+  const maxIndex = Math.max(0, total - visibleCount);
+
+  useEffect(() => {
+    const onResize = () => {
+      const nextVisible = getVisibleCards(window.innerWidth);
+      setVisibleCount(nextVisible);
+      setCurrentIndex((prev) => Math.min(prev, Math.max(0, total - nextVisible)));
+    };
+    onResize();
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [total]);
+
+  const handleStep = useCallback(
+    (direction: 'prev' | 'next') => {
+      if (maxIndex === 0) return;
+      setCurrentIndex((prev) => {
+        if (direction === 'next') return prev >= maxIndex ? 0 : prev + 1;
+        return prev <= 0 ? maxIndex : prev - 1;
+      });
+    },
+    [maxIndex]
+  );
+
+  // Gentle auto-glide every 5.5s (auto-pauses on hover or reduced motion)
+  useEffect(() => {
+    if (!isAutoPlay || isHovered || shouldReduceMotion || maxIndex === 0) return;
+    const timer = window.setInterval(() => {
+      handleStep('next');
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [isAutoPlay, isHovered, shouldReduceMotion, maxIndex, handleStep]);
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointerStartX.current = e.clientX;
+  };
+
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerStartX.current === null) return;
+    const dx = e.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(dx) > 42) {
+      handleStep(dx < 0 ? 'next' : 'prev');
+    }
+  };
 
   // Silky scroll-linked parallax elevation for the cybernetic AI visual
   const { scrollYProgress } = useScroll({
@@ -20,6 +82,9 @@ export const AgendaSection: React.FC = () => {
   });
   const museY = useTransform(smoothScroll, [0, 0.55, 1], [38, 0, -24]);
   const museScale = useTransform(smoothScroll, [0, 0.55, 1], [1.05, 1.0, 1.03]);
+
+  const firstVisibleNum = String(currentIndex + 1).padStart(2, '0');
+  const lastVisibleNum = String(Math.min(total, currentIndex + visibleCount)).padStart(2, '0');
 
   return (
     <section
@@ -59,7 +124,7 @@ export const AgendaSection: React.FC = () => {
                 'linear-gradient(90deg, rgba(220, 226, 232, 0.94) 0%, rgba(224, 230, 236, 0.78) 28%, rgba(224, 230, 236, 0.16) 52%, rgba(224, 230, 236, 0) 68%)',
             }}
           />
-          {/* Seamless Soft White Mist Fade Into the 5 Cards Below */}
+          {/* Seamless Soft White Mist Fade Into the Slider Cards Below */}
           <div
             className="absolute inset-x-0 bottom-0 h-44"
             style={{
@@ -137,51 +202,141 @@ export const AgendaSection: React.FC = () => {
         </div>
       </div>
 
-      {/* ================= 5 CRISP WHITE EDITORIAL PILLAR CARDS ================= */}
-      <div className="relative z-20 mx-auto -mt-4 sm:-mt-6 lg:-mt-14 max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 lg:grid-cols-5 gap-4 xl:gap-5">
-          {TALKING_POINTS.map((pillar, idx) => {
-            const tabletSpan =
-              idx < 3
-                ? 'md:col-span-2 lg:col-span-1'
-                : idx === 3
-                  ? 'md:col-span-3 lg:col-span-1'
-                  : 'sm:col-span-2 md:col-span-3 lg:col-span-1';
-
-            return (
-              <motion.article
+      {/* ================= 4-UP EDITORIAL PILLAR SLIDER (ALL 5 TALKING POINTS) ================= */}
+      <div
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') handleStep('prev');
+          if (e.key === 'ArrowRight') handleStep('next');
+        }}
+        className="relative z-20 mx-auto -mt-4 sm:-mt-6 lg:-mt-14 max-w-[1320px] px-4 sm:px-8 lg:px-10"
+      >
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Five Talking Points"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          className="-mx-2.5 overflow-hidden px-0 py-4 -my-4 select-none cursor-grab active:cursor-grabbing"
+        >
+          <motion.div
+            animate={{ x: `-${currentIndex * (100 / visibleCount)}%` }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.15 }
+                : { type: 'spring', stiffness: 250, damping: 30, mass: 0.9 }
+            }
+            className="flex items-stretch"
+          >
+            {TALKING_POINTS.map((pillar, idx) => (
+              <div
                 key={pillar.index}
-                initial={{ opacity: 0, y: 32, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`${tabletSpan} group relative flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_16px_42px_rgba(7,18,36,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0091F0]/60 hover:shadow-[0_24px_56px_rgba(7,18,36,0.13)]`}
+                style={{ width: `${100 / visibleCount}%` }}
+                className="shrink-0 px-2.5 flex"
               >
-                {/* Clean Unmerged Top AI Visual with Crisp Gold Cut */}
-                <div className="pointer-events-none relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-[1/0.88] w-full shrink-0 overflow-hidden border-b-[2px] border-[#F4C542] bg-[#071224]">
-                  <img
-                    src={assetUrl(pillar.image)}
-                    alt={pillar.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-[50%_18%] lg:object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                <motion.article
+                  initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{
+                    duration: 0.58,
+                    delay: Math.min(idx * 0.07, 0.28),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative flex w-full flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_14px_38px_rgba(7,18,36,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0091F0]/60 hover:shadow-[0_24px_54px_rgba(7,18,36,0.13)]"
+                >
+                  {/* Clean Unmerged Top AI Visual with Crisp Gold Cut */}
+                  <div className="pointer-events-none relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-[16/11] w-full shrink-0 overflow-hidden border-b-[2px] border-[#F4C542] bg-[#071224]">
+                    <img
+                      src={assetUrl(pillar.image)}
+                      alt={pillar.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-[50%_18%] lg:object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                    />
+                  </div>
+
+                  {/* Crisp White Card Body — Spacious 4-Up Editorial Framing */}
+                  <div className="relative z-10 flex flex-1 flex-col bg-white px-5 py-5 sm:px-6 sm:py-6">
+                    <h3 className="font-display text-[19px] xl:text-[20.5px] font-bold leading-[1.24] tracking-[-0.02em] text-[#071224] transition-colors duration-300 group-hover:text-[#0066B8]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-[1.62] text-[#475569]">
+                      {pillar.description}
+                    </p>
+                  </div>
+
+                  {/* Golden Highlight Bottom Reveal Bar */}
+                  <div className="absolute inset-x-0 bottom-0 z-20 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
+                </motion.article>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Sleek Slider Navigation Bar (Prev / Gold Progress Pills / Next / Pause + Range Count) */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#64748B] tabular-nums">
+            Showing{' '}
+            <span className="text-[#071224]">
+              {visibleCount === 1 ? firstVisibleNum : `${firstVisibleNum}–${lastVisibleNum}`}
+            </span>{' '}
+            of 0{total} Pillars
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleStep('prev')}
+              aria-label="Previous talking point"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+
+            <div className="flex items-center gap-2" role="tablist" aria-label="Agenda slide position">
+              {Array.from({ length: maxIndex + 1 }, (_, slideIdx) => {
+                const isActive = slideIdx === currentIndex;
+                return (
+                  <button
+                    key={slideIdx}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`View slide ${slideIdx + 1}`}
+                    onClick={() => setCurrentIndex(slideIdx)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'w-9 bg-[#D49B00]'
+                        : 'w-2 bg-[#071224]/20 hover:bg-[#071224]/45'
+                    }`}
                   />
-                </div>
+                );
+              })}
+            </div>
 
-                {/* Crisp White Card Body — Aligned Title & Description */}
-                <div className="relative z-10 flex flex-1 flex-col bg-white px-4 sm:px-5 lg:px-4 xl:px-5 py-5">
-                  <h3 className="font-display text-[18px] lg:text-[17px] xl:text-[19px] font-bold leading-[1.24] tracking-[-0.02em] text-[#071224] transition-colors duration-300 group-hover:text-[#0066B8]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 text-[13.5px] lg:text-[13px] xl:text-[13.5px] leading-[1.6] text-[#475569]">
-                    {pillar.description}
-                  </p>
-                </div>
+            <button
+              type="button"
+              onClick={() => handleStep('next')}
+              aria-label="Next talking point"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
 
-                {/* Golden Highlight Bottom Reveal Bar */}
-                <div className="absolute inset-x-0 bottom-0 z-20 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
-              </motion.article>
-            );
-          })}
+            <button
+              type="button"
+              onClick={() => setIsAutoPlay((prev) => !prev)}
+              aria-label={isAutoPlay ? 'Pause agenda slider' : 'Play agenda slider'}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#475569] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
+            >
+              {isAutoPlay ? (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </section>
