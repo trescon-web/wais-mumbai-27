@@ -163,9 +163,9 @@ export const SpeakersSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative overflow-hidden border-t border-[#2E7CE0]/40 bg-[#1560C4] py-20 sm:py-24 lg:py-28 text-white"
+      className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-20 sm:py-24 lg:py-28 text-white"
     >
-      {/* Full-Bleed Lighter AI Silicon Processor Background Video + Luminous Royal-Blue Glaze + Animated Brandbook Vortex */}
+      {/* Full-Bleed AI Silicon Processor Background Video + Cobalt Glaze + Animated Brandbook Vortex */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <video
           key="speakers-ai-processor-bg"
@@ -175,25 +175,25 @@ export const SpeakersSection: React.FC = () => {
           muted
           playsInline
           poster={assetUrl('/images/speakers-ai-processor-bg.jpg')}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.42] brightness-[1.45] contrast-[0.96] saturate-[1.08] mix-blend-screen"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.48] contrast-[1.08] saturate-[1.15]"
         >
           <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
         </video>
 
-        {/* Bright Luminous Royal Cobalt Stage Glaze */}
+        {/* Royal Cobalt Sapphire Stage Glaze — preserves blue-and-gold AI silicon glow while keeping portraits & text razor crisp */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(88% 70% at 50% 20%, rgba(42, 144, 248, 0.32) 0%, rgba(21, 96, 196, 0.42) 55%, rgba(13, 68, 152, 0.58) 100%)',
+              'radial-gradient(85% 65% at 50% 18%, rgba(14, 78, 168, 0.62) 0%, rgba(9, 50, 117, 0.72) 52%, rgba(6, 29, 74, 0.88) 100%)',
           }}
         />
 
         <div
-          className="absolute inset-0 opacity-[0.18]"
+          className="absolute inset-0 opacity-[0.16]"
           style={{
             backgroundImage:
-              'radial-gradient(circle, rgba(200, 236, 255, 0.65) 1px, transparent 1px)',
+              'radial-gradient(circle, rgba(165, 224, 255, 0.55) 1px, transparent 1px)',
             backgroundSize: '26px 26px',
             maskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
             WebkitMaskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
@@ -206,12 +206,12 @@ export const SpeakersSection: React.FC = () => {
           className="relative ml-auto w-[86%] sm:w-[72%] lg:w-[60%] max-w-[920px] translate-x-[6%] -translate-y-[6%]"
         />
 
-        {/* Soft bottom radial stage floor tint (keeps captions crisp without darkening the stage) */}
+        {/* Soft bottom radial stage floor illumination */}
         <div
-          className="absolute inset-x-0 bottom-0 h-52"
+          className="absolute inset-x-0 bottom-0 h-56"
           style={{
             background:
-              'linear-gradient(180deg, rgba(13, 68, 152, 0) 0%, rgba(11, 56, 130, 0.42) 100%)',
+              'linear-gradient(180deg, rgba(6, 29, 74, 0) 0%, rgba(4, 18, 48, 0.78) 100%)',
           }}
         />
       </div>
