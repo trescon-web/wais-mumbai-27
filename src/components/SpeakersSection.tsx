@@ -5,6 +5,7 @@ import { OFFICIAL_LINKS, PAST_SPEAKERS } from '../data/siteData';
 import { AnimatedVortex } from './AnimatedVortex';
 import { ScrollReveal } from './ScrollReveal';
 import { SmartImage } from './SmartImage';
+import { assetUrl } from '../utils/assetUrl';
 
 type StageTier = 'mobile' | 'tablet' | 'laptop' | 'desktop';
 
@@ -39,8 +40,32 @@ export const SpeakersSection: React.FC = () => {
   );
 
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgVideoRef = useRef<HTMLVideoElement>(null);
   const pointerStartX = useRef<number | null>(null);
   const total = PAST_SPEAKERS.length;
+
+  // Pause background AI processor video when scrolled offscreen or under reduced motion
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = bgVideoRef.current;
+        if (!video) return;
+        if (entry.isIntersecting && !shouldReduceMotion) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [shouldReduceMotion]);
 
   useEffect(() => {
     const onResize = () => setTier(getStageTier(window.innerWidth));
@@ -130,6 +155,7 @@ export const SpeakersSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="speakers"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -137,19 +163,37 @@ export const SpeakersSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative overflow-hidden border-t border-[#1A4B9C]/50 py-20 sm:py-24 lg:py-28 text-white"
-      style={{
-        background:
-          'radial-gradient(85% 65% at 50% 18%, #0E4EA8 0%, #093275 48%, #061D4A 100%)',
-      }}
+      className="relative overflow-hidden border-t border-[#3B9BFF]/35 bg-[#1565C8] py-20 sm:py-24 lg:py-28 text-white"
     >
-      {/* Subtle Digital Matrix Dot Texture + Animated Brandbook Top-Right Vortex */}
+      {/* Full-Bleed AI Silicon Processor Background Video + Bright Royal Azure Glaze + Animated Brandbook Vortex */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <video
+          key="speakers-ai-processor-bg"
+          ref={bgVideoRef}
+          autoPlay={!shouldReduceMotion}
+          loop
+          muted
+          playsInline
+          poster={assetUrl('/images/speakers-ai-processor-bg.jpg')}
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.36] brightness-[1.32] contrast-[1.06] saturate-[1.15]"
+        >
+          <source src={assetUrl('/videos/speakers-ai-processor-bg.mp4')} type="video/mp4" />
+        </video>
+
+        {/* Luminous Royal Azure Stage Glaze — brighter, airy royal blue keeping AI silicon depth + white/gold text razor crisp */}
         <div
-          className="absolute inset-0 opacity-[0.18]"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(88% 72% at 50% 16%, rgba(44, 152, 248, 0.58) 0%, rgba(22, 106, 208, 0.68) 54%, rgba(14, 72, 160, 0.78) 100%)',
+          }}
+        />
+
+        <div
+          className="absolute inset-0 opacity-[0.20]"
           style={{
             backgroundImage:
-              'radial-gradient(circle, rgba(165, 224, 255, 0.55) 1px, transparent 1px)',
+              'radial-gradient(circle, rgba(224, 244, 255, 0.7) 1px, transparent 1px)',
             backgroundSize: '26px 26px',
             maskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
             WebkitMaskImage: 'radial-gradient(90% 75% at 50% 35%, #000 20%, transparent 100%)',
@@ -164,10 +208,10 @@ export const SpeakersSection: React.FC = () => {
 
         {/* Soft bottom radial stage floor illumination */}
         <div
-          className="absolute inset-x-0 bottom-0 h-56"
+          className="absolute inset-x-0 bottom-0 h-48"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6, 29, 74, 0) 0%, rgba(4, 18, 48, 0.72) 100%)',
+              'linear-gradient(180deg, rgba(14, 72, 160, 0) 0%, rgba(11, 56, 132, 0.48) 100%)',
           }}
         />
       </div>
@@ -179,7 +223,7 @@ export const SpeakersSection: React.FC = () => {
             Past Series{' '}
             <span className="text-[#F4C542]">Speakers</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[58ch] text-[15px] sm:text-[16px] leading-relaxed text-[#CDE1FA]">
+          <p className="mx-auto mt-3 max-w-[58ch] text-[15px] sm:text-[16px] leading-relaxed text-[#E6F3FF]">
             Senior government directors, bank managing directors, CIOs, CTOs, and enterprise AI leaders who have anchored World AI Show stages across India.
           </p>
 
