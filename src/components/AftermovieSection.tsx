@@ -1,0 +1,163 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { Play } from 'lucide-react';
+import { SITE_META } from '../data/siteData';
+
+export const AftermovieSection: React.FC = () => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const isInViewRef = useRef(true);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsCompactViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // Build YouTube embed URL with JS API enabled so we can cleanly pause on scroll-out
+  const youtubeEmbedUrl = useMemo(() => {
+    const base = SITE_META.youtubeReelUrl;
+    const separator = base.includes('?') ? '&' : '?';
+    const originParam =
+      typeof window !== 'undefined' && window.location.origin
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : '';
+    return `${base}${separator}enablejsapi=1${originParam}`;
+  }, []);
+
+  const pauseYouTubeVideo = () => {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    const payload = JSON.stringify({
+      event: 'command',
+      func: 'pauseVideo',
+      args: '',
+    });
+    win.postMessage(payload, '*');
+  };
+
+  // Automatically pause the aftermovie whenever the user scrolls it out of view (up or down)
+  useEffect(() => {
+    const target = stageRef.current;
+    if (!target || !isPlaying) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+        isInViewRef.current = visible;
+        if (!visible) {
+          pauseYouTubeVideo();
+        }
+      },
+      { threshold: [0, 0.25, 0.5] }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [isPlaying]);
+
+  // Track scroll progress from bottom entry to viewport center (Apple-style dramatic expansion)
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start 96%', 'center 50%'],
+  });
+
+  // Spring-damped silkiness so mouse-wheel scrolling expands smoothly without jitter
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 105,
+    damping: 24,
+    mass: 0.45,
+  });
+
+  // Dramatic Apple-style expansion on desktop (0.64x -> 1.0x), gentler on phones (0.88x -> 1.0x)
+  const frameScale = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 0.88 : 0.64, 1]);
+  const frameRadius = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 16 : 32, 8]);
+  const frameY = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 16 : 36, 0]);
+  const posterScale = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 1.08 : 1.18, 1.0]);
+
+  return (
+    <section
+      id="aftermovie"
+      className="relative overflow-x-clip border-t border-[#E2E8F0] bg-white py-14 sm:py-20 lg:py-24"
+    >
+      {/* Editorial Header — Center Aligned Above Video Stage */}
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+        <div className="mb-8 sm:mb-10 text-center">
+          <h2 className="type-h2 text-[#071224]">
+            Highlights &amp;{' '}
+            <span className="text-[#D49B00]">Event Aftermovie</span>
+          </h2>
+          <p className="mx-auto mt-2.5 max-w-[54ch] text-[15.5px] leading-relaxed text-[#475569]">
+            Step inside the World AI Show India stage — direct voices from enterprise executives, speakers, and global technology partners.
+          </p>
+        </div>
+      </div>
+
+      {/* Apple-Style Scroll-Expanding Full-Width Cinema Viewport (capped at 76svh height so it never overflows vertically) */}
+      <div ref={stageRef} className="relative mx-auto w-[95vw] max-w-[1520px]">
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  scale: frameScale,
+                  y: frameY,
+                  borderRadius: frameRadius,
+                  transformOrigin: 'center center',
+                }
+          }
+          className="overflow-hidden bg-[#020610] shadow-[0_32px_90px_rgba(7,18,36,0.22)] will-change-transform"
+        >
+          <div className="relative w-full h-[min(54vw,76svh)] min-h-[240px] overflow-hidden bg-[#020610]">
+            {isPlaying ? (
+              <iframe
+                ref={iframeRef}
+                className="absolute inset-0 h-full w-full"
+                src={youtubeEmbedUrl}
+                onLoad={() => {
+                  if (!isInViewRef.current) pauseYouTubeVideo();
+                }}
+                title="World AI Show India Edition Highlights Video & Event Aftermovie"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsPlaying(true)}
+                aria-label="Play World AI Show India Highlights and Event Aftermovie"
+                className="group relative block h-full w-full text-left"
+              >
+                <motion.img
+                  src="/images/mumbai-stage-cinema.jpg"
+                  alt="World AI Show India Edition Event Aftermovie"
+                  width={1408}
+                  height={768}
+                  loading="lazy"
+                  style={prefersReducedMotion ? undefined : { scale: posterScale }}
+                  className="h-full w-full object-cover brightness-[0.84] contrast-[1.06] will-change-transform"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#020610]/88 via-[#020610]/16 to-[#020610]/32" />
+
+                {/* Centered Luminous Gold Play Trigger */}
+                <span className="absolute top-1/2 left-1/2 flex h-16 w-16 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F4C542] bg-[#F4C542] text-[#030814] shadow-[0_14px_40px_rgba(244,197,66,0.36)] transition-all duration-300 group-hover:scale-108 group-hover:bg-[#FAD364]">
+                  <Play className="ml-1 h-7 w-7 sm:h-8 sm:w-8 fill-current" aria-hidden="true" />
+                </span>
+
+                {/* Bottom Screening Caption Bar */}
+                <div className="absolute inset-x-4 sm:inset-x-8 bottom-3.5 sm:bottom-6 flex items-center font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.11em] text-[#F4F7FB]">
+                  <span className="truncate">WORLD AI SHOW INDIA — HIGHLIGHTS &amp; AFTERMOVIE</span>
+                </div>
+              </button>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};

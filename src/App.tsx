@@ -1,0 +1,65 @@
+import { MotionConfig } from 'framer-motion';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { SeriesHighlightsSection } from './components/SeriesHighlightsSection';
+import { AftermovieSection } from './components/AftermovieSection';
+import { SpeakersSection } from './components/SpeakersSection';
+import { AgendaSection } from './components/AgendaSection';
+import { WhosInTheRoomSection } from './components/WhosInTheRoomSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { PartnerWithUsSection } from './components/PartnerWithUsSection';
+import { TicketsSection } from './components/TicketsSection';
+import { FaqSection } from './components/FaqSection';
+import { OrganizerSection } from './components/OrganizerSection';
+import { FooterSection } from './components/FooterSection';
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#030814] text-[#071224]">
+        {/* 1. Nav (sticky) */}
+        <Navbar />
+
+        <main id="main-content">
+          {/* 2. Hero */}
+          <HeroSection />
+
+          {/* 3 & 4. Combined Series Highlights / Our Reach Tabbed Band */}
+          <SeriesHighlightsSection />
+
+          {/* Big Highlights Video & Event Aftermovie Showcase */}
+          <AftermovieSection />
+
+          {/* 5. Past Series Speakers */}
+          <SpeakersSection />
+
+          {/* 6. Five pillars */}
+          <AgendaSection />
+
+          {/* 7. Who's in the room */}
+          <WhosInTheRoomSection />
+
+          {/* 8. Testimonials (Logo Wall + 3D Coverflow Quotes) */}
+          <TestimonialsSection />
+
+          {/* 9. Partner with us (Media Partner + Association Partner) */}
+          <PartnerWithUsSection />
+
+          {/* 10. Tickets (Delegate Pass) */}
+          <TicketsSection />
+
+          {/* 11. FAQ */}
+          <FaqSection />
+
+          {/* Organised by Trescon Signature Band */}
+          <OrganizerSection />
+        </main>
+
+        {/* Site Footer & Dynamic Anti-Collision Scroll-to-Top */}
+        <FooterSection />
+      </div>
+    </MotionConfig>
+  );
+}
+
+export default App;
