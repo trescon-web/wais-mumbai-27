@@ -142,8 +142,12 @@ export const AftermovieSection: React.FC = () => {
         </ScrollReveal>
       </div>
 
-      {/* Apple-Style Scroll-Expanding Full-Width Cinema Viewport */}
-      <div ref={stageRef} className="relative mx-auto w-[95vw] max-w-[1520px]">
+      {/* Exact 16:9 Scroll-Expanding Cinema Viewport — width locked to min(94vw, 1320px, 76svh*16/9) so zero left/right black bars ever appear */}
+      <div
+        ref={stageRef}
+        className="relative mx-auto w-full"
+        style={{ maxWidth: 'min(94vw, 1320px, calc(76svh * 16 / 9))' }}
+      >
         <motion.div
           style={
             prefersReducedMotion
@@ -157,12 +161,12 @@ export const AftermovieSection: React.FC = () => {
           }
           className="overflow-hidden bg-[#020610] shadow-[0_32px_90px_rgba(7,18,36,0.22)] will-change-transform"
         >
-          <div className="relative w-full h-[min(54vw,76svh)] min-h-[240px] overflow-hidden bg-[#020610]">
+          <div className="relative aspect-video w-full overflow-hidden bg-[#020610]">
             {hasActivated ? (
               <>
                 <iframe
                   ref={iframeRef}
-                  className="absolute inset-0 h-full w-full"
+                  className="absolute inset-0 h-full w-full border-0"
                   src={youtubeEmbedUrl}
                   onLoad={() => {
                     isIframeLoadedRef.current = true;
@@ -181,12 +185,12 @@ export const AftermovieSection: React.FC = () => {
                   allowFullScreen
                 />
 
-                {/* Clean Floating Sound Toggle Pill (since scroll autoplay starts muted per browser policy) */}
+                {/* Unobtrusive Sound Toggle Pill (positioned cleanly clear of YouTube's top-right icons) */}
                 <button
                   type="button"
                   onClick={toggleMute}
                   aria-label={isMuted ? 'Unmute aftermovie audio' : 'Mute aftermovie audio'}
-                  className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-20 inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-[#030814]/82 px-3.5 text-[12px] font-semibold text-white backdrop-blur-md transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-95"
+                  className="absolute right-3.5 bottom-14 sm:right-5 sm:bottom-16 z-20 inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-[#030814]/84 px-3.5 text-[12px] font-semibold text-white backdrop-blur-md transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-95"
                 >
                   {isMuted ? (
                     <>
