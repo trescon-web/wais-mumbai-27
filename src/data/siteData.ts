@@ -263,7 +263,7 @@ export const TALKING_POINTS: TalkingPoint[] = [
       'Use-case scale decisions, executive outcome ownership, board-level productivity metrics.',
     keyFocus: ['Use-Case Scale Decisions', 'Executive Outcome Ownership', 'Board-Level Productivity Metrics'],
     dayLabel: 'DAY 01',
-    image: '/images/pillars/ai_pillar_1_strategy.jpg',
+    image: '/images/pillars/enterprise_ai_strategy.jpg',
   },
   {
     index: '02',
