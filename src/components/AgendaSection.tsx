@@ -305,7 +305,7 @@ export const AgendaSection: React.FC = () => {
                           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                          className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 xl:px-7 xl:py-6"
+                          className="absolute inset-x-0 bottom-0 z-10 px-6 py-6 sm:px-8 sm:py-7 xl:px-10 xl:py-8"
                         >
                           {/* Sharp Emblem Index Badge + Day Label */}
                           <div className="mb-2 flex items-center gap-2.5">
@@ -329,7 +329,7 @@ export const AgendaSection: React.FC = () => {
                           <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#F4C542]" />
                         </motion.div>
                       ) : (
-                        <div className="hidden md:block absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5">
+                        <div className="hidden md:block absolute inset-x-0 bottom-0 z-10 px-6 py-5 sm:px-7 sm:py-6 xl:px-8 xl:py-7">
                           <span className="block font-display text-[11.5px] font-bold tracking-[0.12em] text-[#F4C542]">
                             {pillar.index}
                           </span>
