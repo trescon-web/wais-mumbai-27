@@ -76,6 +76,11 @@ export const TestimonialsSection: React.FC = () => {
     return 'back';
   };
 
+  const govRowOne = GOVERNMENTS_AND_ASSOCIATIONS.slice(0, 8);
+  const govRowTwo = GOVERNMENTS_AND_ASSOCIATIONS.slice(8, 16);
+  const sponsorRowOne = PAST_SPONSORS.slice(0, 8);
+  const sponsorRowTwo = PAST_SPONSORS.slice(8, 16);
+
   return (
     <section
       id="testimonials"
@@ -94,7 +99,7 @@ export const TestimonialsSection: React.FC = () => {
         </ScrollReveal>
 
         <ScrollReveal y={26} duration={0.6} className="mb-12 sm:mb-14">
-          <div className="relative overflow-hidden py-1.5">
+          <div className="relative space-y-3.5 overflow-hidden py-1.5">
             {/* Soft Left & Right Edge Fades Matching #EBF6FE Surface */}
             <div
               className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-[#EBF6FE] via-[#EBF6FE]/80 to-transparent"
@@ -105,18 +110,22 @@ export const TestimonialsSection: React.FC = () => {
               aria-hidden="true"
             />
 
-            <div className="flex w-max animate-marquee-left marquee-track">
+            {/* Row 1: Glides Left */}
+            <div
+              className="flex w-max animate-marquee-left marquee-track"
+              style={{ animationDuration: '42s' }}
+            >
               {[0, 1].map((dupIdx) => (
                 <div
                   key={dupIdx}
                   aria-hidden={dupIdx === 1}
                   className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
                 >
-                  {GOVERNMENTS_AND_ASSOCIATIONS.map((partner) => (
+                  {govRowOne.map((partner) => (
                     <div
                       key={`${dupIdx}-${partner.name}`}
                       title={partner.name}
-                      className="group flex h-[88px] sm:h-[98px] w-[172px] sm:w-[206px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_22px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
+                      className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
                     >
                       <SmartImage
                         src={partner.image}
@@ -124,7 +133,38 @@ export const TestimonialsSection: React.FC = () => {
                         alt={partner.name}
                         fallbackText={partner.name}
                         fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                        className="max-h-[54px] sm:max-h-[64px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
+                        className="max-h-[52px] sm:max-h-[60px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {/* Row 2: Counter-Glides Right */}
+            <div
+              className="flex w-max animate-marquee-right marquee-track"
+              style={{ animationDuration: '46s' }}
+            >
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  aria-hidden={dupIdx === 1}
+                  className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
+                >
+                  {govRowTwo.map((partner) => (
+                    <div
+                      key={`${dupIdx}-${partner.name}`}
+                      title={partner.name}
+                      className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
+                    >
+                      <SmartImage
+                        src={partner.image}
+                        fallbackSrc={partner.remoteImage}
+                        alt={partner.name}
+                        fallbackText={partner.name}
+                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                        className="max-h-[52px] sm:max-h-[60px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
                       />
                     </div>
                   ))}
@@ -146,7 +186,7 @@ export const TestimonialsSection: React.FC = () => {
         </ScrollReveal>
 
         <ScrollReveal y={26} duration={0.6}>
-          <div className="relative overflow-hidden py-1.5">
+          <div className="relative space-y-3.5 overflow-hidden py-1.5">
             {/* Soft Left & Right Edge Fades Matching #EBF6FE Surface */}
             <div
               className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-[#EBF6FE] via-[#EBF6FE]/80 to-transparent"
@@ -157,21 +197,25 @@ export const TestimonialsSection: React.FC = () => {
               aria-hidden="true"
             />
 
-            <div className="flex w-max animate-marquee-right marquee-track">
+            {/* Row 1: Glides Left */}
+            <div
+              className="flex w-max animate-marquee-left marquee-track"
+              style={{ animationDuration: '44s' }}
+            >
               {[0, 1].map((dupIdx) => (
                 <div
                   key={dupIdx}
                   aria-hidden={dupIdx === 1}
                   className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
                 >
-                  {PAST_SPONSORS.map((partner) => {
+                  {sponsorRowOne.map((partner) => {
                     const sponsorScale =
                       SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]';
                     return (
                       <div
                         key={`${dupIdx}-${partner.name}`}
                         title={partner.name}
-                        className="group flex h-[88px] sm:h-[98px] w-[172px] sm:w-[206px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_22px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
+                        className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
                       >
                         <SmartImage
                           src={partner.image}
@@ -179,7 +223,42 @@ export const TestimonialsSection: React.FC = () => {
                           alt={partner.name}
                           fallbackText={partner.name}
                           fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                          className={`h-[52px] sm:h-[62px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
+                          className={`h-[50px] sm:h-[60px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+
+            {/* Row 2: Counter-Glides Right */}
+            <div
+              className="flex w-max animate-marquee-right marquee-track"
+              style={{ animationDuration: '48s' }}
+            >
+              {[0, 1].map((dupIdx) => (
+                <div
+                  key={dupIdx}
+                  aria-hidden={dupIdx === 1}
+                  className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
+                >
+                  {sponsorRowTwo.map((partner) => {
+                    const sponsorScale =
+                      SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]';
+                    return (
+                      <div
+                        key={`${dupIdx}-${partner.name}`}
+                        title={partner.name}
+                        className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
+                      >
+                        <SmartImage
+                          src={partner.image}
+                          fallbackSrc={partner.remoteImage}
+                          alt={partner.name}
+                          fallbackText={partner.name}
+                          fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                          className={`h-[50px] sm:h-[60px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
                         />
                       </div>
                     );
