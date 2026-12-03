@@ -33,10 +33,10 @@ export const FooterSection: React.FC = () => {
                   fallbackClassName="font-display text-lg font-bold text-white"
                   width={186}
                   height={64}
-                  className="h-12 sm:h-14 w-auto object-contain"
+                  className="h-[52px] sm:h-14 w-auto object-contain"
                 />
               </div>
-              <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.68] text-[#9FB0C9]">
+              <p className="mt-4 max-w-[152px] sm:max-w-[164px] text-[12.5px] sm:text-[13px] leading-[1.55] text-[#9FB0C9]">
                 The World&apos;s Longest Running AI Show Series.
               </p>
             </ScrollReveal>
