@@ -216,31 +216,42 @@ export const PartnerWithUsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
-            {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => (
-              <motion.div
-                key={partner.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{ duration: 0.48, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex min-h-[108px] flex-col items-center justify-between overflow-hidden bg-white px-4 py-3.5 text-center transition-colors hover:bg-[#FAFBFD]"
-              >
-                <div className="flex flex-1 items-center justify-center w-full">
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
+            {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => {
+              const opticalSizeClass =
+                partner.name === 'International Business Times'
+                  ? 'max-h-[20px] sm:max-h-[26px] max-w-[90%]'
+                  : partner.name === 'Business Standard'
+                  ? 'max-h-[26px] sm:max-h-[34px] max-w-[84%]'
+                  : partner.name === 'Analytics Insight'
+                  ? 'max-h-[28px] sm:max-h-[36px] max-w-[84%]'
+                  : partner.name === 'CNN Indonesia'
+                  ? 'max-h-[52px] sm:max-h-[62px] max-w-[60%]'
+                  : partner.name === 'The CEO Magazine'
+                  ? 'max-h-[38px] sm:max-h-[46px] max-w-[74%]'
+                  : 'max-h-[38px] sm:max-h-[48px] max-w-[80%]';
+
+              return (
+                <motion.div
+                  key={partner.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.48, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                  title={partner.name}
+                  className="group flex h-[92px] sm:h-[110px] items-center justify-center overflow-hidden bg-white px-4 sm:px-8 py-4 text-center transition-colors hover:bg-[#FAFBFD]"
+                >
                   <SmartImage
                     src={partner.image}
                     fallbackSrc={partner.remoteImage}
                     alt={partner.name}
                     fallbackText={partner.name}
                     fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                    className="max-h-[48px] max-w-[80%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.05] group-hover:opacity-100"
+                    className={`${opticalSizeClass} w-auto h-auto object-contain opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100`}
                   />
-                </div>
-                <span className="mt-2 line-clamp-2 text-[11px] font-medium leading-tight text-[#526075]">
-                  {partner.name}
-                </span>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </ScrollReveal>
       </div>
