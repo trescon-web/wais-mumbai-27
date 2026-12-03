@@ -76,25 +76,25 @@ export const AftermovieSection: React.FC = () => {
     mass: 0.45,
   });
 
-  // Dramatic Apple-style expansion on desktop (0.64x -> 1.0x), gentler on phones (0.88x -> 1.0x)
-  const frameScale = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 0.88 : 0.64, 1]);
-  const frameRadius = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 16 : 32, 8]);
-  const frameY = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 16 : 36, 0]);
-  const posterScale = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 1.08 : 1.18, 1.0]);
+  // Dramatic Apple-style expansion anchored to top-center so there is never an awkward white gap below the heading
+  const frameScale = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 0.9 : 0.76, 1]);
+  const frameRadius = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 14 : 26, 8]);
+  const frameY = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 4 : 8, 0]);
+  const posterScale = useTransform(smoothProgress, [0, 1], [isCompactViewport ? 1.06 : 1.14, 1.0]);
 
   return (
     <section
       id="aftermovie"
-      className="relative overflow-x-clip border-t border-[#E2E8F0] bg-white py-14 sm:py-20 lg:py-24"
+      className="relative overflow-x-clip border-t border-[#E2E8F0] bg-white py-14 sm:py-18 lg:py-22"
     >
-      {/* Editorial Header — Center Aligned Above Video Stage */}
+      {/* Editorial Header — Center Aligned Tightly Above Video Stage */}
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        <ScrollReveal y={26} className="mb-8 sm:mb-10 text-center">
+        <ScrollReveal y={20} className="mb-5 sm:mb-6 text-center">
           <h2 className="type-h2 text-[#071224]">
             Highlights &amp;{' '}
             <span className="text-[#D49B00]">Event Aftermovie</span>
           </h2>
-          <p className="mx-auto mt-2.5 max-w-[54ch] text-[15.5px] leading-relaxed text-[#475569]">
+          <p className="mx-auto mt-2 max-w-[54ch] text-[15.5px] leading-relaxed text-[#475569]">
             Step inside the World AI Show India stage — direct voices from enterprise executives, speakers, and global technology partners.
           </p>
         </ScrollReveal>
@@ -110,7 +110,7 @@ export const AftermovieSection: React.FC = () => {
                   scale: frameScale,
                   y: frameY,
                   borderRadius: frameRadius,
-                  transformOrigin: 'center center',
+                  transformOrigin: 'top center',
                 }
           }
           className="overflow-hidden bg-[#020610] shadow-[0_32px_90px_rgba(7,18,36,0.22)] will-change-transform"
