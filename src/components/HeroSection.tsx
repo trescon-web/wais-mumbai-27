@@ -53,7 +53,7 @@ export const HeroSection: React.FC = () => {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      className="relative min-h-[min(840px,100svh)] overflow-hidden bg-[#060A12] pt-20 pb-0 sm:pt-24 lg:pt-26 flex flex-col justify-between"
+      className="relative min-h-[100svh] md:h-[100dvh] md:min-h-[560px] overflow-hidden bg-[#060A12] pt-[60px] sm:pt-[68px] lg:pt-[72px] pb-0 flex flex-col justify-between"
     >
       {/* ================= FULL-BLEED CINEMA VIDEO BACKGROUND + LAYERED EFFECTS ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -101,11 +101,11 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* ================= FOREGROUND EDITORIAL CONFERENCE CONTENT ================= */}
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 pb-8 lg:pb-12">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 py-[clamp(14px,2.8vh,40px)]">
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-9 xl:col-span-8">
             {/* Official Enlarged Hero Banner White Logo (includes 50th Global Edition • India badge) */}
-            <div className="mb-5 sm:mb-6">
+            <div className="mb-[clamp(10px,2vh,24px)]">
               <SmartImage
                 src={SITE_META.logos.heroBannerWhite}
                 fallbackSrc={SITE_META.logos.remoteHeroBannerWhite}
@@ -115,12 +115,12 @@ export const HeroSection: React.FC = () => {
                 width={380}
                 height={168}
                 loading="eager"
-                className="h-28 sm:h-36 lg:h-[156px] xl:h-[168px] w-auto object-contain drop-shadow-[0_8px_28px_rgba(0,0,0,0.52)]"
+                className="h-[clamp(80px,15.5vh,168px)] w-auto object-contain drop-shadow-[0_8px_28px_rgba(0,0,0,0.52)]"
               />
             </div>
 
             {/* Proportional 2-Line Editorial Tagline */}
-            <h1 className="max-w-[24ch] font-display text-[24px] sm:text-[32px] lg:text-[38px] xl:text-[42px] font-bold leading-[1.14] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
+            <h1 className="max-w-[24ch] font-display text-[clamp(22px,min(3.1vw,4.3vh),44px)] font-bold leading-[1.13] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
               The World&apos;s Longest Running AI Show Series{' '}
               <span className="text-[#F4C542]">
                 comes back to India.
@@ -128,29 +128,29 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             {/* Highlighted Date & Venue — Clean Minimal Scale + Icons */}
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
-              <span className="inline-flex items-center gap-2 font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-white">
-                <Calendar className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#F4C542]" aria-hidden="true" />
+            <div className="mt-[clamp(10px,2vh,22px)] flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
+              <span className="inline-flex items-center gap-2 font-display text-[clamp(18px,min(2.2vw,3vh),30px)] font-bold leading-none tracking-[-0.02em] text-white">
+                <Calendar className="h-[clamp(18px,2.4vh,24px)] w-[clamp(18px,2.4vh,24px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
-                <MapPin className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#F4C542]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-display text-[clamp(18px,min(2.2vw,3vh),30px)] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
+                <MapPin className="h-[clamp(18px,2.4vh,24px)] w-[clamp(18px,2.4vh,24px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
               </span>
             </div>
 
             {/* Concise Executive Description */}
-            <p className="mt-4 max-w-[58ch] text-[14px] sm:text-[15.5px] lg:text-[16px] leading-[1.62] text-[#D4DCE8]">
+            <p className="mt-[clamp(8px,1.6vh,18px)] max-w-[58ch] text-[clamp(13.5px,min(1.25vw,1.85vh),16px)] leading-[1.58] text-[#D4DCE8]">
               {SITE_META.subheadline}
             </p>
 
             {/* Primary & Secondary Event CTAs — Enquire for Sponsorship Highlighted */}
-            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-4 sm:gap-8">
+            <div className="mt-[clamp(14px,2.6vh,28px)] flex flex-wrap items-center gap-4 sm:gap-8">
               <a
                 href={OFFICIAL_LINKS.sponsor}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-12 sm:h-13 items-center gap-2.5 rounded-[3px] bg-[#F4C542] px-6 sm:px-7 text-[14.5px] sm:text-[15px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                className="group inline-flex h-[clamp(42px,5.4vh,52px)] items-center gap-2.5 rounded-[3px] bg-[#F4C542] px-6 sm:px-7 text-[14.5px] sm:text-[15px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
               >
                 <span>Enquire for Sponsorship</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -171,7 +171,7 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* ================= FULL-BLEED LIGHT-BLUE EVENT STATS BAR ================= */}
-      <div className="relative z-10 border-t border-[#BFDFF9] bg-[#E2F2FE]">
+      <div className="relative z-10 shrink-0 border-t border-[#BFDFF9] bg-[#E2F2FE]">
         <div className="mx-auto max-w-[1320px] px-0 sm:px-8 lg:px-10">
           <div
             aria-label="Event key statistics"
@@ -180,9 +180,9 @@ export const HeroSection: React.FC = () => {
             {HERO_EVENT_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-baseline gap-x-3 gap-y-1 bg-[#E2F2FE] px-4 py-4.5 sm:px-6 sm:py-6 lg:first:pl-0"
+                className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-baseline gap-x-3 gap-y-1 bg-[#E2F2FE] px-4 py-[clamp(12px,1.9vh,22px)] sm:px-6 lg:first:pl-0"
               >
-                <span className="font-display text-[26px] sm:text-[32px] lg:text-[36px] font-bold leading-none tracking-tight text-[#071224] tabular-nums">
+                <span className="font-display text-[clamp(22px,min(2.6vw,3.4vh),36px)] font-bold leading-none tracking-tight text-[#071224] tabular-nums">
                   {stat.value}
                 </span>
                 <span className="text-[12.5px] sm:text-[14px] lg:text-[14.5px] font-medium leading-snug text-[#2C4766]">
