@@ -217,16 +217,16 @@ export const PartnerWithUsSection: React.FC = () => {
             {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => {
               const opticalSizeClass =
                 partner.name === 'International Business Times'
-                  ? 'max-h-[20px] sm:max-h-[26px] max-w-[90%]'
+                  ? 'max-h-[14px] sm:max-h-[17px] max-w-[74%]'
                   : partner.name === 'Business Standard'
-                  ? 'max-h-[26px] sm:max-h-[34px] max-w-[84%]'
+                  ? 'max-h-[19px] sm:max-h-[23px] max-w-[66%]'
                   : partner.name === 'Analytics Insight'
-                  ? 'max-h-[28px] sm:max-h-[36px] max-w-[84%]'
+                  ? 'max-h-[20px] sm:max-h-[25px] max-w-[66%]'
                   : partner.name === 'CNN Indonesia'
-                  ? 'max-h-[52px] sm:max-h-[62px] max-w-[60%]'
+                  ? 'max-h-[36px] sm:max-h-[42px] max-w-[42%]'
                   : partner.name === 'The CEO Magazine'
-                  ? 'max-h-[38px] sm:max-h-[46px] max-w-[74%]'
-                  : 'max-h-[38px] sm:max-h-[48px] max-w-[80%]';
+                  ? 'max-h-[27px] sm:max-h-[33px] max-w-[56%]'
+                  : 'max-h-[26px] sm:max-h-[33px] max-w-[62%]';
 
               return (
                 <motion.div
@@ -236,7 +236,7 @@ export const PartnerWithUsSection: React.FC = () => {
                   viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.48, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                   title={partner.name}
-                  className="group flex h-[92px] sm:h-[110px] items-center justify-center overflow-hidden bg-white px-4 sm:px-8 py-4 text-center transition-colors hover:bg-[#FAFBFD]"
+                  className="group flex h-[78px] sm:h-[88px] items-center justify-center overflow-hidden bg-white px-4 sm:px-8 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
                 >
                   <SmartImage
                     src={partner.image}
