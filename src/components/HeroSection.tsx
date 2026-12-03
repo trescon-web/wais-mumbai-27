@@ -182,7 +182,7 @@ export const HeroSection: React.FC = () => {
             <button
               type="button"
               onClick={scrollToAftermovie}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/24 bg-[#060A12]/65 px-4 text-[12.5px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85"
+              className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-white/24 bg-[#060A12]/65 px-4 text-[12.5px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85"
             >
               <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
               <span>Watch Aftermovie</span>
