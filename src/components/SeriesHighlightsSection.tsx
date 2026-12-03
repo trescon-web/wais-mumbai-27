@@ -213,7 +213,7 @@ export const SeriesHighlightsSection: React.FC = () => {
             aria-live="polite"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
-            className="relative overflow-hidden border-y border-[#E2E8F0]"
+            className="relative overflow-hidden border border-[#E2E8F0]"
           >
             {/* Subtle Gold Auto-Advance Progress Hairline Along Top Edge */}
             {!shouldReduceMotion && (
@@ -258,7 +258,7 @@ export const SeriesHighlightsSection: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className={`${spanClass} group relative overflow-hidden bg-white px-4 py-5 sm:px-6 sm:py-7 lg:first:pl-0 transition-colors duration-300 hover:bg-[#FAFBFD]`}
+                    className={`${spanClass} group relative overflow-hidden bg-white px-4 py-5 sm:px-6 sm:py-7 transition-colors duration-300 hover:bg-[#FAFBFD]`}
                   >
                     <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
 
