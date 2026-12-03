@@ -89,13 +89,13 @@ export const Navbar: React.FC = () => {
       {/* Section 1: Sticky Nav — Full-Width 100% Solid #030814 Header */}
       <header className="fixed inset-x-0 top-0 z-40 w-full">
         <div
-          className={`flex w-full items-center justify-between border-b bg-[#030814] px-4 sm:px-8 lg:px-10 transition-all duration-300 ${
+          className={`flex w-full items-center border-b bg-[#030814] transition-all duration-300 ${
             isScrolled
               ? 'h-[52px] sm:h-14 xl:h-[60px] 2xl:h-16 border-white/14 shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
               : 'h-[60px] sm:h-16 xl:h-[68px] 2xl:h-[72px] border-white/10'
           }`}
         >
-          <div className="mx-auto flex w-full max-w-[1320px] 2xl:max-w-[1440px] items-center justify-between gap-4">
+          <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
             {/* Brand Logo — White-ink twin of wais-27-enterprise-mumbai-b1.svg for dark header */}
             <a
               href="#home"
