@@ -245,14 +245,6 @@ export const WhosInTheRoomSection: React.FC = () => {
           </p>
           <div className="flex flex-wrap gap-2.5 shrink-0">
             <a
-              href={OFFICIAL_LINKS.standards}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center rounded-[4px] border border-[#BCCBDF] bg-white px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:border-[#0052A8] hover:text-[#0052A8]"
-            >
-              Commercial Standards
-            </a>
-            <a
               href={OFFICIAL_LINKS.sponsor}
               target="_blank"
               rel="noopener noreferrer"
