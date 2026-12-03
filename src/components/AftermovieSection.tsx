@@ -7,8 +7,6 @@ import { ScrollReveal } from './ScrollReveal';
 
 interface YouTubeInfoPayload {
   playerState?: number;
-  muted?: boolean;
-  volume?: number;
 }
 
 interface YouTubeWidgetMessage {
@@ -17,8 +15,6 @@ interface YouTubeWidgetMessage {
   info?: YouTubeInfoPayload | number;
   channel?: string;
 }
-
-type PlaybackStatus = 'idle' | 'loading' | 'playing' | 'paused';
 
 const YOUTUBE_HOST_RE = /(^|\.)(youtube\.com|youtube-nocookie\.com)$/;
 const HANDSHAKE_INTERVAL_MS = 200;
@@ -31,8 +27,6 @@ const STAGE_MAX_WIDTH = 'min(94vw, 1320px, calc(65svh * 16 / 9))';
 export const AftermovieSection: React.FC = () => {
   const [hasActivated, setHasActivated] = useState(false);
   const [startedMuted, setStartedMuted] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const [playbackStatus, setPlaybackStatus] = useState<PlaybackStatus>('idle');
   const [isVideoRevealed, setIsVideoRevealed] = useState(false);
   const [isCompactViewport, setIsCompactViewport] = useState(false);
 
@@ -266,11 +260,6 @@ export const AftermovieSection: React.FC = () => {
       const infoObj =
         payload.info && typeof payload.info === 'object' ? payload.info : undefined;
 
-      // Sync mute status if user toggles volume/mute inside YouTube's native player
-      if (infoObj && typeof infoObj.muted === 'boolean') {
-        setIsMuted(infoObj.muted);
-      }
-
       // Sync real playback state
       const nextState =
         eventName === 'onStateChange' && typeof payload.info === 'number'
@@ -289,17 +278,14 @@ export const AftermovieSection: React.FC = () => {
         if (!isInViewRef.current || document.hidden) {
           pausedBySystemRef.current = true;
           sendYouTubeCommand('pauseVideo');
-          setPlaybackStatus('paused');
         } else {
           hasPlayedOnceRef.current = true;
           userPausedRef.current = false;
           pausedBySystemRef.current = false;
-          setPlaybackStatus('playing');
           revealVideo();
         }
       } else if (nextState === 2) {
         // Paused — only treat active playing->paused transitions outside system commands as user-initiated
-        setPlaybackStatus('paused');
         if (
           prevState === 1 &&
           isInViewRef.current &&
@@ -311,12 +297,7 @@ export const AftermovieSection: React.FC = () => {
           userPausedRef.current = true;
         }
         revealVideo();
-      } else if (nextState === 0) {
-        setPlaybackStatus('paused');
-      } else if (nextState === 3) {
-        setPlaybackStatus((prev) => (prev === 'playing' ? 'playing' : 'loading'));
       } else if (nextState === 5) {
-        setPlaybackStatus('loading');
         if (isInViewRef.current && !document.hidden && !userPausedRef.current) {
           pausedBySystemRef.current = false;
           sendYouTubeCommand('playVideo');
@@ -346,8 +327,6 @@ export const AftermovieSection: React.FC = () => {
             if (!prefersReducedMotionRef.current && !document.hidden) {
               hasActivatedRef.current = true;
               setStartedMuted(true);
-              setIsMuted(true);
-              setPlaybackStatus('loading');
               setHasActivated(true);
             }
           } else if (!wasInView && !document.hidden && !userPausedRef.current) {
@@ -393,8 +372,6 @@ export const AftermovieSection: React.FC = () => {
         if (isInViewRef.current && !prefersReducedMotionRef.current) {
           hasActivatedRef.current = true;
           setStartedMuted(true);
-          setIsMuted(true);
-          setPlaybackStatus('loading');
           setHasActivated(true);
         }
       } else if (isInViewRef.current && !userPausedRef.current) {
@@ -412,8 +389,6 @@ export const AftermovieSection: React.FC = () => {
     pausedBySystemRef.current = false;
     hasActivatedRef.current = true;
     setStartedMuted(false);
-    setIsMuted(false);
-    setPlaybackStatus('loading');
     setHasActivated(true);
   }, []);
 
@@ -524,37 +499,6 @@ export const AftermovieSection: React.FC = () => {
             )}
           </div>
         </motion.div>
-      </div>
-
-      {/* Zero-Overlap Cinema Utility Row — cleanly positioned beneath the 16:9 frame so it never collides with YouTube UI or captions */}
-      <div
-        className="mx-auto mt-3 sm:mt-3.5 flex min-h-9 w-full items-center justify-between gap-3 px-0.5"
-        style={{ maxWidth: STAGE_MAX_WIDTH }}
-      >
-        <div className="flex min-w-0 items-center gap-2 text-[12px] sm:text-[13px] font-medium text-[#475569]">
-          <span
-            aria-hidden="true"
-            className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-300 ${
-              playbackStatus === 'playing'
-                ? 'bg-[#D49B00] shadow-[0_0_0_3px_rgba(212,155,0,0.18)]'
-                : 'bg-[#CBD5E1]'
-            }`}
-          />
-          <span className="truncate">
-            {playbackStatus === 'playing'
-              ? isMuted
-                ? 'Playing muted'
-                : 'Audio enabled'
-              : playbackStatus === 'paused'
-                ? 'Paused'
-                : 'Official Aftermovie'}
-            <span className="hidden sm:inline text-[#64748B]">
-              {playbackStatus === 'idle' || playbackStatus === 'loading'
-                ? ' · World AI Show India'
-                : ' · Official Event Aftermovie'}
-            </span>
-          </span>
-        </div>
       </div>
     </section>
   );
