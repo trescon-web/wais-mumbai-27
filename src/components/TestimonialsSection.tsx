@@ -29,12 +29,23 @@ const SPONSOR_OPTICAL_SCALE: Record<string, string> = {
 };
 
 export const TestimonialsSection: React.FC = () => {
+  const [logoWallTab, setLogoWallTab] = useState<'sponsors' | 'governments'>('sponsors');
+  const [isLogoWallHovered, setIsLogoWallHovered] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
   const pointerStartX = useRef<number | null>(null);
   const total = TESTIMONIALS.length;
+
+  // Auto-slide logo wall smoothly between Sponsors & Partners and Governments & Bodies every 5.5s
+  useEffect(() => {
+    if (isLogoWallHovered || shouldReduceMotion) return;
+    const timer = window.setInterval(() => {
+      setLogoWallTab((prev) => (prev === 'sponsors' ? 'governments' : 'sponsors'));
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [isLogoWallHovered, shouldReduceMotion, logoWallTab]);
 
   const handleStep = useCallback(
     (direction: 'prev' | 'next') => {
@@ -75,181 +86,99 @@ export const TestimonialsSection: React.FC = () => {
     return 'back';
   };
 
-  const govRowOne = GOVERNMENTS_AND_ASSOCIATIONS.slice(0, 8);
-  const govRowTwo = GOVERNMENTS_AND_ASSOCIATIONS.slice(8, 16);
-  const sponsorRowOne = PAST_SPONSORS.slice(0, 8);
-  const sponsorRowTwo = PAST_SPONSORS.slice(8, 16);
-
   return (
     <section
       id="testimonials"
       className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-[54px] sm:py-[62px] lg:py-[72px]"
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        {/* ================= SLIDER 1: GOVERNMENTS & PUBLIC SECTOR BODIES ================= */}
-        <ScrollReveal y={24} className="mb-6 sm:mb-7 text-center">
-          <h2 className="type-h2 text-[#071224]">
-            Governments &amp;{' '}
-            <span className="text-[#D49B00]">Public Sector Bodies</span>
-          </h2>
-          <p className="mx-auto mt-2.5 max-w-[56ch] text-[15px] sm:text-[15.5px] leading-relaxed text-[#3D4F69]">
-            Ministries, regulatory authorities, and sovereign digital initiatives across India &amp; MENA
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal y={26} duration={0.6} className="mb-12 sm:mb-14">
-          <div className="relative space-y-3.5 overflow-hidden py-1.5">
-            {/* Soft Left & Right Edge Fades Matching #EBF6FE Surface */}
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-[#EBF6FE] via-[#EBF6FE]/80 to-transparent"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 bg-gradient-to-l from-[#EBF6FE] via-[#EBF6FE]/80 to-transparent"
-              aria-hidden="true"
-            />
-
-            {/* Row 1: Glides Left */}
-            <div
-              className="flex w-max animate-marquee-left marquee-track"
-              style={{ animationDuration: '42s' }}
-            >
-              {[0, 1].map((dupIdx) => (
-                <div
-                  key={dupIdx}
-                  aria-hidden={dupIdx === 1}
-                  className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
-                >
-                  {govRowOne.map((partner) => (
-                    <div
-                      key={`${dupIdx}-${partner.name}`}
-                      title={partner.name}
-                      className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
-                    >
-                      <SmartImage
-                        src={partner.image}
-                        fallbackSrc={partner.remoteImage}
-                        alt={partner.name}
-                        fallbackText={partner.name}
-                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                        className="max-h-[52px] sm:max-h-[60px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            {/* Row 2: Counter-Glides Right */}
-            <div
-              className="flex w-max animate-marquee-right marquee-track"
-              style={{ animationDuration: '46s' }}
-            >
-              {[0, 1].map((dupIdx) => (
-                <div
-                  key={dupIdx}
-                  aria-hidden={dupIdx === 1}
-                  className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
-                >
-                  {govRowTwo.map((partner) => (
-                    <div
-                      key={`${dupIdx}-${partner.name}`}
-                      title={partner.name}
-                      className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
-                    >
-                      <SmartImage
-                        src={partner.image}
-                        fallbackSrc={partner.remoteImage}
-                        alt={partner.name}
-                        fallbackText={partner.name}
-                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                        className="max-h-[52px] sm:max-h-[60px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
-
-        {/* ================= SLIDER 2: PAST SERIES SPONSORS & PARTNERS ================= */}
-        <ScrollReveal y={24} className="mb-6 sm:mb-7 text-center">
+        {/* Section Heading for Past Series Sponsors & Partners */}
+        <ScrollReveal y={24} className="mb-8 sm:mb-9 text-center">
           <h2 className="type-h2 text-[#071224]">
             Past Series{' '}
             <span className="text-[#D49B00]">Sponsors &amp; Partners</span>
           </h2>
-          <p className="mx-auto mt-2.5 max-w-[56ch] text-[15px] sm:text-[15.5px] leading-relaxed text-[#3D4F69]">
-            Global enterprise technology leaders, hyperscalers, and AI pioneers
+          <p className="mx-auto mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#3D4F69]">
+            Global enterprise technology leaders and public sector institutions
           </p>
         </ScrollReveal>
 
-        <ScrollReveal y={26} duration={0.6}>
-          <div className="relative space-y-3.5 overflow-hidden py-1.5">
-            {/* Soft Left & Right Edge Fades Matching #EBF6FE Surface */}
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-20 bg-gradient-to-r from-[#EBF6FE] via-[#EBF6FE]/80 to-transparent"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 bg-gradient-to-l from-[#EBF6FE] via-[#EBF6FE]/80 to-transparent"
-              aria-hidden="true"
-            />
-
-            {/* Row 1: Glides Left */}
-            <div
-              className="flex w-max animate-marquee-left marquee-track"
-              style={{ animationDuration: '44s' }}
-            >
-              {[0, 1].map((dupIdx) => (
-                <div
-                  key={dupIdx}
-                  aria-hidden={dupIdx === 1}
-                  className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
-                >
-                  {sponsorRowOne.map((partner) => {
-                    const sponsorScale =
-                      SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]';
-                    return (
-                      <div
-                        key={`${dupIdx}-${partner.name}`}
-                        title={partner.name}
-                        className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
-                      >
-                        <SmartImage
-                          src={partner.image}
-                          fallbackSrc={partner.remoteImage}
-                          alt={partner.name}
-                          fallbackText={partner.name}
-                          fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                          className={`h-[50px] sm:h-[60px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
+        {/* ================= PART 1: AUTO-SLIDING TABBED LOGO WALL ================= */}
+        <ScrollReveal
+          y={32}
+          scale={0.985}
+          duration={0.65}
+          className="rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
+        >
+          <div
+            onMouseEnter={() => setIsLogoWallHovered(true)}
+            onMouseLeave={() => setIsLogoWallHovered(false)}
+          >
+            <div className="mb-5 flex justify-center">
+              <div
+                role="tablist"
+                aria-label="Past series sponsors, partners, and governments"
+                className="inline-flex rounded-[6px] border border-[#D2EAFC] bg-[#F2F9FF] p-1"
+              >
+                {(
+                  [
+                    { key: 'sponsors', label: 'Sponsors & Partners' },
+                    { key: 'governments', label: 'Governments & Bodies' },
+                  ] as const
+                ).map((tab) => {
+                  const isSelected = logoWallTab === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setLogoWallTab(tab.key)}
+                      className={`relative rounded-[4px] px-4 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                        isSelected
+                          ? 'text-[#F4C542]'
+                          : 'text-[#475569] hover:text-[#071224]'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="logo-wall-tab-pill"
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0.1 }
+                              : { type: 'spring', stiffness: 420, damping: 34 }
+                          }
+                          className="absolute inset-0 rounded-[4px] bg-[#071224] shadow-xs"
                         />
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Row 2: Counter-Glides Right */}
-            <div
-              className="flex w-max animate-marquee-right marquee-track"
-              style={{ animationDuration: '48s' }}
-            >
-              {[0, 1].map((dupIdx) => (
+            {/* Smooth 2-Slide Horizontal Track (Zero Vertical Height Shift Between Tabs) */}
+            <div className="overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
+              <div
+                className="flex w-[200%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                style={{
+                  transform: `translate3d(${logoWallTab === 'sponsors' ? '0%' : '-50%'}, 0, 0)`,
+                }}
+              >
+                {/* Slide 1: Sponsors & Partners */}
                 <div
-                  key={dupIdx}
-                  aria-hidden={dupIdx === 1}
-                  className="flex shrink-0 items-center gap-3.5 sm:gap-4 pr-3.5 sm:pr-4"
+                  aria-hidden={logoWallTab !== 'sponsors'}
+                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
                 >
-                  {sponsorRowTwo.map((partner) => {
+                  {PAST_SPONSORS.map((partner) => {
                     const sponsorScale =
                       SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]';
                     return (
                       <div
-                        key={`${dupIdx}-${partner.name}`}
+                        key={partner.name}
+                        className="group flex h-[104px] sm:h-[114px] flex-col items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
                         title={partner.name}
-                        className="group flex h-[84px] sm:h-[94px] w-[168px] sm:w-[202px] shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#C7E4FA] bg-white px-4 py-3 shadow-[0_6px_20px_rgba(7,18,36,0.04)] transition-all duration-300 hover:border-[#0091F0]/60 hover:shadow-[0_10px_28px_rgba(7,18,36,0.08)]"
                       >
                         <SmartImage
                           src={partner.image}
@@ -257,18 +186,41 @@ export const TestimonialsSection: React.FC = () => {
                           alt={partner.name}
                           fallbackText={partner.name}
                           fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                          className={`h-[50px] sm:h-[60px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
+                          className={`h-[64px] sm:h-[76px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
                         />
                       </div>
                     );
                   })}
                 </div>
-              ))}
+
+                {/* Slide 2: Governments & Bodies */}
+                <div
+                  aria-hidden={logoWallTab !== 'governments'}
+                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
+                >
+                  {GOVERNMENTS_AND_ASSOCIATIONS.map((partner) => (
+                    <div
+                      key={partner.name}
+                      className="group flex h-[104px] sm:h-[114px] items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
+                      title={partner.name}
+                    >
+                      <SmartImage
+                        src={partner.image}
+                        fallbackSrc={partner.remoteImage}
+                        alt={partner.name}
+                        fallbackText={partner.name}
+                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                        className="max-h-[64px] sm:max-h-[76px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </ScrollReveal>
 
-        {/* Centered Enquire Now CTA Below Logo Sliders */}
+        {/* Centered Enquire Now CTA Below Logo Wall */}
         <ScrollReveal y={18} delay={0.06} className="mt-8 mb-14 flex justify-center">
           <a
             href={OFFICIAL_LINKS.sponsor}
