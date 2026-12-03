@@ -419,8 +419,8 @@ export const AftermovieSection: React.FC = () => {
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={20} className="mb-5 sm:mb-6 text-center">
           <h2 className="type-h2 text-[#071224]">
-            Highlights &amp;{' '}
-            <span className="text-[#D49B00]">Event Aftermovie</span>
+            What clients{' '}
+            <span className="text-[#D49B00]">say about us</span>
           </h2>
         </ScrollReveal>
       </div>
