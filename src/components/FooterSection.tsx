@@ -31,13 +31,13 @@ export const FooterSection: React.FC = () => {
                   alt="World AI Show: The Enterprise Edition — Mumbai"
                   fallbackText="WORLD AI SHOW"
                   fallbackClassName="font-display text-lg font-bold text-white"
-                  width={186}
-                  height={64}
-                  className="h-[52px] sm:h-14 w-auto object-contain"
+                  width={210}
+                  height={72}
+                  className="h-16 sm:h-[72px] w-auto object-contain"
                 />
               </div>
-              <p className="mt-4 max-w-[152px] sm:max-w-[164px] text-[12.5px] sm:text-[13px] leading-[1.55] text-[#9FB0C9]">
-                The World&apos;s Longest Running AI Show Series.
+              <p className="mt-4 max-w-[186px] sm:max-w-[210px] text-[13.5px] sm:text-[14.5px] leading-[1.55] text-[#9FB0C9]">
+                The World&apos;s Longest Running AI Show Series
               </p>
             </ScrollReveal>
 
