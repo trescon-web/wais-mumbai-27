@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, TALKING_POINTS } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -65,7 +65,6 @@ export const AgendaSection: React.FC = () => {
   );
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
@@ -102,12 +101,12 @@ export const AgendaSection: React.FC = () => {
 
   // Gentle auto-advance every 5.5s (pauses on hover or reduced motion)
   useEffect(() => {
-    if (!isAutoPlay || isHovered || shouldReduceMotion) return;
+    if (isHovered || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       handleStep('next');
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [isAutoPlay, isHovered, shouldReduceMotion, handleStep]);
+  }, [isHovered, shouldReduceMotion, handleStep]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     pointerStartX.current = e.clientX;
@@ -345,42 +344,11 @@ export const AgendaSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Unified Clean Navigation Bar Below Stage (Prev / Next / Pause + Centered Gold Progress Track) */}
-          <div className="mt-8 grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
-            <div className="flex items-center justify-center gap-2 sm:justify-start">
-              <button
-                type="button"
-                onClick={() => handleStep('prev')}
-                aria-label="Previous talking point"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleStep('next')}
-                aria-label="Next talking point"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsAutoPlay((prev) => !prev)}
-                aria-label={isAutoPlay ? 'Pause agenda slider' : 'Play agenda slider'}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#64748B] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
-              >
-                {isAutoPlay ? (
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-
+          {/* Centered Animated Gold Progress Track Below Stage */}
+          <div className="mt-8 flex justify-center">
             <div
               aria-hidden="true"
-              className="relative mx-auto h-[2.5px] w-48 sm:w-64 lg:w-72 overflow-hidden bg-[#DCE4EE]"
+              className="relative h-[2.5px] w-48 sm:w-64 lg:w-72 overflow-hidden bg-[#DCE4EE]"
             >
               <motion.div
                 className="absolute inset-y-0 left-0 bg-[#D49B00]"
@@ -388,8 +356,6 @@ export const AgendaSection: React.FC = () => {
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               />
             </div>
-
-            <div className="hidden sm:block" aria-hidden="true" />
           </div>
         </motion.div>
       </div>
