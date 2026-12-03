@@ -137,7 +137,7 @@ export const SeriesHighlightsSection: React.FC = () => {
                     className={`${spanClass} group relative flex flex-col justify-center bg-white px-4 py-5 sm:px-6 sm:py-7 lg:first:pl-0 transition-colors hover:bg-[#FAFBFD]`}
                   >
                     <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#F4C542] transition-transform duration-300 group-hover:scale-x-100" />
-                    <div className="type-kpi text-[#071224]">
+                    <div className="font-display text-[28px] sm:text-[32px] lg:text-[36px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#071224]">
                       <AnimatedCounter value={item.value} />
                     </div>
                     <div className="mt-2 font-sans text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] text-[#475569]">
