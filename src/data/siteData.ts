@@ -570,9 +570,9 @@ export const FOOTER_LINKS = {
   ],
   enquiries: [
     { label: 'Book Tickets', href: OFFICIAL_LINKS.delegate },
-    { label: 'Enquire for Sponsorship', href: OFFICIAL_LINKS.sponsor },
     { label: 'Apply to Speak', href: OFFICIAL_LINKS.speaker },
     { label: 'Apply for Partnership', href: OFFICIAL_LINKS.partnership },
+    { label: 'Enquire for Sponsorship', href: OFFICIAL_LINKS.sponsor },
   ],
   organiser: [
     { label: 'Trescon', href: 'https://www.tresconglobal.com/' },
