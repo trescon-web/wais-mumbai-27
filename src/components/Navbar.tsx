@@ -89,14 +89,14 @@ export const Navbar: React.FC = () => {
       {/* Section 1: Sticky Nav — Logo · Home · Agenda · Speakers · Partners · Networking [Book Tickets] [Enquire Now] */}
       <header
         className={`fixed inset-x-0 z-40 transition-all duration-300 ${
-          isScrolled ? 'top-3 px-3 sm:px-5' : 'top-0 px-0'
+          isScrolled ? 'top-2.5 px-3 sm:px-5' : 'top-0 px-0'
         }`}
       >
         <div
           className={`mx-auto flex items-center justify-between transition-all duration-300 ${
             isScrolled
-              ? 'h-16 sm:h-[72px] xl:h-20 2xl:h-[88px] max-w-[1320px] 2xl:max-w-[1440px] rounded-[8px] border border-white/14 bg-[#030814]/92 px-4 sm:px-6 xl:px-8 shadow-[0_16px_48px_rgba(0,0,0,0.48)] backdrop-blur-xl'
-              : 'h-20 sm:h-[84px] xl:h-[92px] 2xl:h-24 max-w-none border-b border-white/10 bg-[#030814]/82 px-4 sm:px-8 lg:px-10 backdrop-blur-md'
+              ? 'h-[52px] sm:h-14 xl:h-[60px] 2xl:h-16 max-w-[1320px] 2xl:max-w-[1440px] rounded-[8px] border border-white/14 bg-[#030814]/92 px-4 sm:px-6 xl:px-7 shadow-[0_14px_40px_rgba(0,0,0,0.46)] backdrop-blur-xl'
+              : 'h-[60px] sm:h-16 xl:h-[68px] 2xl:h-[72px] max-w-none border-b border-white/10 bg-[#030814]/82 px-4 sm:px-8 lg:px-10 backdrop-blur-md'
           }`}
         >
           <div className={`mx-auto flex w-full items-center justify-between gap-4 ${isScrolled ? '' : 'max-w-[1320px] 2xl:max-w-[1440px]'}`}>
@@ -107,7 +107,7 @@ export const Navbar: React.FC = () => {
                 e.preventDefault();
                 handleNavigate('#home');
               }}
-              className="flex shrink-0 items-center py-1"
+              className="flex shrink-0 items-center py-0.5"
               aria-label="World AI Show: Mumbai 2027 Home"
             >
               <SmartImage
@@ -121,15 +121,15 @@ export const Navbar: React.FC = () => {
                 loading="eager"
                 className={`w-auto object-contain transition-all duration-300 ${
                   isScrolled
-                    ? 'h-8 sm:h-10 lg:h-11 xl:h-[52px] 2xl:h-[60px]'
-                    : 'h-9 sm:h-11 lg:h-12 xl:h-[56px] 2xl:h-[64px]'
+                    ? 'h-7 sm:h-8 lg:h-9 xl:h-10 2xl:h-11'
+                    : 'h-8 sm:h-9 lg:h-10 xl:h-11 2xl:h-12'
                 }`}
               />
             </a>
 
             {/* Persistent Desktop Navigation (>=1024px — Right-Aligned Beside CTAs) */}
             <nav aria-label="Primary navigation" className="hidden lg:flex ml-auto mr-2 xl:mr-5 items-center">
-              <ul className="flex items-center gap-0.5 xl:gap-2.5 2xl:gap-3">
+              <ul className="flex items-center gap-0.5 xl:gap-2 2xl:gap-2.5">
                 {NAV_ITEMS.map((item) => {
                   const active = isNavItemActive(item.href);
                   return (
@@ -141,13 +141,13 @@ export const Navbar: React.FC = () => {
                           e.preventDefault();
                           handleNavigate(item.href);
                         }}
-                        className={`relative flex h-11 items-center whitespace-nowrap rounded-[4px] px-2.5 xl:px-3.5 text-[13.5px] xl:text-[15px] 2xl:text-[15.5px] font-medium transition-colors ${
+                        className={`relative flex h-9 items-center whitespace-nowrap rounded-[4px] px-2.5 xl:px-3 text-[13.5px] xl:text-[14.5px] font-medium transition-colors ${
                           active ? 'text-white' : 'text-[#B4C4DA] hover:text-white'
                         }`}
                       >
                         <span>{item.label}</span>
                         {active && (
-                          <span className="absolute inset-x-2.5 xl:inset-x-3.5 bottom-1.5 h-[2px] bg-[#F4C542]" />
+                          <span className="absolute inset-x-2.5 xl:inset-x-3 bottom-1 h-[2px] bg-[#F4C542]" />
                         )}
                       </a>
                     </li>
@@ -157,12 +157,12 @@ export const Navbar: React.FC = () => {
             </nav>
 
             {/* Right CTA Buttons: [Book Tickets] (Secondary) [Enquire Now] (Highlighted Primary) */}
-            <div className="flex items-center gap-2 sm:gap-2.5 2xl:gap-3">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               <a
                 href={OFFICIAL_LINKS.delegate}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:inline-flex h-10 xl:h-11 2xl:h-12 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/24 bg-white/[0.04] px-3.5 xl:px-4.5 2xl:px-5 text-[13px] xl:text-[14px] font-semibold text-[#F4F7FB] transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
+                className="hidden md:inline-flex h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/24 bg-white/[0.04] px-3.5 xl:px-4 text-[13px] xl:text-[13.5px] font-semibold text-[#F4F7FB] transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
               >
                 <span>Book Tickets</span>
               </a>
@@ -171,10 +171,10 @@ export const Navbar: React.FC = () => {
                 href={OFFICIAL_LINKS.sponsor}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 sm:h-10 xl:h-11 2xl:h-12 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#F4C542] px-3 sm:px-3.5 xl:px-4.5 2xl:px-5 text-[12.5px] sm:text-[13px] xl:text-[14px] font-semibold text-[#030814] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                className="inline-flex h-8.5 sm:h-9 xl:h-9.5 2xl:h-10 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#F4C542] px-3 sm:px-3.5 xl:px-4 text-[12.5px] sm:text-[13px] xl:text-[13.5px] font-semibold text-[#030814] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
               >
                 <span>Enquire Now</span>
-                <ArrowUpRight className="h-3.5 w-3.5 2xl:h-4 2xl:w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
               <button
@@ -183,9 +183,9 @@ export const Navbar: React.FC = () => {
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav-drawer"
-                className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-[4px] border border-white/18 bg-white/[0.04] text-[#F4F7FB] transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-[4px] border border-white/18 bg-white/[0.04] text-[#F4F7FB] transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
               >
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
             </div>
           </div>
