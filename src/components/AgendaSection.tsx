@@ -345,9 +345,9 @@ export const AgendaSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Unified Clean Navigation Bar Below Stage (Prev / Next / Pause + Gold Progress Track) */}
-          <div className="mt-7 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
+          {/* Unified Clean Navigation Bar Below Stage (Prev / Next / Pause + Centered Gold Progress Track) */}
+          <div className="mt-8 grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
+            <div className="flex items-center justify-center gap-2 sm:justify-start">
               <button
                 type="button"
                 onClick={() => handleStep('prev')}
@@ -380,7 +380,7 @@ export const AgendaSection: React.FC = () => {
 
             <div
               aria-hidden="true"
-              className="relative h-[2px] flex-1 max-w-[180px] sm:max-w-[240px] lg:max-w-[280px] overflow-hidden bg-[#DCE4EE]"
+              className="relative mx-auto h-[2.5px] w-48 sm:w-64 lg:w-72 overflow-hidden bg-[#DCE4EE]"
             >
               <motion.div
                 className="absolute inset-y-0 left-0 bg-[#D49B00]"
@@ -388,6 +388,8 @@ export const AgendaSection: React.FC = () => {
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               />
             </div>
+
+            <div className="hidden sm:block" aria-hidden="true" />
           </div>
         </motion.div>
       </div>
