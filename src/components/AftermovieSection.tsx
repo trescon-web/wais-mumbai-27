@@ -417,14 +417,11 @@ export const AftermovieSection: React.FC = () => {
     >
       {/* Editorial Header — Center Aligned Tightly Above Video Stage */}
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        <ScrollReveal y={20} className="mb-4 sm:mb-5 text-center">
+        <ScrollReveal y={20} className="mb-5 sm:mb-6 text-center">
           <h2 className="type-h2 text-[#071224]">
             Highlights &amp;{' '}
             <span className="text-[#D49B00]">Event Aftermovie</span>
           </h2>
-          <p className="mx-auto mt-1.5 max-w-[54ch] text-[15.5px] leading-relaxed text-[#475569]">
-            Step inside the World AI Show India stage — direct voices from enterprise executives, speakers, and global technology partners.
-          </p>
         </ScrollReveal>
       </div>
 
