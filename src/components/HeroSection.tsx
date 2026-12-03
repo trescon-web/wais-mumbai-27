@@ -124,7 +124,7 @@ export const HeroSection: React.FC = () => {
               <span className="block sm:whitespace-nowrap">
                 The World&apos;s Longest Running AI Show Series
               </span>
-              <span className="block text-white">
+              <span className="block text-[#F4C542]">
                 comes back to India.
               </span>
             </h1>
