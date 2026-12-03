@@ -125,7 +125,7 @@ export const SeriesHighlightsSection: React.FC = () => {
         if (e.key === 'ArrowRight') selectTab('reach');
         if (e.key === 'ArrowLeft') selectTab('highlights');
       }}
-      className="relative border-t border-[#E2E8F0] bg-white py-14 sm:py-16 lg:py-[72px]"
+      className="relative border-t border-[#E2E8F0] bg-white pt-14 sm:pt-16 lg:pt-[72px] pb-6 sm:pb-8 lg:pb-9"
     >
       <span id="our-reach" className="sr-only" aria-hidden="true" />
 
