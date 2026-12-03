@@ -224,7 +224,7 @@ export const TestimonialsSection: React.FC = () => {
                   {GOVERNMENTS_AND_ASSOCIATIONS.map((partner) => (
                     <div
                       key={partner.name}
-                      className="group flex h-[104px] sm:h-[114px] flex-col items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
+                      className="group flex h-[104px] sm:h-[114px] items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
                       title={partner.name}
                     >
                       <SmartImage
@@ -233,11 +233,8 @@ export const TestimonialsSection: React.FC = () => {
                         alt={partner.name}
                         fallbackText={partner.name}
                         fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                        className="max-h-[52px] sm:max-h-[58px] max-w-[78%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.05] group-hover:opacity-100"
+                        className="max-h-[64px] sm:max-h-[76px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
                       />
-                      <span className="mt-2 line-clamp-1 text-[11px] font-medium text-[#526075]">
-                        {partner.name}
-                      </span>
                     </div>
                   ))}
                 </div>
