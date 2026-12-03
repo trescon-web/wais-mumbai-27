@@ -30,14 +30,23 @@ const SPONSOR_OPTICAL_SCALE: Record<string, string> = {
 
 export const TestimonialsSection: React.FC = () => {
   const [logoWallTab, setLogoWallTab] = useState<'sponsors' | 'governments'>('sponsors');
+  const [isLogoWallHovered, setIsLogoWallHovered] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
   const pointerStartX = useRef<number | null>(null);
-  const activeLogos = logoWallTab === 'sponsors' ? PAST_SPONSORS : GOVERNMENTS_AND_ASSOCIATIONS;
   const total = TESTIMONIALS.length;
+
+  // Auto-slide logo wall smoothly between Enterprise Sponsors and Governments & Bodies every 5.5s
+  useEffect(() => {
+    if (isLogoWallHovered || shouldReduceMotion) return;
+    const timer = window.setInterval(() => {
+      setLogoWallTab((prev) => (prev === 'sponsors' ? 'governments' : 'sponsors'));
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [isLogoWallHovered, shouldReduceMotion, logoWallTab]);
 
   const handleStep = useCallback(
     (direction: 'prev' | 'next') => {
@@ -107,7 +116,7 @@ export const TestimonialsSection: React.FC = () => {
           </a>
         </ScrollReveal>
 
-        {/* ================= PART 1: LOGO WALL OF PAST SERIES PARTNERS & SPONSORS ================= */}
+        {/* ================= PART 1: AUTO-SLIDING LOGO WALL OF PAST SERIES PARTNERS & SPONSORS ================= */}
         <ScrollReveal
           y={32}
           scale={0.985}
@@ -115,78 +124,125 @@ export const TestimonialsSection: React.FC = () => {
           delay={0.06}
           className="mb-14 rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
         >
-          <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h3 className="font-display text-lg sm:text-xl font-semibold text-[#071224]">
-                Past Series Partners &amp; Sponsors
-              </h3>
-              <p className="mt-1 text-[13.5px] text-[#475569]">
-                Global enterprise technology leaders and public sector institutions
-              </p>
+          <div
+            onMouseEnter={() => setIsLogoWallHovered(true)}
+            onMouseLeave={() => setIsLogoWallHovered(false)}
+          >
+            <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="font-display text-lg sm:text-xl font-semibold text-[#071224]">
+                  Past Series Partners &amp; Sponsors
+                </h3>
+                <p className="mt-1 text-[13.5px] text-[#475569]">
+                  Global enterprise technology leaders and public sector institutions
+                </p>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Past series sponsors and governments"
+                className="inline-flex rounded-[6px] border border-[#D2EAFC] bg-[#F2F9FF] p-1"
+              >
+                {(
+                  [
+                    { key: 'sponsors', label: 'Enterprise Sponsors' },
+                    { key: 'governments', label: 'Governments & Bodies' },
+                  ] as const
+                ).map((tab) => {
+                  const isSelected = logoWallTab === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setLogoWallTab(tab.key)}
+                      className={`relative rounded-[4px] px-4 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                        isSelected
+                          ? 'text-[#F4C542]'
+                          : 'text-[#475569] hover:text-[#071224]'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="logo-wall-tab-pill"
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0.1 }
+                              : { type: 'spring', stiffness: 420, damping: 34 }
+                          }
+                          className="absolute inset-0 rounded-[4px] bg-[#071224] shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="inline-flex rounded-[6px] border border-[#D2EAFC] bg-[#F2F9FF] p-1">
-              <button
-                type="button"
-                aria-pressed={logoWallTab === 'sponsors'}
-                onClick={() => setLogoWallTab('sponsors')}
-                className={`rounded-[4px] px-4 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                  logoWallTab === 'sponsors'
-                    ? 'bg-[#071224] text-[#F4C542] shadow-xs'
-                    : 'text-[#475569] hover:text-[#071224]'
-                }`}
+            {/* Smooth 2-Slide Horizontal Track (Zero Vertical Height Shift Between Sponsors & Governments) */}
+            <div className="overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
+              <div
+                className="flex w-[200%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+                style={{
+                  transform: `translate3d(${logoWallTab === 'sponsors' ? '0%' : '-50%'}, 0, 0)`,
+                }}
               >
-                Enterprise Sponsors
-              </button>
-              <button
-                type="button"
-                aria-pressed={logoWallTab === 'governments'}
-                onClick={() => setLogoWallTab('governments')}
-                className={`rounded-[4px] px-4 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                  logoWallTab === 'governments'
-                    ? 'bg-[#071224] text-[#F4C542] shadow-xs'
-                    : 'text-[#475569] hover:text-[#071224]'
-                }`}
-              >
-                Governments &amp; Bodies
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
-            {activeLogos.map((partner) => {
-              const sponsorScale =
-                SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]';
-              return (
+                {/* Slide 1: Enterprise Sponsors */}
                 <div
-                  key={partner.name}
-                  className={`group flex flex-col items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD] ${
-                    logoWallTab === 'sponsors'
-                      ? 'h-[88px] sm:h-[104px]'
-                      : 'h-[104px] sm:h-[116px]'
-                  }`}
-                  title={partner.name}
+                  aria-hidden={logoWallTab !== 'sponsors'}
+                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
                 >
-                  <SmartImage
-                    src={partner.image}
-                    fallbackSrc={partner.remoteImage}
-                    alt={partner.name}
-                    fallbackText={partner.name}
-                    fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                    className={
-                      logoWallTab === 'sponsors'
-                        ? `h-[64px] sm:h-[76px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`
-                        : 'max-h-[52px] sm:max-h-[58px] max-w-[78%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.05] group-hover:opacity-100'
-                    }
-                  />
-                  {logoWallTab === 'governments' && (
-                    <span className="mt-2 line-clamp-1 text-[11px] font-medium text-[#526075]">
-                      {partner.name}
-                    </span>
-                  )}
+                  {PAST_SPONSORS.map((partner) => {
+                    const sponsorScale =
+                      SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]';
+                    return (
+                      <div
+                        key={partner.name}
+                        className="group flex h-[104px] sm:h-[114px] flex-col items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
+                        title={partner.name}
+                      >
+                        <SmartImage
+                          src={partner.image}
+                          fallbackSrc={partner.remoteImage}
+                          alt={partner.name}
+                          fallbackText={partner.name}
+                          fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                          className={`h-[64px] sm:h-[76px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
+
+                {/* Slide 2: Governments & Bodies */}
+                <div
+                  aria-hidden={logoWallTab !== 'governments'}
+                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
+                >
+                  {GOVERNMENTS_AND_ASSOCIATIONS.map((partner) => (
+                    <div
+                      key={partner.name}
+                      className="group flex h-[104px] sm:h-[114px] flex-col items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
+                      title={partner.name}
+                    >
+                      <SmartImage
+                        src={partner.image}
+                        fallbackSrc={partner.remoteImage}
+                        alt={partner.name}
+                        fallbackText={partner.name}
+                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                        className="max-h-[52px] sm:max-h-[58px] max-w-[78%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.05] group-hover:opacity-100"
+                      />
+                      <span className="mt-2 line-clamp-1 text-[11px] font-medium text-[#526075]">
+                        {partner.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </ScrollReveal>
 
