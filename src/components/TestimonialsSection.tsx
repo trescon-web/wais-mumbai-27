@@ -490,8 +490,8 @@ export const TestimonialsSection: React.FC = () => {
             })}
           </div>
 
-          {/* Centered Controls & Expanding Gold Pill Indicators */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+          {/* Centered Prev / Next Controls */}
+          <div className="mt-5 flex items-center justify-center gap-3.5">
             <button
               type="button"
               onClick={() => handleStep('prev')}
@@ -500,31 +500,6 @@ export const TestimonialsSection: React.FC = () => {
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
-
-            <div
-              className="flex items-center justify-center gap-2"
-              role="tablist"
-              aria-label="Jump to testimonial"
-            >
-              {TESTIMONIALS.map((item, idx) => {
-                const isCurrent = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isCurrent}
-                    aria-label={`Show ${item.organization} testimonial`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      isCurrent
-                        ? 'w-9 bg-[#D49B00]'
-                        : 'w-2 bg-[#071224]/20 hover:bg-[#071224]/45'
-                    }`}
-                  />
-                );
-              })}
-            </div>
 
             <button
               type="button"

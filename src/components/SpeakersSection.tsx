@@ -357,8 +357,8 @@ export const SpeakersSection: React.FC = () => {
           </div>
         </ScrollReveal>
 
-        {/* Centered Navigation Controls & Expanding Gold Indicators */}
-        <ScrollReveal y={18} delay={0.18} className="mt-9 sm:mt-11 flex flex-wrap items-center justify-center gap-3.5">
+        {/* Centered Prev / Next Navigation Controls */}
+        <ScrollReveal y={18} delay={0.18} className="mt-9 sm:mt-11 flex items-center justify-center gap-3.5">
           <button
             type="button"
             onClick={() => handleStep('prev')}
@@ -367,27 +367,6 @@ export const SpeakersSection: React.FC = () => {
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
-
-          <div className="flex items-center gap-2" role="tablist" aria-label="Jump to speaker">
-            {PAST_SPEAKERS.map((speaker, idx) => {
-              const isCurrent = idx === activeIndex;
-              return (
-                <button
-                  key={speaker.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  aria-label={`Show ${speaker.name}`}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    isCurrent
-                      ? 'w-9 bg-[#F4C542]'
-                      : 'w-2 bg-white/30 hover:bg-white/60'
-                  }`}
-                />
-              );
-            })}
-          </div>
 
           <button
             type="button"
