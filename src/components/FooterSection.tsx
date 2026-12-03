@@ -91,7 +91,7 @@ export const FooterSection: React.FC = () => {
               className="flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center"
             >
               <p className="text-[12.5px] leading-relaxed text-[#7E92AE]">
-                © 2026–2027 World AI Show: Mumbai 2027. All rights reserved. Organised by Trescon.
+                © 2026–2027 World AI Show: Mumbai 2027. All rights reserved. Organised by Trescon
               </p>
 
               <nav aria-label="Social media links" className="flex items-center gap-2.5">
