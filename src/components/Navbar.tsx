@@ -22,7 +22,7 @@ export const Navbar: React.FC = () => {
 
   // Scroll-spy for active section indicator
   useEffect(() => {
-    const ids = ['home', 'series-highlights', 'our-reach', 'speakers', 'agenda', 'networking', 'testimonials', 'partners', 'tickets', 'faq', 'aftermovie'];
+    const ids = ['home', 'series-highlights', 'our-reach', 'aftermovie', 'speakers', 'agenda', 'networking', 'testimonials', 'partners', 'tickets', 'faq'];
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
 
   const isNavItemActive = (href: string) => {
     const id = href.replace('#', '');
-    if (id === 'home') return activeSection === 'home' || activeSection === 'series-highlights' || activeSection === 'our-reach';
+    if (id === 'home') return activeSection === 'home' || activeSection === 'series-highlights' || activeSection === 'our-reach' || activeSection === 'aftermovie';
     if (id === 'agenda') return activeSection === 'agenda';
     if (id === 'partners') return activeSection === 'partners' || activeSection === 'testimonials';
     return activeSection === id;
