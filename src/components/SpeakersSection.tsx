@@ -33,6 +33,7 @@ const ARCH_AURAS = [
 
 export const SpeakersSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(2); // CP Gurnani / balanced center start
+  const [hoveredRel, setHoveredRel] = useState<number | null>(null);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [tier, setTier] = useState<StageTier>(() =>
@@ -236,23 +237,36 @@ export const SpeakersSection: React.FC = () => {
             aria-label="Past Series Speakers"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
+            onMouseLeave={() => setHoveredRel(null)}
             className="mt-12 sm:mt-14 select-none cursor-grab active:cursor-grabbing"
           >
-          <div className="flex items-end justify-center gap-2.5 sm:gap-4 lg:gap-3 2xl:gap-3.5">
+          <div className="flex min-h-[280px] sm:min-h-[340px] 2xl:min-h-[364px] items-end justify-center gap-2.5 sm:gap-4 lg:gap-3 2xl:gap-3.5">
             {offsets.map((rel) => {
               const idx = (activeIndex + rel + total) % total;
               const speaker = PAST_SPEAKERS[idx];
-              const absRel = Math.abs(rel);
+              const focusRel = tier !== 'mobile' && hoveredRel !== null ? hoveredRel : 0;
+              const focusDist = Math.abs(rel - focusRel);
               const isCenter = rel === 0;
-              const dims = getCardDimensions(absRel);
+              const isFocused = rel === focusRel;
+              const dims = getCardDimensions(focusDist);
               const aura = ARCH_AURAS[idx % ARCH_AURAS.length];
 
               return (
                 <motion.button
                   key={speaker.id}
                   type="button"
-                  layout={!shouldReduceMotion}
-                  onClick={() => setActiveIndex(idx)}
+                  layout={shouldReduceMotion ? false : 'position'}
+                  onMouseEnter={() => {
+                    if (tier !== 'mobile') setHoveredRel(rel);
+                  }}
+                  onFocus={() => {
+                    if (tier !== 'mobile') setHoveredRel(rel);
+                  }}
+                  onBlur={() => setHoveredRel(null)}
+                  onClick={() => {
+                    setActiveIndex(idx);
+                    if (tier !== 'mobile') setHoveredRel(0);
+                  }}
                   aria-label={`Spotlight ${speaker.name}, ${speaker.role}, ${speaker.shortOrg}`}
                   aria-pressed={isCenter}
                   transition={
@@ -260,14 +274,16 @@ export const SpeakersSection: React.FC = () => {
                       ? { duration: 0.15 }
                       : { type: 'spring', stiffness: 280, damping: 30, mass: 0.9 }
                   }
-                  className={`group flex shrink-0 flex-col items-center text-center focus:outline-none ${dims.cardWidth}`}
+                  className={`group relative flex shrink-0 flex-col items-center text-center transition-[width] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none ${
+                    isFocused ? 'z-20' : 'z-10'
+                  } ${dims.cardWidth}`}
                 >
                   {/* Crisp Sharp-Cornered Rectangular Portrait Card with Luminous Cyan-White-Gold Backdrop */}
                   <div
-                    className={`relative w-full overflow-hidden rounded-none transition-all duration-400 ${dims.frameHeight} ${
-                      isCenter
-                        ? 'border-[2.5px] border-white shadow-[0_24px_60px_rgba(0,18,56,0.58),0_0_32px_rgba(142,216,255,0.34)]'
-                        : 'border-[1.5px] border-white/65 opacity-92 shadow-[0_14px_34px_rgba(0,18,56,0.42)] group-hover:border-white group-hover:opacity-100 group-hover:-translate-y-1.5'
+                    className={`relative w-full overflow-hidden rounded-none transition-[height,border-color,box-shadow,opacity,transform] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${dims.frameHeight} ${
+                      isFocused
+                        ? 'border-[2.5px] border-white opacity-100 shadow-[0_24px_60px_rgba(0,18,56,0.58),0_0_32px_rgba(142,216,255,0.36)]'
+                        : 'border-[1.5px] border-white/65 opacity-90 shadow-[0_14px_34px_rgba(0,18,56,0.42)]'
                     }`}
                     style={{ background: aura }}
                   >
@@ -285,26 +301,26 @@ export const SpeakersSection: React.FC = () => {
                       fallbackText={speaker.initials}
                       fallbackClassName="absolute inset-0 flex items-center justify-center font-display text-3xl font-bold text-[#093275]/45"
                       className={`pointer-events-none absolute bottom-0 left-1/2 h-auto w-[106%] max-w-none -translate-x-1/2 contrast-[1.03] saturate-[1.05] transition-transform duration-500 ease-out ${
-                        isCenter ? 'scale-[1.02]' : 'group-hover:scale-[1.05]'
+                        isFocused ? 'scale-[1.03]' : 'scale-100'
                       }`}
                     />
                   </div>
 
-                  {/* Fixed-Height Caption Block so ALL Arches Share a Laser-Straight Horizontal Baseline */}
+                  {/* Fixed-Height Caption Block so ALL Portraits Share a Laser-Straight Horizontal Baseline */}
                   {tier !== 'mobile' && (
                     <div className="flex h-[96px] w-full flex-col items-center justify-start px-1 pt-3.5">
                       <div
-                        className={`font-company font-bold uppercase leading-none tracking-[0.06em] text-[#F4C542] ${
-                          isCenter ? 'text-[12px]' : 'text-[10.5px] opacity-90'
+                        className={`font-company font-bold uppercase leading-none tracking-[0.06em] text-[#F4C542] transition-all duration-300 ${
+                          isFocused ? 'text-[12px] opacity-100' : 'text-[10.5px] opacity-90'
                         }`}
                       >
                         {speaker.shortOrg}
                       </div>
                       <h3
-                        className={`mt-1.5 font-display font-bold leading-tight tracking-[-0.02em] text-white ${
-                          isCenter
+                        className={`mt-1.5 font-display font-bold leading-tight tracking-[-0.02em] text-white transition-all duration-300 ${
+                          isFocused
                             ? 'text-[16.5px] 2xl:text-[18px]'
-                            : absRel === 1
+                            : focusDist === 1
                               ? 'text-[14px] 2xl:text-[15.5px]'
                               : 'text-[12.5px] 2xl:text-[13.5px]'
                         }`}
@@ -312,8 +328,8 @@ export const SpeakersSection: React.FC = () => {
                         {speaker.name}
                       </h3>
                       <p
-                        className={`mt-1 line-clamp-2 leading-[1.35] text-[#C4DBF8] ${
-                          isCenter ? 'text-[12px]' : 'text-[10.5px] opacity-85'
+                        className={`mt-1 line-clamp-2 leading-[1.35] text-[#C4DBF8] transition-all duration-300 ${
+                          isFocused ? 'text-[12px] opacity-100' : 'text-[10.5px] opacity-85'
                         }`}
                       >
                         {speaker.role}
