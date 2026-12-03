@@ -101,26 +101,26 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* ================= FOREGROUND EDITORIAL CONFERENCE CONTENT ================= */}
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 py-[clamp(14px,2.8vh,40px)]">
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 py-[clamp(16px,3vh,44px)]">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-11 xl:col-span-10">
+          <div className="lg:col-span-12">
             {/* Official Enlarged Hero Banner White Logo (includes 50th Global Edition • India badge) */}
-            <div className="mb-[clamp(10px,2vh,24px)]">
+            <div className="mb-[clamp(20px,3.6vh,38px)]">
               <SmartImage
                 src={SITE_META.logos.heroBannerWhite}
                 fallbackSrc={SITE_META.logos.remoteHeroBannerWhite}
                 alt="World AI Show: The Enterprise Edition — Mumbai 2027 (50th Global Edition • India)"
                 fallbackText="WORLD AI SHOW MUMBAI 2027"
                 fallbackClassName="font-display text-2xl font-bold text-white"
-                width={380}
-                height={168}
+                width={440}
+                height={196}
                 loading="eager"
-                className="h-[clamp(80px,15.5vh,168px)] w-auto object-contain drop-shadow-[0_8px_28px_rgba(0,0,0,0.52)]"
+                className="h-[clamp(108px,19.5vh,196px)] w-auto object-contain drop-shadow-[0_8px_28px_rgba(0,0,0,0.52)]"
               />
             </div>
 
             {/* Proportional 2-Line Editorial Tagline */}
-            <h1 className="font-display text-[clamp(22px,min(3vw,4.2vh),42px)] font-bold leading-[1.15] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
+            <h1 className="font-display text-[clamp(24px,min(3.35vw,5vh),48px)] font-bold leading-[1.18] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
               <span className="block sm:whitespace-nowrap">
                 The World&apos;s Longest Running AI Show Series
               </span>
@@ -130,42 +130,42 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             {/* Highlighted Date & Venue — Clean Minimal Scale + Icons */}
-            <div className="mt-[clamp(10px,2vh,22px)] flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
-              <span className="inline-flex items-center gap-2 font-display text-[clamp(18px,min(2.2vw,3vh),30px)] font-bold leading-none tracking-[-0.02em] text-white">
-                <Calendar className="h-[clamp(18px,2.4vh,24px)] w-[clamp(18px,2.4vh,24px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
+            <div className="mt-[clamp(18px,3.2vh,34px)] flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-2.5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
+              <span className="inline-flex items-center gap-2.5 font-display text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-white">
+                <Calendar className="h-[clamp(20px,2.8vh,28px)] w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 font-display text-[clamp(18px,min(2.2vw,3vh),30px)] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
-                <MapPin className="h-[clamp(18px,2.4vh,24px)] w-[clamp(18px,2.4vh,24px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 font-display text-[clamp(20px,min(2.5vw,3.5vh),34px)] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
+                <MapPin className="h-[clamp(20px,2.8vh,28px)] w-[clamp(20px,2.8vh,28px)] shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
               </span>
             </div>
 
             {/* Concise Executive Description */}
-            <p className="mt-[clamp(8px,1.6vh,18px)] max-w-[58ch] text-[clamp(13.5px,min(1.25vw,1.85vh),16px)] leading-[1.58] text-[#D4DCE8]">
+            <p className="mt-[clamp(16px,2.8vh,30px)] max-w-[60ch] text-[clamp(14.5px,min(1.4vw,2.1vh),18px)] leading-[1.68] text-[#D4DCE8]">
               {SITE_META.subheadline}
             </p>
 
             {/* Primary & Secondary Event CTAs — Enquire for Sponsorship Highlighted */}
-            <div className="mt-[clamp(14px,2.6vh,28px)] flex flex-wrap items-center gap-4 sm:gap-8">
+            <div className="mt-[clamp(22px,3.8vh,40px)] flex flex-wrap items-center gap-5 sm:gap-9">
               <a
                 href={OFFICIAL_LINKS.sponsor}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-[clamp(42px,5.4vh,52px)] items-center gap-2.5 rounded-[3px] bg-[#F4C542] px-6 sm:px-7 text-[14.5px] sm:text-[15px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                className="group inline-flex h-[clamp(46px,6vh,56px)] items-center gap-2.5 rounded-[3px] bg-[#F4C542] px-7 sm:px-8 text-[15px] sm:text-[16px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
               >
                 <span>Enquire for Sponsorship</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
 
               <a
                 href={OFFICIAL_LINKS.delegate}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14.5px] sm:text-[15px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[15px] sm:text-[16px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
               >
                 <span>Book Tickets</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </div>
           </div>
