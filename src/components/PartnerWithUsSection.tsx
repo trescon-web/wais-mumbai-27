@@ -209,7 +209,7 @@ export const PartnerWithUsSection: React.FC = () => {
         <ScrollReveal y={26} delay={0.08} className="mt-12">
           <div className="mb-5 text-center">
             <h3 className="text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.16em] text-[#0B1220]">
-              Strategic &amp; Media Partners
+              Past Series Media Partners
             </h3>
           </div>
 
