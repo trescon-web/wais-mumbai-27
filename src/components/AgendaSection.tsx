@@ -23,38 +23,38 @@ interface SlotGeometry {
 
 function getSlotGeometry(rel: number, mode: BreakpointMode): SlotGeometry {
   if (mode === 'desktop') {
-    // Stage height = 364px; inactive ribbon = 228px vertically centered (top: 68px)
-    // Symmetrical 3-card flush 0px-gap layout: [28% prev] [44% HERO] [28% next] = 100%
+    // Stage height = 364px; substantial side cards = 280px vertically centered (top: 42px)
+    // Symmetrical 3-card flush 0px-gap layout: [31% prev] [38% HERO] [31% next] = 100%
     if (rel === -1) {
-      return { left: '0%', width: '28%', top: 68, height: 228, zIndex: 10, isHero: false };
+      return { left: '0%', width: '31%', top: 42, height: 280, zIndex: 10, isHero: false };
     }
     if (rel === 0) {
-      return { left: '28%', width: '44%', top: 0, height: 364, zIndex: 30, isHero: true };
+      return { left: '31%', width: '38%', top: 0, height: 364, zIndex: 30, isHero: true };
     }
-    return { left: '72%', width: '28%', top: 68, height: 228, zIndex: 12, isHero: false };
+    return { left: '69%', width: '31%', top: 42, height: 280, zIndex: 12, isHero: false };
   }
 
   if (mode === 'tablet') {
-    // Stage height = 328px; inactive ribbon = 208px vertically centered (top: 60px)
-    // Symmetrical 3-card flush layout: [24% prev] [52% HERO] [24% next] = 100%
+    // Stage height = 328px; larger side cards = 252px vertically centered (top: 38px)
+    // Symmetrical 3-card flush layout: [28% prev] [44% HERO] [28% next] = 100%
     if (rel === -1) {
-      return { left: '0%', width: '24%', top: 60, height: 208, zIndex: 10, isHero: false };
+      return { left: '0%', width: '28%', top: 38, height: 252, zIndex: 10, isHero: false };
     }
     if (rel === 0) {
-      return { left: '24%', width: '52%', top: 0, height: 328, zIndex: 30, isHero: true };
+      return { left: '28%', width: '44%', top: 0, height: 328, zIndex: 30, isHero: true };
     }
-    return { left: '76%', width: '24%', top: 60, height: 208, zIndex: 12, isHero: false };
+    return { left: '72%', width: '28%', top: 38, height: 252, zIndex: 12, isHero: false };
   }
 
-  // Mobile: Stage height = 322px; flush peeking side cards + balanced center hero
-  // [9% prev peek] [82% HERO] [9% next peek] = 100%
+  // Mobile: Stage height = 322px; fuller peeking side cards + centered hero
+  // [12% prev peek] [76% HERO] [12% next peek] = 100%
   if (rel === -1) {
-    return { left: '-12%', width: '21%', top: 54, height: 214, zIndex: 10, isHero: false };
+    return { left: '-12%', width: '24%', top: 36, height: 250, zIndex: 10, isHero: false };
   }
   if (rel === 0) {
-    return { left: '9%', width: '82%', top: 0, height: 322, zIndex: 30, isHero: true };
+    return { left: '12%', width: '76%', top: 0, height: 322, zIndex: 30, isHero: true };
   }
-  return { left: '91%', width: '21%', top: 54, height: 214, zIndex: 12, isHero: false };
+  return { left: '88%', width: '24%', top: 36, height: 250, zIndex: 12, isHero: false };
 }
 
 const VISIBLE_OFFSETS = [-1, 0, 1] as const;
@@ -198,10 +198,10 @@ export const AgendaSection: React.FC = () => {
               <AnimatePresence initial={false} custom={direction}>
                 {visibleCards.map(({ idx, pillar, geom }) => {
                   const isHero = geom.isHero;
-                  const restingTop = mode === 'desktop' ? 68 : mode === 'tablet' ? 60 : 54;
-                  const restingHeight = mode === 'desktop' ? 228 : mode === 'tablet' ? 208 : 214;
-                  const sideWidth = mode === 'desktop' ? '28%' : mode === 'tablet' ? '24%' : '21%';
-                  const offLeft = mode === 'desktop' ? '-28%' : mode === 'tablet' ? '-24%' : '-21%';
+                  const restingTop = mode === 'desktop' ? 42 : mode === 'tablet' ? 38 : 36;
+                  const restingHeight = mode === 'desktop' ? 280 : mode === 'tablet' ? 252 : 250;
+                  const sideWidth = mode === 'desktop' ? '31%' : mode === 'tablet' ? '28%' : '24%';
+                  const offLeft = mode === 'desktop' ? '-31%' : mode === 'tablet' ? '-28%' : '-24%';
 
                   return (
                     <motion.article
@@ -329,11 +329,11 @@ export const AgendaSection: React.FC = () => {
                           <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#F4C542]" />
                         </motion.div>
                       ) : (
-                        <div className="hidden md:block absolute inset-x-0 bottom-0 z-10 p-4">
-                          <span className="block font-display text-[11px] font-bold tracking-[0.12em] text-[#F4C542]">
+                        <div className="hidden md:block absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5">
+                          <span className="block font-display text-[11.5px] font-bold tracking-[0.12em] text-[#F4C542]">
                             {pillar.index}
                           </span>
-                          <p className="mt-0.5 font-display text-[14px] xl:text-[15px] font-bold leading-[1.22] tracking-[-0.01em] text-white transition-colors group-hover:text-[#F4C542]">
+                          <p className="mt-1 font-display text-[15px] xl:text-[16.5px] font-bold leading-[1.22] tracking-[-0.01em] text-white transition-colors group-hover:text-[#F4C542]">
                             {pillar.shortTitle}
                           </p>
                         </div>
@@ -342,106 +342,53 @@ export const AgendaSection: React.FC = () => {
                   );
                 })}
               </AnimatePresence>
-
-              {/* Desktop Bottom Pockets — tucked cleanly into the 68px space beneath the symmetrical side cards */}
-              {mode === 'desktop' && (
-                <>
-                  {/* Bottom-Left Pocket (under Left Card: 0%..28%) — Prev / Next / Play-Pause */}
-                  <div className="pointer-events-auto absolute bottom-3 left-0 z-20 flex w-[28%] items-center gap-2 pr-4">
-                    <button
-                      type="button"
-                      onClick={() => handleStep('prev')}
-                      aria-label="Previous talking point"
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
-                    >
-                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleStep('next')}
-                      aria-label="Next talking point"
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
-                    >
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIsAutoPlay((prev) => !prev)}
-                      aria-label={isAutoPlay ? 'Pause agenda slider' : 'Play agenda slider'}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#64748B] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
-                    >
-                      {isAutoPlay ? (
-                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : (
-                        <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Bottom-Right Pocket (under Right Card: 72%..100%) — Clean Animated Progress Line */}
-                  <div className="pointer-events-auto absolute right-0 bottom-7 z-20 flex w-[28%] items-center justify-end pl-6">
-                    <div
-                      aria-hidden="true"
-                      className="relative h-[2px] flex-1 max-w-[240px] overflow-hidden bg-[#DCE4EE]"
-                    >
-                      <motion.div
-                        className="absolute inset-y-0 left-0 bg-[#D49B00]"
-                        animate={{ width: `${progressPercent}%` }}
-                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                      />
-                    </div>
-                  </div>
-                </>
-              )}
             </div>
           </div>
 
-          {/* Mobile & Tablet Navigation Bar */}
-          {mode !== 'desktop' && (
-            <div className="mt-7 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleStep('prev')}
-                  aria-label="Previous talking point"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleStep('next')}
-                  aria-label="Next talking point"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
-                >
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsAutoPlay((prev) => !prev)}
-                  aria-label={isAutoPlay ? 'Pause agenda slider' : 'Play agenda slider'}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#64748B] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
-                >
-                  {isAutoPlay ? (
-                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-
-              <div
-                aria-hidden="true"
-                className="relative h-[2px] flex-1 max-w-[180px] sm:max-w-[220px] overflow-hidden bg-[#DCE4EE]"
+          {/* Unified Clean Navigation Bar Below Stage (Prev / Next / Pause + Gold Progress Track) */}
+          <div className="mt-7 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleStep('prev')}
+                aria-label="Previous talking point"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
               >
-                <motion.div
-                  className="absolute inset-y-0 left-0 bg-[#D49B00]"
-                  animate={{ width: `${progressPercent}%` }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </div>
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStep('next')}
+                aria-label="Next talking point"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsAutoPlay((prev) => !prev)}
+                aria-label={isAutoPlay ? 'Pause agenda slider' : 'Play agenda slider'}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#64748B] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
+              >
+                {isAutoPlay ? (
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                )}
+              </button>
             </div>
-          )}
+
+            <div
+              aria-hidden="true"
+              className="relative h-[2px] flex-1 max-w-[180px] sm:max-w-[240px] lg:max-w-[280px] overflow-hidden bg-[#DCE4EE]"
+            >
+              <motion.div
+                className="absolute inset-y-0 left-0 bg-[#D49B00]"
+                animate={{ width: `${progressPercent}%` }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>
