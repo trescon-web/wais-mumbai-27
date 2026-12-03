@@ -43,9 +43,9 @@ export const FooterSection: React.FC = () => {
                     alt="World AI Show: The Enterprise Edition — Mumbai"
                     fallbackText="WORLD AI SHOW"
                     fallbackClassName="font-display text-lg font-bold text-white"
-                    width={290}
-                    height={100}
-                    className="block w-full h-auto object-contain"
+                    width={203}
+                    height={70}
+                    className="block w-[70%] h-auto object-contain"
                   />
                 </div>
                 <p className="mt-4 whitespace-nowrap text-[13px] sm:text-[14px] leading-[1.55] text-[#9FB0C9]">
