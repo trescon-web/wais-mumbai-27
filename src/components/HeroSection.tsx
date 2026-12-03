@@ -47,11 +47,13 @@ export const HeroSection: React.FC = () => {
     setSpotlight({ x, y, active: true });
   };
 
-  const scrollToAftermovie = () => {
+  const scrollToAftermovie = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('aftermovie');
     if (target) {
+      e.preventDefault();
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      window.history.replaceState(null, '', '#aftermovie');
     }
   };
 
@@ -181,14 +183,14 @@ export const HeroSection: React.FC = () => {
                 </a>
               </div>
 
-              <button
-                type="button"
+              <a
+                href="#aftermovie"
                 onClick={scrollToAftermovie}
                 className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-[4px] border border-white/24 bg-[#060A12]/65 px-4 text-[13px] sm:text-[13.5px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85 active:scale-[0.98]"
               >
                 <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
                 <span>Watch Aftermovie</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
