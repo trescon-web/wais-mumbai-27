@@ -273,7 +273,7 @@ export const TALKING_POINTS: TalkingPoint[] = [
       'Continuous integration, latency, exception handling, and human-in-the-loop workflows.',
     keyFocus: ['Continuous Integration', 'Latency & Exception Handling', 'Human-in-the-Loop Workflows'],
     dayLabel: 'DAY 01',
-    image: '/images/pillars/pilot_to_production.jpg',
+    image: '/images/pillars/pilot_to_production_v2.jpg',
   },
   {
     index: '03',
