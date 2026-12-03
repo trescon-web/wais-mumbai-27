@@ -37,7 +37,7 @@ export const FooterSection: React.FC = () => {
                 />
               </div>
               <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.68] text-[#9FB0C9]">
-                The World&apos;s Longest Running AI Show Series comes back to India. 20–21 April 2027 in Mumbai — convening 300+ qualified CXOs across five core enterprise AI pillars.
+                The World&apos;s Longest Running AI Show Series.
               </p>
             </ScrollReveal>
 
