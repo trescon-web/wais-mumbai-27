@@ -8,13 +8,13 @@ export const OrganizerSection: React.FC = () => {
   return (
     <section
       id="organizer"
-      className="relative border-t border-[#D8E2EE] bg-[#F6F8FC] py-10 sm:py-12 lg:py-14"
+      className="relative border-t border-[#DFD8C8] bg-[#F3EFE6] py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <ScrollReveal
             y={26}
-            className="flex flex-col items-start border-b border-[#DCE4EE] pb-7 lg:col-span-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10"
+            className="flex flex-col items-start border-b border-[#DDD5C5] pb-7 lg:col-span-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10"
           >
             <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0052A8]">
               ORGANISED BY
@@ -30,7 +30,7 @@ export const OrganizerSection: React.FC = () => {
                 height={92}
                 className="h-16 sm:h-20 w-auto object-contain"
               />
-              <span className="h-14 sm:h-16 w-px bg-[#DCE4EE]" aria-hidden="true" />
+              <span className="h-14 sm:h-16 w-px bg-[#D8CFC0]" aria-hidden="true" />
               <SmartImage
                 src={SITE_META.logos.globalSeriesDark}
                 fallbackSrc={SITE_META.logos.globalSeriesDark}
