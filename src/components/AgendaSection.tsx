@@ -69,6 +69,8 @@ export const AgendaSection: React.FC = () => {
 
   const shouldReduceMotion = useReducedMotion();
   const pointerStartX = useRef<number | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isScrubbingRef = useRef(false);
   const total = TALKING_POINTS.length;
 
   useEffect(() => {
@@ -118,6 +120,41 @@ export const AgendaSection: React.FC = () => {
     pointerStartX.current = null;
     if (Math.abs(dx) > 42) {
       handleStep(dx < 0 ? 'next' : 'prev');
+    }
+  };
+
+  const scrubToClientX = useCallback(
+    (clientX: number) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.min(0.9999, Math.max(0, (clientX - rect.left) / rect.width));
+      const targetIdx = Math.floor(ratio * total);
+      goToIndex(targetIdx);
+    },
+    [goToIndex, total]
+  );
+
+  const onTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    isScrubbingRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    scrubToClientX(e.clientX);
+  };
+
+  const onTrackPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isScrubbingRef.current) return;
+    e.stopPropagation();
+    scrubToClientX(e.clientX);
+  };
+
+  const onTrackPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isScrubbingRef.current) return;
+    e.stopPropagation();
+    isScrubbingRef.current = false;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
     }
   };
 
@@ -344,17 +381,60 @@ export const AgendaSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Centered Animated Gold Progress Track Below Stage */}
-          <div className="mt-8 flex justify-center">
+          {/* Interactive Centered Clickable & Draggable Gold Slider Track */}
+          <div className="relative z-30 mt-9 flex justify-center">
             <div
-              aria-hidden="true"
-              className="relative h-[2.5px] w-48 sm:w-64 lg:w-72 overflow-hidden bg-[#DCE4EE]"
+              ref={trackRef}
+              role="tablist"
+              aria-label="Select talking point slide"
+              onPointerDown={onTrackPointerDown}
+              onPointerMove={onTrackPointerMove}
+              onPointerUp={onTrackPointerUp}
+              onPointerCancel={onTrackPointerUp}
+              className="group/slider relative flex h-8 w-56 sm:w-64 lg:w-72 cursor-pointer touch-none items-center"
             >
-              <motion.div
-                className="absolute inset-y-0 left-0 bg-[#D49B00]"
-                animate={{ width: `${progressPercent}%` }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              />
+              {/* Sleek Hairline Track + Animated Gold Fill */}
+              <div className="relative h-[3px] w-full overflow-hidden rounded-full bg-[#DCE4EE] transition-all duration-200 group-hover/slider:h-[5px]">
+                <motion.div
+                  className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[#D49B00]"
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                />
+
+                {/* Subtle Interactive Hover Segments Inside Track */}
+                <div className="absolute inset-0 grid grid-cols-5">
+                  {TALKING_POINTS.map((pillar, idx) => (
+                    <span
+                      key={pillar.index}
+                      className={`h-full transition-colors ${
+                        idx > activeIndex ? 'group-hover/slider:hover:bg-[#071224]/20' : ''
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* 5 Accessible Full-Height Click/Tap Target Segments */}
+              <div className="absolute inset-0 grid grid-cols-5">
+                {TALKING_POINTS.map((pillar, idx) => {
+                  const isCurrent = idx === activeIndex;
+                  return (
+                    <button
+                      key={pillar.index}
+                      type="button"
+                      role="tab"
+                      aria-selected={isCurrent}
+                      aria-label={`Show talking point ${idx + 1}: ${pillar.title}`}
+                      title={`${pillar.index} — ${pillar.shortTitle}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goToIndex(idx);
+                      }}
+                      className="h-full w-full cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D49B00]"
+                    />
+                  );
+                })}
+              </div>
             </div>
           </div>
         </motion.div>
