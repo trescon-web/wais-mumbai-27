@@ -35,21 +35,23 @@ export const FooterSection: React.FC = () => {
           <div className="flex flex-col gap-10 pb-12 lg:flex-row lg:items-center lg:justify-between lg:gap-8 xl:gap-12">
             {/* Brand Bio */}
             <ScrollReveal y={22} className="shrink-0">
-              <div className="flex items-center">
-                <SmartImage
-                  src={SITE_META.logos.heroWhite}
-                  fallbackSrc={SITE_META.logos.remoteHeroWhite}
-                  alt="World AI Show: The Enterprise Edition — Mumbai"
-                  fallbackText="WORLD AI SHOW"
-                  fallbackClassName="font-display text-lg font-bold text-white"
-                  width={210}
-                  height={72}
-                  className="h-16 sm:h-[72px] w-auto object-contain"
-                />
+              <div className="inline-block">
+                <div className="w-0 min-w-full">
+                  <SmartImage
+                    src={SITE_META.logos.heroWhite}
+                    fallbackSrc={SITE_META.logos.remoteHeroWhite}
+                    alt="World AI Show: The Enterprise Edition — Mumbai"
+                    fallbackText="WORLD AI SHOW"
+                    fallbackClassName="font-display text-lg font-bold text-white"
+                    width={290}
+                    height={100}
+                    className="block w-full h-auto object-contain"
+                  />
+                </div>
+                <p className="mt-4 whitespace-nowrap text-[13px] sm:text-[14px] leading-[1.55] text-[#9FB0C9]">
+                  The World&apos;s Longest Running AI Show Series
+                </p>
               </div>
-              <p className="mt-4 whitespace-nowrap text-[13px] sm:text-[14px] leading-[1.55] text-[#9FB0C9]">
-                The World&apos;s Longest Running AI Show Series
-              </p>
             </ScrollReveal>
 
             {/* Stacked Horizontal Navigation Rows: EVENT & ENQUIRIES */}
