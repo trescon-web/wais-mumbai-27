@@ -109,6 +109,7 @@ export const SITE_META = {
     heroWhite: '/assets/logos/wais-27-enterprise-mumbai-w1.svg',
     heroBannerWhite: '/assets/logos/wais-27-enterprise-mumbai-White.svg',
     footerWhite: '/assets/logos/wais-global-series-02.svg',
+    globalSeriesDark: '/assets/logos/wais-global-series-dark.svg',
     trescon: '/assets/logos/Trescon-org.svg',
     remoteHeaderDark: 'https://worldaishow.com/mumbai/enterprise/logos/wais-27-enterprise-mumbai-b1.svg',
     remoteHeroWhite: 'https://worldaishow.com/mumbai/enterprise/logos/wais-27-enterprise-mumbai-w1.svg',
