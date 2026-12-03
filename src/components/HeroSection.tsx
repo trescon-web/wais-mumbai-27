@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin, Play } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
@@ -45,14 +45,6 @@ export const HeroSection: React.FC = () => {
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     setSpotlight({ x, y, active: true });
-  };
-
-  const scrollToAftermovie = () => {
-    const target = document.getElementById('aftermovie');
-    if (target) {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    }
   };
 
   return (
@@ -175,18 +167,6 @@ export const HeroSection: React.FC = () => {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </div>
-          </div>
-
-          {/* Bottom-Right Subtle Aftermovie Trigger */}
-          <div className="flex flex-wrap items-center gap-2.5 lg:col-span-3 xl:col-span-4 lg:justify-end">
-            <button
-              type="button"
-              onClick={scrollToAftermovie}
-              className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-white/24 bg-[#060A12]/65 px-4 text-[12.5px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85"
-            >
-              <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
-              <span>Watch Aftermovie</span>
-            </button>
           </div>
         </div>
       </div>
