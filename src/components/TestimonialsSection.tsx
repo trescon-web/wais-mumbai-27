@@ -11,7 +11,8 @@ import { assetUrl } from '../utils/assetUrl';
 import { SmartImage } from './SmartImage';
 import { EXECUTIVE_EASE, ScrollReveal } from './ScrollReveal';
 
-const LOGO_WALL_AUTO_MS = 5500;
+const LOGO_WALL_AUTO_MS = 7000;
+const SLOW_GLIDE_EASE: [number, number, number, number] = [0.25, 0.85, 0.3, 1];
 
 const PARTNER_MONOGRAMS: Record<string, string> = {
   microsoft: 'MS',
@@ -183,7 +184,7 @@ export const TestimonialsSection: React.FC = () => {
                           transition={
                             shouldReduceMotion
                               ? { duration: 0.1 }
-                              : { type: 'spring', stiffness: 420, damping: 34 }
+                              : { duration: 0.65, ease: SLOW_GLIDE_EASE }
                           }
                           className="absolute inset-0 rounded-[4px] bg-[#071224] shadow-xs"
                         />
@@ -241,8 +242,8 @@ export const TestimonialsSection: React.FC = () => {
                       : '';
                     const row = Math.floor(idx / 4);
                     const col = idx % 4;
-                    const cellDelay = shouldReduceMotion ? 0 : row * 0.055 + col * 0.022;
-                    const slideDuration = shouldReduceMotion ? 0.01 : 0.58;
+                    const cellDelay = shouldReduceMotion ? 0 : row * 0.095 + col * 0.035;
+                    const slideDuration = shouldReduceMotion ? 0.01 : 1.05;
 
                     return (
                       <div
@@ -253,13 +254,13 @@ export const TestimonialsSection: React.FC = () => {
                         <AnimatePresence initial={false} mode="sync">
                           <motion.div
                             key={`${logoWallTab}-${partner.name}`}
-                            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 36 }}
+                            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 42 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -36 }}
+                            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -42 }}
                             transition={{
                               duration: slideDuration,
                               delay: cellDelay,
-                              ease: EXECUTIVE_EASE,
+                              ease: SLOW_GLIDE_EASE,
                             }}
                             className="absolute inset-0 flex items-center justify-center px-3 sm:px-5 py-3 text-center will-change-transform"
                           >
