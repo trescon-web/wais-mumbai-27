@@ -151,7 +151,7 @@ export const AgendaSection: React.FC = () => {
                       alt={pillar.title}
                       loading="lazy"
                       draggable={false}
-                      className="h-full w-full object-cover object-[50%_18%] lg:object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                     />
                   </div>
 
