@@ -32,7 +32,7 @@ export const FooterSection: React.FC = () => {
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* Top Footer Bar: Brand Bio + Stacked Horizontal Navigation Rows */}
-          <div className="flex flex-col gap-10 pb-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="flex flex-col gap-10 pb-12 lg:flex-row lg:items-center lg:justify-between lg:gap-8 xl:gap-12">
             {/* Brand Bio */}
             <ScrollReveal y={22} className="shrink-0">
               <div className="flex items-center">
@@ -47,7 +47,7 @@ export const FooterSection: React.FC = () => {
                   className="h-16 sm:h-[72px] w-auto object-contain"
                 />
               </div>
-              <p className="mt-4 max-w-[186px] sm:max-w-[210px] text-[13.5px] sm:text-[14.5px] leading-[1.55] text-[#9FB0C9]">
+              <p className="mt-4 whitespace-nowrap text-[13px] sm:text-[14px] leading-[1.55] text-[#9FB0C9]">
                 The World&apos;s Longest Running AI Show Series
               </p>
             </ScrollReveal>
