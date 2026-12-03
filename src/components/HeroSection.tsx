@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
+import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
 
 export const HeroSection: React.FC = () => {
@@ -80,7 +81,7 @@ export const HeroSection: React.FC = () => {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      className="relative min-h-[min(860px,100svh)] overflow-hidden bg-[#060A12] pt-24 pb-0 sm:pt-32 lg:pt-36 flex flex-col justify-between"
+      className="relative min-h-[min(840px,100svh)] overflow-hidden bg-[#060A12] pt-20 pb-0 sm:pt-24 lg:pt-26 flex flex-col justify-between"
     >
       {/* ================= FULL-BLEED CINEMA VIDEO BACKGROUND + LAYERED EFFECTS ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -128,9 +129,24 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* ================= FOREGROUND EDITORIAL CONFERENCE CONTENT ================= */}
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 pb-12 lg:pb-16">
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 pb-8 lg:pb-12">
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-9 xl:col-span-8">
+            {/* Official Hero Banner White Logo Above the Tagline */}
+            <div className="mb-4 sm:mb-5">
+              <SmartImage
+                src={SITE_META.logos.heroBannerWhite}
+                fallbackSrc={SITE_META.logos.remoteHeroBannerWhite}
+                alt="World AI Show: The Enterprise Edition — Mumbai 2027"
+                fallbackText="WORLD AI SHOW MUMBAI 2027"
+                fallbackClassName="font-display text-xl font-bold text-white"
+                width={260}
+                height={115}
+                loading="eager"
+                className="h-20 sm:h-24 lg:h-[104px] w-auto object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.48)]"
+              />
+            </div>
+
             {/* Editorial Edition Kicker */}
             <div className="flex items-center gap-3.5">
               <span className="h-[2px] w-9 bg-[#F4C542]" aria-hidden="true" />
@@ -140,7 +156,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Monumental Editorial Headline */}
-            <h1 className="mt-4 sm:mt-5 font-display text-[32px] sm:text-[52px] lg:text-[62px] xl:text-[68px] font-bold leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            <h1 className="mt-3 sm:mt-3.5 font-display text-[30px] sm:text-[46px] lg:text-[54px] xl:text-[58px] font-bold leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
               The World&apos;s Longest Running AI Show Series{' '}
               <span className="text-[#F4C542]">
                 comes back to India.
