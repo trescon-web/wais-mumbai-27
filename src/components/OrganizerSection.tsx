@@ -45,10 +45,7 @@ export const OrganizerSection: React.FC = () => {
           </ScrollReveal>
 
           <ScrollReveal y={26} delay={0.1} className="lg:col-span-8">
-            <h2 className="font-display text-2xl sm:text-[28px] font-semibold tracking-tight text-white">
-              Organised by Trescon
-            </h2>
-            <p className="mt-3 text-[15.5px] leading-[1.68] text-[#C2D0E3]">
+            <p className="text-[15.5px] leading-[1.68] text-[#C2D0E3]">
               World AI Show draws on the legacy of the world&apos;s longest-running AI show series, having convened over 52,000 C-level executives and 2,600 speakers across 48 editions worldwide.
             </p>
 
