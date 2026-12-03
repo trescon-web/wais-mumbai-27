@@ -367,21 +367,13 @@ export const TestimonialsSection: React.FC = () => {
                     isFlank ? 'cursor-pointer hover:!opacity-90' : ''
                   } ${slot === 'back' ? 'pointer-events-none' : ''}`}
                 >
-                  {/* Card Surface: Dark Tactile Metallic Glass (Center) vs. Crisp White Depth Card (Flanks) */}
+                  {/* Card Surface: Main-Nav Deep Midnight Obsidian #030814 (Center) vs. Crisp White Depth Card (Flanks) */}
                   <div
                     className={`relative flex min-h-[360px] sm:min-h-[395px] flex-col justify-between overflow-hidden rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 transition-colors duration-300 ${
                       isCenter
-                        ? 'border border-white/22 text-white shadow-[0_28px_72px_rgba(7,18,36,0.34)]'
+                        ? 'border border-white/16 bg-[#030814] text-white shadow-[0_28px_72px_rgba(3,8,20,0.42)]'
                         : 'border border-[#D2EAFC] bg-white/95 text-[#0B1220] shadow-[0_18px_46px_rgba(7,18,36,0.10)]'
                     }`}
-                    style={
-                      isCenter
-                        ? {
-                            background:
-                              'linear-gradient(150deg, rgba(44, 72, 96, 0.94) 0%, rgba(19, 34, 54, 0.96) 46%, rgba(8, 15, 29, 0.99) 100%)',
-                          }
-                        : undefined
-                    }
                   >
                     {/* Subtle Glass Specular Top Edge + Fine Micro-Grain Overlay on Active Card */}
                     {isCenter && (
