@@ -283,7 +283,7 @@ export const TALKING_POINTS: TalkingPoint[] = [
       'Agent identity, tool permissions, approval gates, auditability, and failure containment.',
     keyFocus: ['Agent Identity & Permissions', 'Approval Gates', 'Auditability & Containment'],
     dayLabel: 'DAY 02',
-    image: '/images/pillars/ai_pillar_3_agentic.jpg',
+    image: '/images/pillars/agentic_ai.jpg',
   },
   {
     index: '04',
