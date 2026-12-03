@@ -37,35 +37,23 @@ export const PartnerWithUsSection: React.FC = () => {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        {/* Editorial Header Row */}
+        {/* Centered Editorial Header */}
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+          className="mb-12 text-center"
         >
-          <div>
-            <h2 className="type-h2 text-[#0B1220]">
-              Partner{' '}
-              <span className="text-[#D49B00]">
-                with us
-              </span>
-            </h2>
-            <p className="mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#475569]">
-              Join leading publications, industry chambers, and global technology alliances shaping the Mumbai 2027 enterprise AI narrative.
-            </p>
-          </div>
-
-          <a
-            href={OFFICIAL_LINKS.partnership}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#0B1220] shadow-xs transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
-          >
-            <span>Apply for Partnership</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
+          <h2 className="type-h2 text-[#0B1220]">
+            Partner{' '}
+            <span className="text-[#D49B00]">
+              with us
+            </span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-[56ch] text-[15.5px] leading-relaxed text-[#475569]">
+            Join leading publications, industry chambers, and global technology alliances shaping the Mumbai 2027 enterprise AI narrative.
+          </p>
         </motion.div>
 
         {/* Matching Light Editorial Two-Tile Split */}
