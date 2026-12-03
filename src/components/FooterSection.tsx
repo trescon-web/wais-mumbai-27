@@ -31,10 +31,10 @@ export const FooterSection: React.FC = () => {
         className="relative border-t border-[#F4C542]/30 bg-[#030814] pt-14 sm:pt-16 pb-20 lg:pb-14 text-[#C2D0E3]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-          {/* 3-Column Clean Footer Grid: Brand Bio + EVENT & ENQUIRIES in parallel */}
-          <div className="grid grid-cols-1 gap-10 pb-12 lg:grid-cols-12 lg:gap-8">
-            {/* Column 1: Brand Bio */}
-            <ScrollReveal y={22} className="lg:col-span-6">
+          {/* Top Footer Bar: Brand Bio + Stacked Horizontal Navigation Rows */}
+          <div className="flex flex-col gap-10 pb-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            {/* Brand Bio */}
+            <ScrollReveal y={22} className="shrink-0">
               <div className="flex items-center">
                 <SmartImage
                   src={SITE_META.logos.heroWhite}
@@ -52,21 +52,26 @@ export const FooterSection: React.FC = () => {
               </p>
             </ScrollReveal>
 
-            {/* Parallel Navigation Columns: EVENT + ENQUIRIES */}
-            <div className="grid grid-cols-2 gap-8 sm:gap-12 lg:col-span-6">
+            {/* Stacked Horizontal Navigation Rows: EVENT & ENQUIRIES */}
+            <div className="flex flex-col gap-6">
               <ScrollReveal y={22} delay={0.06}>
                 <h3 className="font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-white">
                   EVENT
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-[14px]">
-                  {FOOTER_LINKS.event.map((link) => (
-                    <li key={link.label}>
+                <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
+                  {FOOTER_LINKS.event.map((link, index) => (
+                    <li key={link.label} className="inline-flex items-center gap-x-3">
                       <a
                         href={link.href}
                         className="inline-flex items-center text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
                       >
                         {link.label}
                       </a>
+                      {index < FOOTER_LINKS.event.length - 1 && (
+                        <span aria-hidden="true" className="select-none text-white/25">
+                          |
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -76,18 +81,23 @@ export const FooterSection: React.FC = () => {
                 <h3 className="font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-white">
                   ENQUIRIES
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-[14px]">
-                  {FOOTER_LINKS.enquiries.map((item) => (
-                    <li key={item.label}>
+                <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
+                  {FOOTER_LINKS.enquiries.map((item, index) => (
+                    <li key={item.label} className="inline-flex items-center gap-x-3">
                       <a
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
+                        className="inline-flex items-center gap-1 text-[#9FB0C9] transition-colors hover:text-[#F4C542]"
                       >
                         <span>{item.label}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
                       </a>
+                      {index < FOOTER_LINKS.enquiries.length - 1 && (
+                        <span aria-hidden="true" className="select-none text-white/25">
+                          |
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
