@@ -8,7 +8,7 @@ export const OrganizerSection: React.FC = () => {
   return (
     <section
       id="organizer"
-      className="relative border-t border-white/10 bg-[#030814] py-10 sm:py-12 lg:py-14"
+      className="relative border-t border-white/10 bg-[#030814] py-11 sm:py-[54px] lg:py-[62px]"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">

@@ -163,7 +163,7 @@ export const SpeakersSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-12 sm:py-14 lg:py-16 text-white"
+      className="relative overflow-hidden border-t border-[#1A4B9C]/50 bg-[#061D4A] py-[54px] sm:py-[62px] lg:py-[72px] text-white"
     >
       {/* Full-Bleed AI Silicon Processor Background Video + Cobalt Glaze + Animated Brandbook Vortex */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
