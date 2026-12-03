@@ -111,8 +111,8 @@ export const Navbar: React.FC = () => {
               aria-label="World AI Show: Mumbai 2027 Home"
             >
               <SmartImage
-                src={SITE_META.logos.footerWhite}
-                fallbackSrc={SITE_META.logos.remoteFooterWhite}
+                src={SITE_META.logos.heroWhite}
+                fallbackSrc={SITE_META.logos.remoteHeroWhite}
                 alt="World AI Show: The Enterprise Edition — Mumbai"
                 fallbackText="WORLD AI SHOW"
                 fallbackClassName="font-display text-sm font-bold tracking-tight text-white"
