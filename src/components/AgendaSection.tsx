@@ -23,38 +23,38 @@ interface SlotGeometry {
 
 function getSlotGeometry(rel: number, mode: BreakpointMode): SlotGeometry {
   if (mode === 'desktop') {
-    // Stage height = 280px; inactive ribbon = 176px vertically centered (top: 52px)
+    // Stage height = 364px; inactive ribbon = 228px vertically centered (top: 68px)
     // Symmetrical 3-card flush 0px-gap layout: [28% prev] [44% HERO] [28% next] = 100%
     if (rel === -1) {
-      return { left: '0%', width: '28%', top: 52, height: 176, zIndex: 10, isHero: false };
+      return { left: '0%', width: '28%', top: 68, height: 228, zIndex: 10, isHero: false };
     }
     if (rel === 0) {
-      return { left: '28%', width: '44%', top: 0, height: 280, zIndex: 30, isHero: true };
+      return { left: '28%', width: '44%', top: 0, height: 364, zIndex: 30, isHero: true };
     }
-    return { left: '72%', width: '28%', top: 52, height: 176, zIndex: 12, isHero: false };
+    return { left: '72%', width: '28%', top: 68, height: 228, zIndex: 12, isHero: false };
   }
 
   if (mode === 'tablet') {
-    // Stage height = 252px; inactive ribbon = 160px vertically centered (top: 46px)
+    // Stage height = 328px; inactive ribbon = 208px vertically centered (top: 60px)
     // Symmetrical 3-card flush layout: [24% prev] [52% HERO] [24% next] = 100%
     if (rel === -1) {
-      return { left: '0%', width: '24%', top: 46, height: 160, zIndex: 10, isHero: false };
+      return { left: '0%', width: '24%', top: 60, height: 208, zIndex: 10, isHero: false };
     }
     if (rel === 0) {
-      return { left: '24%', width: '52%', top: 0, height: 252, zIndex: 30, isHero: true };
+      return { left: '24%', width: '52%', top: 0, height: 328, zIndex: 30, isHero: true };
     }
-    return { left: '76%', width: '24%', top: 46, height: 160, zIndex: 12, isHero: false };
+    return { left: '76%', width: '24%', top: 60, height: 208, zIndex: 12, isHero: false };
   }
 
-  // Mobile: Stage height = 248px; flush peeking side cards + sleek widescreen hero
+  // Mobile: Stage height = 322px; flush peeking side cards + balanced center hero
   // [9% prev peek] [82% HERO] [9% next peek] = 100%
   if (rel === -1) {
-    return { left: '-12%', width: '21%', top: 42, height: 164, zIndex: 10, isHero: false };
+    return { left: '-12%', width: '21%', top: 54, height: 214, zIndex: 10, isHero: false };
   }
   if (rel === 0) {
-    return { left: '9%', width: '82%', top: 0, height: 248, zIndex: 30, isHero: true };
+    return { left: '9%', width: '82%', top: 0, height: 322, zIndex: 30, isHero: true };
   }
-  return { left: '91%', width: '21%', top: 42, height: 164, zIndex: 12, isHero: false };
+  return { left: '91%', width: '21%', top: 54, height: 214, zIndex: 12, isHero: false };
 }
 
 const VISIBLE_OFFSETS = [-1, 0, 1] as const;
@@ -122,7 +122,7 @@ export const AgendaSection: React.FC = () => {
     }
   };
 
-  const stageHeight = mode === 'desktop' ? 280 : mode === 'tablet' ? 252 : 248;
+  const stageHeight = mode === 'desktop' ? 364 : mode === 'tablet' ? 328 : 322;
   const visibleCards = VISIBLE_OFFSETS.map((rel) => {
     const idx = (activeIndex + rel + total) % total;
     return {
@@ -198,8 +198,8 @@ export const AgendaSection: React.FC = () => {
               <AnimatePresence initial={false} custom={direction}>
                 {visibleCards.map(({ idx, pillar, geom }) => {
                   const isHero = geom.isHero;
-                  const restingTop = mode === 'desktop' ? 52 : mode === 'tablet' ? 46 : 42;
-                  const restingHeight = mode === 'desktop' ? 176 : mode === 'tablet' ? 160 : 164;
+                  const restingTop = mode === 'desktop' ? 68 : mode === 'tablet' ? 60 : 54;
+                  const restingHeight = mode === 'desktop' ? 228 : mode === 'tablet' ? 208 : 214;
                   const sideWidth = mode === 'desktop' ? '28%' : mode === 'tablet' ? '24%' : '21%';
                   const offLeft = mode === 'desktop' ? '-28%' : mode === 'tablet' ? '-24%' : '-21%';
 
@@ -305,23 +305,23 @@ export const AgendaSection: React.FC = () => {
                           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                          className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5 xl:px-6 xl:py-5"
+                          className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 xl:px-7 xl:py-6"
                         >
                           {/* Sharp Emblem Index Badge + Day Label */}
-                          <div className="mb-1.5 flex items-center gap-2">
-                            <span className="inline-flex h-5 w-5 items-center justify-center rounded-[2px] bg-[#F4C542] font-display text-[10.5px] font-bold tracking-tight text-[#071224]">
+                          <div className="mb-2 flex items-center gap-2.5">
+                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-[#F4C542] font-display text-[11px] font-bold tracking-tight text-[#071224]">
                               {pillar.index}
                             </span>
-                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#F4C542]">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4C542]">
                               {pillar.dayLabel}
                             </span>
                           </div>
 
-                          <h3 className="font-display text-[17.5px] sm:text-[19.5px] xl:text-[21px] font-bold leading-[1.18] tracking-[-0.02em] text-white">
+                          <h3 className="font-display text-[19px] sm:text-[22px] xl:text-[24px] font-bold leading-[1.16] tracking-[-0.02em] text-white">
                             {pillar.title}
                           </h3>
 
-                          <p className="mt-1.5 text-[12px] sm:text-[12.5px] xl:text-[13px] leading-[1.45] text-white/86">
+                          <p className="mt-2 text-[13px] sm:text-[13.5px] xl:text-[14px] leading-[1.5] text-white/86">
                             {pillar.description}
                           </p>
 
@@ -329,11 +329,11 @@ export const AgendaSection: React.FC = () => {
                           <div className="absolute inset-x-0 bottom-0 h-[3px] bg-[#F4C542]" />
                         </motion.div>
                       ) : (
-                        <div className="hidden md:block absolute inset-x-0 bottom-0 z-10 p-3 sm:p-3.5">
-                          <span className="block font-display text-[10.5px] font-bold tracking-[0.12em] text-[#F4C542]">
+                        <div className="hidden md:block absolute inset-x-0 bottom-0 z-10 p-4">
+                          <span className="block font-display text-[11px] font-bold tracking-[0.12em] text-[#F4C542]">
                             {pillar.index}
                           </span>
-                          <p className="mt-0.5 font-display text-[13px] xl:text-[14px] font-bold leading-[1.2] tracking-[-0.01em] text-white transition-colors group-hover:text-[#F4C542]">
+                          <p className="mt-0.5 font-display text-[14px] xl:text-[15px] font-bold leading-[1.22] tracking-[-0.01em] text-white transition-colors group-hover:text-[#F4C542]">
                             {pillar.shortTitle}
                           </p>
                         </div>
@@ -343,43 +343,43 @@ export const AgendaSection: React.FC = () => {
                 })}
               </AnimatePresence>
 
-              {/* Desktop Bottom Pockets — tucked cleanly into the 52px space beneath the symmetrical side cards */}
+              {/* Desktop Bottom Pockets — tucked cleanly into the 68px space beneath the symmetrical side cards */}
               {mode === 'desktop' && (
                 <>
                   {/* Bottom-Left Pocket (under Left Card: 0%..28%) — Prev / Next / Play-Pause */}
-                  <div className="pointer-events-auto absolute bottom-2 left-0 z-20 flex w-[28%] items-center gap-2 pr-4">
+                  <div className="pointer-events-auto absolute bottom-3 left-0 z-20 flex w-[28%] items-center gap-2 pr-4">
                     <button
                       type="button"
                       onClick={() => handleStep('prev')}
                       aria-label="Previous talking point"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
                     >
-                      <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleStep('next')}
                       aria-label="Next talking point"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#071224] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
                     >
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setIsAutoPlay((prev) => !prev)}
                       aria-label={isAutoPlay ? 'Pause agenda slider' : 'Play agenda slider'}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#64748B] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE4EE] bg-white text-[#64748B] transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
                     >
                       {isAutoPlay ? (
-                        <Pause className="h-3 w-3" aria-hidden="true" />
+                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                       ) : (
-                        <Play className="ml-0.5 h-3 w-3 fill-current" aria-hidden="true" />
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
                       )}
                     </button>
                   </div>
 
                   {/* Bottom-Right Pocket (under Right Card: 72%..100%) — Clean Animated Progress Line */}
-                  <div className="pointer-events-auto absolute right-0 bottom-5 z-20 flex w-[28%] items-center justify-end pl-6">
+                  <div className="pointer-events-auto absolute right-0 bottom-7 z-20 flex w-[28%] items-center justify-end pl-6">
                     <div
                       aria-hidden="true"
                       className="relative h-[2px] flex-1 max-w-[240px] overflow-hidden bg-[#DCE4EE]"
