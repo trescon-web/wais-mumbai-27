@@ -201,13 +201,11 @@ export const PartnerWithUsSection: React.FC = () => {
             </h3>
           </div>
 
-          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
             {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => {
               const opticalSizeClass =
                 partner.name === 'International Business Times'
                   ? 'max-h-[14px] sm:max-h-[18px] max-w-[76%]'
-                  : partner.name === 'CNN Indonesia'
-                  ? 'max-h-[36px] sm:max-h-[44px] max-w-[46%]'
                   : partner.name === 'Dailyhunt' || partner.name === 'Metro TV'
                   ? 'max-h-[26px] sm:max-h-[34px] max-w-[65%]'
                   : partner.name === 'Business Standard'

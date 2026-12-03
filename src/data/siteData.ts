@@ -513,7 +513,6 @@ export const STRATEGIC_MEDIA_PARTNERS: LogoPartner[] = [
   { name: 'International Business Times', image: '/assets/media/international-business-times.png', remoteImage: '/assets/media/international-business-times.png' },
   { name: 'Analytics Insight', image: '/assets/media/analytics-insight.png', remoteImage: '/assets/media/analytics-insight.png' },
   { name: 'The CEO Magazine', image: '/assets/media/the-ceo-magazine.png', remoteImage: '/assets/media/the-ceo-magazine.png' },
-  { name: 'CNN Indonesia', image: '/assets/media/cnn-indonesia.png', remoteImage: '/assets/media/cnn-indonesia.png' },
   { name: 'Dailyhunt', image: '/assets/media/dailyhunt.png', remoteImage: '/assets/media/dailyhunt.png' },
   { name: 'siliconindia', image: '/assets/media/siliconindia.png', remoteImage: '/assets/media/siliconindia.png' },
   { name: 'Metro TV', image: '/assets/media/metro-tv.png', remoteImage: '/assets/media/metro-tv.png' },
