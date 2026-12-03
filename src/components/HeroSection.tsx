@@ -132,59 +132,53 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 pb-8 lg:pb-12">
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-9 xl:col-span-8">
-            {/* Official Hero Banner White Logo Above the Tagline */}
-            <div className="mb-4 sm:mb-5">
+            {/* Official Enlarged Hero Banner White Logo (includes 50th Global Edition • India badge) */}
+            <div className="mb-5 sm:mb-6">
               <SmartImage
                 src={SITE_META.logos.heroBannerWhite}
                 fallbackSrc={SITE_META.logos.remoteHeroBannerWhite}
-                alt="World AI Show: The Enterprise Edition — Mumbai 2027"
+                alt="World AI Show: The Enterprise Edition — Mumbai 2027 (50th Global Edition • India)"
                 fallbackText="WORLD AI SHOW MUMBAI 2027"
-                fallbackClassName="font-display text-xl font-bold text-white"
-                width={260}
-                height={115}
+                fallbackClassName="font-display text-2xl font-bold text-white"
+                width={380}
+                height={168}
                 loading="eager"
-                className="h-20 sm:h-24 lg:h-[104px] w-auto object-contain drop-shadow-[0_6px_24px_rgba(0,0,0,0.48)]"
+                className="h-28 sm:h-36 lg:h-[156px] xl:h-[168px] w-auto object-contain drop-shadow-[0_8px_28px_rgba(0,0,0,0.52)]"
               />
             </div>
 
-            {/* Editorial Edition Kicker */}
-            <div className="flex items-center gap-3.5">
-              <span className="h-[2px] w-9 bg-[#F4C542]" aria-hidden="true" />
-              <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#F4C542]">
-                {SITE_META.editionTag}
-              </span>
-            </div>
-
-            {/* Monumental Editorial Headline */}
-            <h1 className="mt-3 sm:mt-3.5 font-display text-[30px] sm:text-[46px] lg:text-[54px] xl:text-[58px] font-bold leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            {/* Proportional 2-Line Editorial Tagline */}
+            <h1 className="max-w-[24ch] font-display text-[24px] sm:text-[32px] lg:text-[38px] xl:text-[42px] font-bold leading-[1.14] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
               The World&apos;s Longest Running AI Show Series{' '}
               <span className="text-[#F4C542]">
                 comes back to India.
               </span>
             </h1>
 
-            {/* Minimalist Typographic Event Date, Location & Edition Line — Scale-Driven Hierarchy */}
-            <div className="mt-6 sm:mt-7 inline-flex flex-wrap items-baseline gap-x-3.5 sm:gap-x-5 gap-y-2 border-b border-white/20 pb-4 sm:pb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.48)]">
-              <span className="font-display text-[22px] sm:text-[28px] lg:text-[32px] font-bold leading-none tracking-[-0.02em] text-white">
-                {SITE_META.dates}
-              </span>
-              <span className="self-center h-1.5 w-1.5 rounded-full bg-white/55" aria-hidden="true" />
-              <span className="font-display text-[22px] sm:text-[28px] lg:text-[32px] font-bold leading-none tracking-[-0.02em] text-white">
-                {SITE_META.location}
-              </span>
-              <span className="hidden sm:inline-block self-center h-6 w-px bg-white/28" aria-hidden="true" />
-              <span className="font-sans text-[15px] sm:text-[18px] lg:text-[20px] font-medium leading-none tracking-[0.01em] text-white/78">
+            {/* Highlighted Date & Venue — Clean Minimal Scale + Gold Accent Underline */}
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-baseline gap-x-4 sm:gap-x-5 gap-y-2 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
+              <div className="inline-flex flex-wrap items-center gap-x-3 sm:gap-x-3.5 border-b-[2.5px] border-[#F4C542] pb-1.5">
+                <span className="font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-white">
+                  {SITE_META.dates}
+                </span>
+                <span className="h-2 w-2 rounded-full bg-[#F4C542]" aria-hidden="true" />
+                <span className="font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
+                  {SITE_META.location}
+                </span>
+              </div>
+              <span className="hidden sm:inline-block self-center h-5 w-px bg-white/30" aria-hidden="true" />
+              <span className="font-sans text-[15px] sm:text-[17px] lg:text-[19px] font-medium leading-none tracking-[0.01em] text-white/82">
                 The Enterprise Edition
               </span>
             </div>
 
             {/* Concise Executive Description */}
-            <p className="mt-3.5 sm:mt-4 max-w-[56ch] text-[14.5px] sm:text-[16.5px] lg:text-[17px] leading-[1.64] text-[#D4DCE8]">
+            <p className="mt-4 max-w-[58ch] text-[14px] sm:text-[15.5px] lg:text-[16px] leading-[1.62] text-[#D4DCE8]">
               {SITE_META.subheadline}
             </p>
 
             {/* Primary & Secondary Event CTAs — Enquire for Sponsorship Highlighted */}
-            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-8">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-4 sm:gap-8">
               <a
                 href={OFFICIAL_LINKS.sponsor}
                 target="_blank"
