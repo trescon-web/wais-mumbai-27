@@ -303,7 +303,7 @@ export const TALKING_POINTS: TalkingPoint[] = [
       'Proportionate risk tiering, synthetic media safeguards, and compliance guidelines.',
     keyFocus: ['Proportionate Risk Tiering', 'Synthetic Media Safeguards', 'Compliance Guidelines'],
     dayLabel: 'DAY 02',
-    image: '/images/pillars/ai_pillar_5_governance.jpg',
+    image: '/images/pillars/governance_security_india.jpg',
   },
 ];
 
