@@ -167,25 +167,25 @@ export const HeroSection: React.FC = () => {
               {SITE_META.subheadline}
             </p>
 
-            {/* Primary & Secondary Event CTAs */}
+            {/* Primary & Secondary Event CTAs — Enquire for Sponsorship Highlighted */}
             <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-8">
-              <a
-                href={OFFICIAL_LINKS.delegate}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-12 sm:h-13 items-center gap-2.5 rounded-[3px] bg-[#F4C542] px-6 sm:px-7 text-[14.5px] sm:text-[15px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
-              >
-                <span>Book Tickets</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
-
               <a
                 href={OFFICIAL_LINKS.sponsor}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14.5px] sm:text-[15px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                className="group inline-flex h-12 sm:h-13 items-center gap-2.5 rounded-[3px] bg-[#F4C542] px-6 sm:px-7 text-[14.5px] sm:text-[15px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
               >
                 <span>Enquire for Sponsorship</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+
+              <a
+                href={OFFICIAL_LINKS.delegate}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14.5px] sm:text-[15px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+              >
+                <span>Book Tickets</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </div>
