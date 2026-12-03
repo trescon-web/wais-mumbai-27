@@ -107,7 +107,7 @@ export const SITE_META = {
     primary: '/assets/logos/wais-27-enterprise-mumbai-b1.svg',
     headerDark: '/assets/logos/wais-27-enterprise-mumbai-b1.svg',
     heroWhite: '/assets/logos/wais-27-enterprise-mumbai-w1.svg',
-    heroBannerWhite: '/assets/logos/wais-27-enterprise-mumbai-White.svg?v=2',
+    heroBannerWhite: '/assets/logos/wais-27-enterprise-mumbai-hero.png',
     footerWhite: '/assets/logos/wais-global-series-02.svg',
     globalSeriesDark: '/assets/logos/wais-global-series-dark.svg',
     trescon: '/assets/logos/Trescon-org.svg',
