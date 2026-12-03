@@ -26,14 +26,14 @@ export const FooterSection: React.FC = () => {
             <ScrollReveal y={22} className="lg:col-span-6">
               <div className="flex items-center">
                 <SmartImage
-                  src={SITE_META.logos.footerWhite}
-                  fallbackSrc={SITE_META.logos.remoteFooterWhite}
-                  alt="World AI Show Global Series"
+                  src={SITE_META.logos.heroWhite}
+                  fallbackSrc={SITE_META.logos.remoteHeroWhite}
+                  alt="World AI Show: The Enterprise Edition — Mumbai"
                   fallbackText="WORLD AI SHOW"
                   fallbackClassName="font-display text-lg font-bold text-white"
-                  width={92}
-                  height={113}
-                  className="h-24 sm:h-28 w-auto object-contain"
+                  width={186}
+                  height={64}
+                  className="h-12 sm:h-14 w-auto object-contain"
                 />
               </div>
               <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.68] text-[#9FB0C9]">

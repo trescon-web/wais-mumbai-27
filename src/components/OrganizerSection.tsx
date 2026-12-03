@@ -19,7 +19,7 @@ export const OrganizerSection: React.FC = () => {
             <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#A8BEDB]">
               ORGANISED BY
             </span>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-5 sm:gap-6">
               <SmartImage
                 src={SITE_META.logos.trescon}
                 fallbackSrc={SITE_META.logos.remoteTrescon}
@@ -28,7 +28,18 @@ export const OrganizerSection: React.FC = () => {
                 fallbackClassName="font-display text-3xl font-bold tracking-tight text-[#C0F43C]"
                 width={150}
                 height={92}
-                className="h-16 sm:h-20 w-auto"
+                className="h-16 sm:h-20 w-auto object-contain"
+              />
+              <span className="h-14 sm:h-16 w-px bg-white/18" aria-hidden="true" />
+              <SmartImage
+                src={SITE_META.logos.footerWhite}
+                fallbackSrc={SITE_META.logos.remoteFooterWhite}
+                alt="World AI Show Global Series"
+                fallbackText="WORLD AI SHOW GLOBAL SERIES"
+                fallbackClassName="font-display text-sm font-bold text-white"
+                width={92}
+                height={113}
+                className="h-16 sm:h-20 w-auto object-contain"
               />
             </div>
           </ScrollReveal>
