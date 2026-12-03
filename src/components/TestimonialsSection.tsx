@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import {
   GOVERNMENTS_AND_ASSOCIATIONS,
@@ -7,8 +7,11 @@ import {
   PAST_SPONSORS,
   TESTIMONIALS,
 } from '../data/siteData';
+import { assetUrl } from '../utils/assetUrl';
 import { SmartImage } from './SmartImage';
-import { ScrollReveal } from './ScrollReveal';
+import { EXECUTIVE_EASE, ScrollReveal } from './ScrollReveal';
+
+const LOGO_WALL_AUTO_MS = 5500;
 
 const PARTNER_MONOGRAMS: Record<string, string> = {
   microsoft: 'MS',
@@ -31,21 +34,50 @@ const SPONSOR_OPTICAL_SCALE: Record<string, string> = {
 export const TestimonialsSection: React.FC = () => {
   const [logoWallTab, setLogoWallTab] = useState<'sponsors' | 'governments'>('sponsors');
   const [isLogoWallHovered, setIsLogoWallHovered] = useState(false);
+  const [isLogoWallFocused, setIsLogoWallFocused] = useState(false);
+  const [isLogoWallInView, setIsLogoWallInView] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
+  const logoWallRef = useRef<HTMLDivElement>(null);
   const pointerStartX = useRef<number | null>(null);
   const total = TESTIMONIALS.length;
 
-  // Auto-slide logo wall smoothly between Sponsors & Partners and Governments & Bodies every 5.5s
+  const isLogoWallAutoActive =
+    !shouldReduceMotion && isLogoWallInView && !isLogoWallHovered && !isLogoWallFocused;
+
+  // Track viewport visibility so bottom-to-top logo auto-slides run cleanly while visible
   useEffect(() => {
-    if (isLogoWallHovered || shouldReduceMotion) return;
+    const el = logoWallRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsLogoWallInView(entry.isIntersecting),
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Preload Governments & Bodies logos once near viewport so first upward slide is instant
+  useEffect(() => {
+    if (!isLogoWallInView) return;
+    GOVERNMENTS_AND_ASSOCIATIONS.forEach((partner) => {
+      const img = new Image();
+      img.src = assetUrl(partner.image);
+    });
+  }, [isLogoWallInView]);
+
+  // Auto-slide logo wall smoothly bottom-to-top between Sponsors & Partners and Governments & Bodies
+  useEffect(() => {
+    if (!isLogoWallAutoActive) return;
     const timer = window.setInterval(() => {
       setLogoWallTab((prev) => (prev === 'sponsors' ? 'governments' : 'sponsors'));
-    }, 5500);
+    }, LOGO_WALL_AUTO_MS);
     return () => window.clearInterval(timer);
-  }, [isLogoWallHovered, shouldReduceMotion, logoWallTab]);
+  }, [isLogoWallAutoActive, logoWallTab]);
 
   const handleStep = useCallback(
     (direction: 'prev' | 'next') => {
@@ -111,8 +143,11 @@ export const TestimonialsSection: React.FC = () => {
           className="rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
         >
           <div
+            ref={logoWallRef}
             onMouseEnter={() => setIsLogoWallHovered(true)}
             onMouseLeave={() => setIsLogoWallHovered(false)}
+            onFocus={() => setIsLogoWallFocused(true)}
+            onBlur={() => setIsLogoWallFocused(false)}
           >
             <div className="mb-5 flex justify-center">
               <div
@@ -132,6 +167,8 @@ export const TestimonialsSection: React.FC = () => {
                       key={tab.key}
                       type="button"
                       role="tab"
+                      id={`logo-wall-tab-${tab.key}`}
+                      aria-controls={`logo-wall-panel-${tab.key}`}
                       aria-selected={isSelected}
                       onClick={() => setLogoWallTab(tab.key)}
                       className={`relative whitespace-nowrap rounded-[4px] px-2.5 sm:px-4 py-1.5 text-[11.5px] sm:text-[12.5px] font-semibold transition-colors ${
@@ -158,63 +195,93 @@ export const TestimonialsSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Smooth 2-Slide Horizontal Track (Zero Vertical Height Shift Between Tabs) */}
-            <div className="overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
+            {/* Stationary 4x4 Logo Ledger with Smooth Masked Bottom-to-Top Wave Slide (Zero Layout Shift) */}
+            <div
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Past series sponsors, partners, and government bodies"
+              aria-live="polite"
+              className="relative overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]"
+            >
+              {/* Subtle Gold Auto-Advance Progress Hairline */}
+              {!shouldReduceMotion && (
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] overflow-hidden bg-transparent">
+                  <motion.div
+                    key={`${logoWallTab}-${isLogoWallAutoActive ? 'run' : 'hold'}`}
+                    initial={{ scaleX: 0, opacity: isLogoWallAutoActive ? 1 : 0 }}
+                    animate={{
+                      scaleX: isLogoWallAutoActive ? 1 : 0,
+                      opacity: isLogoWallAutoActive ? 1 : 0,
+                    }}
+                    transition={
+                      isLogoWallAutoActive
+                        ? {
+                            scaleX: { duration: LOGO_WALL_AUTO_MS / 1000, ease: 'linear' },
+                            opacity: { duration: 0.35, ease: EXECUTIVE_EASE },
+                          }
+                        : { duration: 0.25, ease: EXECUTIVE_EASE }
+                    }
+                    style={{ transformOrigin: '0% 50%' }}
+                    className="h-full w-full bg-gradient-to-r from-[#D49B00]/65 via-[#F4C542] to-[#D49B00]"
+                  />
+                </div>
+              )}
+
               <div
-                className="flex w-[200%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-                style={{
-                  transform: `translate3d(${logoWallTab === 'sponsors' ? '0%' : '-50%'}, 0, 0)`,
-                }}
+                id={`logo-wall-panel-${logoWallTab}`}
+                role="tabpanel"
+                aria-labelledby={`logo-wall-tab-${logoWallTab}`}
+                className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
               >
-                {/* Slide 1: Sponsors & Partners */}
-                <div
-                  aria-hidden={logoWallTab !== 'sponsors'}
-                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
-                >
-                  {PAST_SPONSORS.map((partner) => {
-                    const sponsorScale =
-                      SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]';
+                {(logoWallTab === 'sponsors' ? PAST_SPONSORS : GOVERNMENTS_AND_ASSOCIATIONS).map(
+                  (partner, idx) => {
+                    const isSponsor = logoWallTab === 'sponsors';
+                    const sponsorScale = isSponsor
+                      ? (SPONSOR_OPTICAL_SCALE[partner.name] ?? 'scale-100 group-hover:scale-[1.06]')
+                      : '';
+                    const row = Math.floor(idx / 4);
+                    const col = idx % 4;
+                    const cellDelay = shouldReduceMotion ? 0 : row * 0.055 + col * 0.022;
+                    const slideDuration = shouldReduceMotion ? 0.01 : 0.58;
+
                     return (
                       <div
-                        key={partner.name}
-                        className="group flex h-[104px] sm:h-[114px] flex-col items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
+                        key={idx}
+                        className="group relative h-[104px] sm:h-[114px] overflow-hidden bg-white transition-colors duration-300 hover:bg-[#FAFBFD]"
                         title={partner.name}
                       >
-                        <SmartImage
-                          src={partner.image}
-                          fallbackSrc={partner.remoteImage}
-                          alt={partner.name}
-                          fallbackText={partner.name}
-                          fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                          className={`h-[64px] sm:h-[76px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`}
-                        />
+                        <AnimatePresence initial={false} mode="sync">
+                          <motion.div
+                            key={`${logoWallTab}-${partner.name}`}
+                            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 36 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -36 }}
+                            transition={{
+                              duration: slideDuration,
+                              delay: cellDelay,
+                              ease: EXECUTIVE_EASE,
+                            }}
+                            className="absolute inset-0 flex items-center justify-center px-3 sm:px-5 py-3 text-center will-change-transform"
+                          >
+                            <SmartImage
+                              src={partner.image}
+                              fallbackSrc={partner.remoteImage}
+                              alt={partner.name}
+                              fallbackText={partner.name}
+                              fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                              loading="eager"
+                              className={
+                                isSponsor
+                                  ? `h-[64px] sm:h-[76px] w-auto max-w-[82%] object-contain mix-blend-multiply opacity-90 transition-transform duration-300 group-hover:opacity-100 ${sponsorScale}`
+                                  : 'max-h-[64px] sm:max-h-[76px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100'
+                              }
+                            />
+                          </motion.div>
+                        </AnimatePresence>
                       </div>
                     );
-                  })}
-                </div>
-
-                {/* Slide 2: Governments & Bodies */}
-                <div
-                  aria-hidden={logoWallTab !== 'governments'}
-                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
-                >
-                  {GOVERNMENTS_AND_ASSOCIATIONS.map((partner) => (
-                    <div
-                      key={partner.name}
-                      className="group flex h-[104px] sm:h-[114px] items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
-                      title={partner.name}
-                    >
-                      <SmartImage
-                        src={partner.image}
-                        fallbackSrc={partner.remoteImage}
-                        alt={partner.name}
-                        fallbackText={partner.name}
-                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                        className="max-h-[64px] sm:max-h-[76px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
-                      />
-                    </div>
-                  ))}
-                </div>
+                  }
+                )}
               </div>
             </div>
           </div>
