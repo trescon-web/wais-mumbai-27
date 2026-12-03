@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin, Pause, Play } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
@@ -8,8 +8,6 @@ import { assetUrl } from '../utils/assetUrl';
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const manuallyPausedRef = useRef(false);
-  const [isPaused, setIsPaused] = useState(false);
   const [spotlight, setSpotlight] = useState({ x: 68, y: 42, active: false });
 
   // Subtle GPU scroll-linked cinematic parallax & zoom on the full-bleed video
@@ -20,7 +18,7 @@ export const HeroSection: React.FC = () => {
   const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const videoScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
 
-  // Pause hero background video automatically when scrolled out of view; resume on return unless manually paused
+  // Pause hero background video automatically when scrolled out of view; resume on return
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -30,13 +28,9 @@ export const HeroSection: React.FC = () => {
         const video = videoRef.current;
         if (!video) return;
         if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
-          if (!manuallyPausedRef.current) {
-            video.play().catch(() => {});
-            setIsPaused(false);
-          }
+          video.play().catch(() => {});
         } else {
           video.pause();
-          setIsPaused(true);
         }
       },
       { threshold: [0, 0.15, 0.4] }
@@ -45,20 +39,6 @@ export const HeroSection: React.FC = () => {
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
-
-  const toggleVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      manuallyPausedRef.current = false;
-      video.play().catch(() => {});
-      setIsPaused(false);
-    } else {
-      manuallyPausedRef.current = true;
-      video.pause();
-      setIsPaused(true);
-    }
-  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -197,7 +177,7 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Bottom-Right Subtle Cinema Reel Controls */}
+          {/* Bottom-Right Subtle Aftermovie Trigger */}
           <div className="flex flex-wrap items-center gap-2.5 lg:col-span-3 xl:col-span-4 lg:justify-end">
             <button
               type="button"
@@ -206,19 +186,6 @@ export const HeroSection: React.FC = () => {
             >
               <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
               <span>Watch Aftermovie</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleVideo}
-              aria-label={isPaused ? 'Play background video' : 'Pause background video'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/24 bg-[#060A12]/65 text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#060A12]"
-            >
-              {isPaused ? (
-                <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-              ) : (
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
             </button>
           </div>
         </div>
