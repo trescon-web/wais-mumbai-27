@@ -217,16 +217,16 @@ export const PartnerWithUsSection: React.FC = () => {
             {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => {
               const opticalSizeClass =
                 partner.name === 'International Business Times'
-                  ? 'max-h-[14px] sm:max-h-[17px] max-w-[74%]'
+                  ? 'max-h-[12px] sm:max-h-[15px] max-w-[66%]'
                   : partner.name === 'Business Standard'
-                  ? 'max-h-[19px] sm:max-h-[23px] max-w-[66%]'
+                  ? 'max-h-[17px] sm:max-h-[20px] max-w-[60%]'
                   : partner.name === 'Analytics Insight'
-                  ? 'max-h-[20px] sm:max-h-[25px] max-w-[66%]'
+                  ? 'max-h-[18px] sm:max-h-[22px] max-w-[60%]'
                   : partner.name === 'CNN Indonesia'
-                  ? 'max-h-[36px] sm:max-h-[42px] max-w-[42%]'
+                  ? 'max-h-[32px] sm:max-h-[38px] max-w-[38%]'
                   : partner.name === 'The CEO Magazine'
-                  ? 'max-h-[27px] sm:max-h-[33px] max-w-[56%]'
-                  : 'max-h-[26px] sm:max-h-[33px] max-w-[62%]';
+                  ? 'max-h-[24px] sm:max-h-[29px] max-w-[50%]'
+                  : 'max-h-[23px] sm:max-h-[29px] max-w-[56%]';
 
               return (
                 <motion.div
