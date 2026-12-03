@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Pause, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
@@ -155,15 +155,17 @@ export const HeroSection: React.FC = () => {
               </span>
             </h1>
 
-            {/* Highlighted Date & Venue — Clean Minimal Scale + Gold Accent Underline */}
+            {/* Highlighted Date & Venue — Clean Minimal Scale + Icons + Gold Accent Underline */}
             <div className="mt-5 sm:mt-6 flex flex-wrap items-baseline gap-x-4 sm:gap-x-5 gap-y-2 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
               <div className="inline-flex flex-wrap items-center gap-x-3 sm:gap-x-3.5 border-b-[2.5px] border-[#F4C542] pb-1.5">
-                <span className="font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-white">
-                  {SITE_META.dates}
+                <span className="inline-flex items-center gap-2 font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-white">
+                  <Calendar className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#F4C542]" aria-hidden="true" />
+                  <span>{SITE_META.dates}</span>
                 </span>
                 <span className="h-2 w-2 rounded-full bg-[#F4C542]" aria-hidden="true" />
-                <span className="font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
-                  {SITE_META.location}
+                <span className="inline-flex items-center gap-1.5 font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
+                  <MapPin className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#F4C542]" aria-hidden="true" />
+                  <span>{SITE_META.location}</span>
                 </span>
               </div>
               <span className="hidden sm:inline-block self-center h-5 w-px bg-white/30" aria-hidden="true" />
