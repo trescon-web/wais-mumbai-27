@@ -118,6 +118,7 @@ export const SITE_META = {
     remoteTrescon: 'https://worldaishow.com/mumbai/enterprise/logos/Trescon-org.svg',
   },
   youtubeReelUrl: 'https://www.youtube.com/embed/ZQ8-RcE79HE?rel=0&modestbranding=1&autoplay=1',
+  youtubeAftermovieUrl: 'https://www.youtube.com/embed/voBXbrgV7GU?rel=0&modestbranding=1&autoplay=1',
   officialBaseUrl: 'https://worldaishow.com/mumbai/enterprise',
 };
 

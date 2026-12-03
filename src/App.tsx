@@ -12,6 +12,7 @@ import { PartnerWithUsSection } from './components/PartnerWithUsSection';
 import { TicketsSection } from './components/TicketsSection';
 import { FaqSection } from './components/FaqSection';
 import { OrganizerSection } from './components/OrganizerSection';
+import { SITE_META } from './data/siteData';
 import { FooterSection } from './components/FooterSection';
 
 export function App() {
@@ -32,7 +33,16 @@ export function App() {
           <SeriesHighlightsSection />
 
           {/* What Clients Say About Us Video Showcase */}
-          <AftermovieSection />
+          <AftermovieSection
+            id="client-stories"
+            widgetId={1}
+            headingLead="What clients"
+            headingAccent="say about us"
+            videoUrl={SITE_META.youtubeReelUrl}
+            videoTitle="What Clients Have to Say About World AI Show India Edition"
+            posterCaption="WORLD AI SHOW INDIA — WHAT CLIENTS SAY ABOUT US"
+            showTopBorder={false}
+          />
 
           {/* 5. Past Series Speakers */}
           <SpeakersSection />
@@ -54,6 +64,18 @@ export function App() {
 
           {/* 11. FAQ */}
           <FaqSection />
+
+          {/* 12. Watch Aftermovie Showcase (Below FAQs) */}
+          <AftermovieSection
+            id="aftermovie"
+            widgetId={2}
+            headingLead="Watch"
+            headingAccent="Aftermovie"
+            videoUrl={SITE_META.youtubeAftermovieUrl}
+            videoTitle="World AI Show Mumbai Official Event Aftermovie"
+            posterCaption="WORLD AI SHOW MUMBAI — OFFICIAL AFTERMOVIE"
+            showTopBorder={true}
+          />
 
           {/* Organised by Trescon Signature Band */}
           <OrganizerSection />

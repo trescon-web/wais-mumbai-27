@@ -24,7 +24,27 @@ const READY_REVEAL_DELAY_MS = 240;
 const SYSTEM_CMD_GUARD_MS = 450;
 const STAGE_MAX_WIDTH = 'min(94vw, 1320px, calc(65svh * 16 / 9))';
 
-export const AftermovieSection: React.FC = () => {
+interface AftermovieSectionProps {
+  id?: string;
+  widgetId?: number;
+  headingLead?: string;
+  headingAccent?: string;
+  videoUrl?: string;
+  videoTitle?: string;
+  posterCaption?: string;
+  showTopBorder?: boolean;
+}
+
+export const AftermovieSection: React.FC<AftermovieSectionProps> = ({
+  id = 'aftermovie',
+  widgetId = 1,
+  headingLead = 'What clients',
+  headingAccent = 'say about us',
+  videoUrl = SITE_META.youtubeReelUrl,
+  videoTitle = 'What Clients Have to Say About World AI Show India Edition',
+  posterCaption = 'WORLD AI SHOW INDIA — WHAT CLIENTS SAY ABOUT US',
+  showTopBorder = false,
+}) => {
   const [hasActivated, setHasActivated] = useState(false);
   const [startedMuted, setStartedMuted] = useState(true);
   const [isVideoRevealed, setIsVideoRevealed] = useState(false);
@@ -62,7 +82,7 @@ export const AftermovieSection: React.FC = () => {
   // Build YouTube embed URL with JS API, playsinline, loop, origin, and widgetid
   const { youtubeEmbedUrl, youtubeOrigin } = useMemo(() => {
     try {
-      const url = new URL(SITE_META.youtubeReelUrl);
+      const url = new URL(videoUrl);
       const videoIdMatch = url.pathname.match(/\/embed\/([^/?&]+)/);
       const videoId = videoIdMatch ? videoIdMatch[1] : '';
 
@@ -70,7 +90,7 @@ export const AftermovieSection: React.FC = () => {
       url.searchParams.set('playsinline', '1');
       url.searchParams.set('autoplay', '1');
       url.searchParams.set('mute', startedMuted ? '1' : '0');
-      url.searchParams.set('widgetid', '1');
+      url.searchParams.set('widgetid', String(widgetId));
 
       if (videoId) {
         url.searchParams.set('loop', '1');
@@ -91,11 +111,11 @@ export const AftermovieSection: React.FC = () => {
       };
     } catch {
       return {
-        youtubeEmbedUrl: SITE_META.youtubeReelUrl,
+        youtubeEmbedUrl: videoUrl,
         youtubeOrigin: 'https://www.youtube.com',
       };
     }
-  }, [startedMuted]);
+  }, [startedMuted, videoUrl, widgetId]);
 
   const clearHandshakeRetry = useCallback(() => {
     if (handshakeTimerRef.current !== null) {
@@ -132,13 +152,13 @@ export const AftermovieSection: React.FC = () => {
           event: 'command',
           func,
           args,
-          id: 1,
+          id: widgetId,
           channel: 'widget',
         }),
         youtubeOrigin
       );
     },
-    [youtubeOrigin]
+    [widgetId, youtubeOrigin]
   );
 
   const sendListeningHandshake = useCallback(() => {
@@ -147,12 +167,12 @@ export const AftermovieSection: React.FC = () => {
     win.postMessage(
       JSON.stringify({
         event: 'listening',
-        id: 1,
+        id: widgetId,
         channel: 'widget',
       }),
       youtubeOrigin
     );
-  }, [youtubeOrigin]);
+  }, [widgetId, youtubeOrigin]);
 
   const startHandshakeRetry = useCallback(() => {
     clearHandshakeRetry();
@@ -412,15 +432,17 @@ export const AftermovieSection: React.FC = () => {
 
   return (
     <section
-      id="aftermovie"
-      className="relative scroll-mt-[60px] overflow-x-clip bg-white py-10 sm:py-11 lg:py-12"
+      id={id}
+      className={`relative scroll-mt-[60px] overflow-x-clip bg-white py-10 sm:py-11 lg:py-12 ${
+        showTopBorder ? 'border-t border-[#E2E8F0]' : ''
+      }`}
     >
       {/* Editorial Header — Center Aligned Tightly Above Video Stage */}
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         <ScrollReveal y={20} className="mb-5 sm:mb-6 text-center">
           <h2 className="type-h2 text-[#071224]">
-            What clients{' '}
-            <span className="text-[#D49B00]">say about us</span>
+            {headingLead}{' '}
+            <span className="text-[#D49B00]">{headingAccent}</span>
           </h2>
         </ScrollReveal>
       </div>
@@ -452,7 +474,7 @@ export const AftermovieSection: React.FC = () => {
                 loading="eager"
                 referrerPolicy="strict-origin-when-cross-origin"
                 onLoad={startHandshakeRetry}
-                title="World AI Show India Edition Highlights Video & Event Aftermovie"
+                title={videoTitle}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               />
@@ -467,7 +489,7 @@ export const AftermovieSection: React.FC = () => {
             >
               <motion.img
                 src={assetUrl('/images/mumbai-stage-cinema.jpg')}
-                alt="World AI Show India Edition Event Aftermovie"
+                alt={videoTitle}
                 width={1408}
                 height={768}
                 decoding="async"
@@ -482,7 +504,7 @@ export const AftermovieSection: React.FC = () => {
               <button
                 type="button"
                 onClick={handleManualPlay}
-                aria-label="Play World AI Show India Highlights and Event Aftermovie"
+                aria-label={`Play ${videoTitle}`}
                 className="group absolute inset-0 z-20 block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-inset"
               >
                 <span className="absolute top-1/2 left-1/2 flex h-16 w-16 sm:h-20 sm:w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F4C542] bg-[#F4C542] text-[#030814] shadow-[0_14px_40px_rgba(244,197,66,0.36)] transition-transform duration-300 group-hover:scale-108 group-hover:bg-[#FAD364] group-active:scale-95">
@@ -490,7 +512,7 @@ export const AftermovieSection: React.FC = () => {
                 </span>
 
                 <div className="absolute inset-x-4 sm:inset-x-8 bottom-3.5 sm:bottom-6 flex items-center font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.11em] text-[#F4F7FB]">
-                  <span className="truncate">WORLD AI SHOW INDIA — HIGHLIGHTS &amp; AFTERMOVIE</span>
+                  <span className="truncate">{posterCaption}</span>
                 </div>
               </button>
             )}
