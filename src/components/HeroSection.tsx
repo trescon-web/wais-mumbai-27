@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin, Play } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Pause, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
@@ -8,7 +8,11 @@ import { assetUrl } from '../utils/assetUrl';
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoPaused, setIsVideoPaused] = useState(false);
+  const isVideoPausedRef = useRef(false);
   const [spotlight, setSpotlight] = useState({ x: 68, y: 42, active: false });
+
+  isVideoPausedRef.current = isVideoPaused;
 
   // Subtle GPU scroll-linked cinematic parallax & zoom on the full-bleed video
   const { scrollYProgress } = useScroll({
@@ -18,7 +22,7 @@ export const HeroSection: React.FC = () => {
   const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
   const videoScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
 
-  // Pause hero background video automatically when scrolled out of view; resume on return
+  // Pause hero background video automatically when scrolled out of view; resume on return unless user paused
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -28,7 +32,9 @@ export const HeroSection: React.FC = () => {
         const video = videoRef.current;
         if (!video) return;
         if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
-          video.play().catch(() => {});
+          if (!isVideoPausedRef.current) {
+            video.play().catch(() => {});
+          }
         } else {
           video.pause();
         }
@@ -39,6 +45,20 @@ export const HeroSection: React.FC = () => {
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isVideoPaused) {
+      isVideoPausedRef.current = false;
+      setIsVideoPaused(false);
+      video.play().catch(() => {});
+    } else {
+      isVideoPausedRef.current = true;
+      setIsVideoPaused(true);
+      video.pause();
+    }
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -183,14 +203,30 @@ export const HeroSection: React.FC = () => {
                 </a>
               </div>
 
-              <a
-                href="#aftermovie"
-                onClick={scrollToAftermovie}
-                className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-[4px] border border-white/24 bg-[#060A12]/65 px-4 text-[13px] sm:text-[13.5px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85 active:scale-[0.98]"
-              >
-                <Play className="h-3.5 w-3.5 shrink-0 fill-current text-[#F4C542]" aria-hidden="true" />
-                <span>Watch World AI Show 2019 Aftermovie</span>
-              </a>
+              <div className="flex items-center gap-2.5">
+                <a
+                  href="#aftermovie"
+                  onClick={scrollToAftermovie}
+                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-[4px] border border-white/24 bg-[#060A12]/65 px-4 text-[13px] sm:text-[13.5px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85 active:scale-[0.98]"
+                >
+                  <Play className="h-3.5 w-3.5 shrink-0 fill-current text-[#F4C542]" aria-hidden="true" />
+                  <span>Watch Aftermovie</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={toggleVideo}
+                  aria-label={isVideoPaused ? 'Play background video' : 'Pause background video'}
+                  aria-pressed={isVideoPaused}
+                  className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-[4px] border border-white/24 bg-[#060A12]/65 text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85 hover:text-[#F4C542] active:scale-[0.98]"
+                >
+                  {isVideoPaused ? (
+                    <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
+                  ) : (
+                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>
