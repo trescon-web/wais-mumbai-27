@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 import { assetUrl } from '../utils/assetUrl';
@@ -45,6 +45,14 @@ export const HeroSection: React.FC = () => {
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     setSpotlight({ x, y, active: true });
+  };
+
+  const scrollToAftermovie = () => {
+    const target = document.getElementById('aftermovie');
+    if (target) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
   };
 
   return (
@@ -149,27 +157,38 @@ export const HeroSection: React.FC = () => {
               {SITE_META.subheadline}
             </p>
 
-            {/* Primary & Secondary Event CTAs — Enquire for Sponsorship Highlighted */}
-            <div className="mt-6 sm:mt-[clamp(22px,3.8vh,40px)] flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-9">
-              <a
-                href={OFFICIAL_LINKS.sponsor}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex h-11 sm:h-[clamp(46px,6vh,56px)] items-center gap-2 sm:gap-2.5 rounded-[3px] bg-[#F4C542] px-5 sm:px-8 text-[14px] sm:text-[16px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
-              >
-                <span>Enquire for Sponsorship</span>
-                <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
+            {/* Primary & Secondary Event CTAs + Bottom-Right Watch Aftermovie Trigger */}
+            <div className="mt-6 sm:mt-[clamp(22px,3.8vh,40px)] flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-9">
+                <a
+                  href={OFFICIAL_LINKS.sponsor}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex h-11 sm:h-[clamp(46px,6vh,56px)] items-center gap-2 sm:gap-2.5 rounded-[4px] bg-[#F4C542] px-5 sm:px-8 text-[14px] sm:text-[16px] font-semibold text-[#060A12] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                >
+                  <span>Enquire for Sponsorship</span>
+                  <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </a>
 
-              <a
-                href={OFFICIAL_LINKS.delegate}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                <a
+                  href={OFFICIAL_LINKS.delegate}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 border-b border-white/55 pb-1.5 text-[14px] sm:text-[16px] font-semibold text-white transition-colors hover:border-[#F4C542] hover:text-[#F4C542]"
+                >
+                  <span>Book Tickets</span>
+                  <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </a>
+              </div>
+
+              <button
+                type="button"
+                onClick={scrollToAftermovie}
+                className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-[4px] border border-white/24 bg-[#060A12]/65 px-4 text-[13px] sm:text-[13.5px] font-semibold text-white backdrop-blur-md transition-colors hover:border-[#F4C542] hover:bg-[#060A12]/85 active:scale-[0.98]"
               >
-                <span>Book Tickets</span>
-                <ArrowRight className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </a>
+                <Play className="h-3.5 w-3.5 fill-current text-[#F4C542]" aria-hidden="true" />
+                <span>Watch Aftermovie</span>
+              </button>
             </div>
           </div>
         </div>
