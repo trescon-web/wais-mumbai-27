@@ -457,6 +457,19 @@ export const TestimonialsSection: React.FC = () => {
               )}
             </button>
           </div>
+
+          {/* Centered Book Tickets CTA Below Partner Testimonials */}
+          <div className="mt-8 flex justify-center">
+            <a
+              href={OFFICIAL_LINKS.delegate}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.26)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+            >
+              <span>Book Tickets</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+          </div>
           </ScrollReveal>
         </div>
       </div>

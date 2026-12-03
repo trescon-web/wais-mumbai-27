@@ -226,18 +226,6 @@ export const SpeakersSection: React.FC = () => {
           <p className="mx-auto mt-3 max-w-[58ch] text-[15px] sm:text-[16px] leading-relaxed text-[#CDE1FA]">
             Senior government directors, bank managing directors, CIOs, CTOs, and enterprise AI leaders who have anchored World AI Show stages across India.
           </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={OFFICIAL_LINKS.speaker}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#06183D] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
-            >
-              <span>Apply to Speak</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </a>
-          </div>
         </ScrollReveal>
 
         {/* Stepped Keynote Lineup Stage */}
@@ -407,6 +395,19 @@ export const SpeakersSection: React.FC = () => {
               <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
             )}
           </button>
+        </ScrollReveal>
+
+        {/* Centered Apply to Speak CTA Below Speaker Lineup */}
+        <ScrollReveal y={18} delay={0.22} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={OFFICIAL_LINKS.speaker}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#06183D] shadow-[0_12px_32px_rgba(244,197,66,0.28)] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+          >
+            <span>Apply to Speak</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </ScrollReveal>
       </div>
     </section>

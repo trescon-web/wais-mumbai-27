@@ -156,13 +156,13 @@ export const Navbar: React.FC = () => {
               </ul>
             </nav>
 
-            {/* Right CTA Buttons: [Book Tickets] [Enquire Now] */}
+            {/* Right CTA Buttons: [Book Tickets] (Secondary) [Enquire Now] (Highlighted Primary) */}
             <div className="flex items-center gap-2 sm:gap-2.5 2xl:gap-3">
               <a
                 href={OFFICIAL_LINKS.delegate}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 sm:h-10 xl:h-11 2xl:h-12 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#F4C542] px-3 sm:px-3.5 xl:px-4.5 2xl:px-5 text-[12.5px] sm:text-[13px] xl:text-[14px] font-semibold text-[#030814] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
+                className="hidden md:inline-flex h-10 xl:h-11 2xl:h-12 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/24 bg-white/[0.04] px-3.5 xl:px-4.5 2xl:px-5 text-[13px] xl:text-[14px] font-semibold text-[#F4F7FB] transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
               >
                 <span>Book Tickets</span>
               </a>
@@ -171,7 +171,7 @@ export const Navbar: React.FC = () => {
                 href={OFFICIAL_LINKS.sponsor}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:inline-flex h-10 xl:h-11 2xl:h-12 items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-white/24 bg-white/[0.04] px-3.5 xl:px-4.5 2xl:px-5 text-[13px] xl:text-[14px] font-semibold text-[#F4F7FB] transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-[0.98]"
+                className="inline-flex h-9 sm:h-10 xl:h-11 2xl:h-12 items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#F4C542] px-3 sm:px-3.5 xl:px-4.5 2xl:px-5 text-[12.5px] sm:text-[13px] xl:text-[14px] font-semibold text-[#030814] transition-all hover:bg-[#FAD364] active:scale-[0.98]"
               >
                 <span>Enquire Now</span>
                 <ArrowUpRight className="h-3.5 w-3.5 2xl:h-4 2xl:w-4" aria-hidden="true" />
@@ -246,23 +246,23 @@ export const Navbar: React.FC = () => {
 
             <div className="border-t border-white/10 bg-[#061124] p-5 space-y-2.5">
               <a
-                href={OFFICIAL_LINKS.delegate}
+                href={OFFICIAL_LINKS.sponsor}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#F4C542] text-sm font-semibold text-[#030814]"
               >
-                <span>Book Tickets</span>
+                <span>Enquire Now</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href={OFFICIAL_LINKS.sponsor}
+                href={OFFICIAL_LINKS.delegate}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-white/24 text-sm font-semibold text-[#F4F7FB]"
               >
-                <span>Enquire Now</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span>Book Tickets</span>
               </a>
             </div>
           </div>

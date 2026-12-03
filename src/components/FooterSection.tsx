@@ -28,12 +28,12 @@ export const FooterSection: React.FC = () => {
                 <SmartImage
                   src={SITE_META.logos.footerWhite}
                   fallbackSrc={SITE_META.logos.remoteFooterWhite}
-                  alt="World AI Show: The Enterprise Edition — Mumbai"
+                  alt="World AI Show Global Series"
                   fallbackText="WORLD AI SHOW"
                   fallbackClassName="font-display text-lg font-bold text-white"
-                  width={168}
-                  height={58}
-                  className="h-11 sm:h-12 w-auto object-contain"
+                  width={92}
+                  height={113}
+                  className="h-24 sm:h-28 w-auto object-contain"
                 />
               </div>
               <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.68] text-[#9FB0C9]">
