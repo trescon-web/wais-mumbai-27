@@ -53,7 +53,7 @@ export const WhosInTheRoomSection: React.FC = () => {
   return (
     <section
       id="networking"
-      className="relative border-t border-[#E2E8F0] bg-white py-20 sm:py-24 lg:py-28"
+      className="relative border-t border-[#E2E8F0] bg-white py-12 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Header Row */}

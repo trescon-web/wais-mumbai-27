@@ -41,7 +41,7 @@ export const SeriesHighlightsSection: React.FC = () => {
   return (
     <section
       id="series-highlights"
-      className="relative border-t border-[#E2E8F0] bg-white py-12 sm:py-16"
+      className="relative border-t border-[#E2E8F0] bg-white py-9 sm:py-11 lg:py-12"
     >
       <span id="our-reach" className="sr-only" aria-hidden="true" />
 

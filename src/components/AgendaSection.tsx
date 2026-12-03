@@ -180,7 +180,7 @@ export const AgendaSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative scroll-mt-24 overflow-x-clip border-t border-[#E2E8F0] bg-white py-20 sm:py-24 lg:py-28"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-[#E2E8F0] bg-white py-12 sm:py-14 lg:py-16"
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Exact Approved Header */}
@@ -382,7 +382,7 @@ export const AgendaSection: React.FC = () => {
           </div>
 
           {/* Interactive Centered Clickable & Draggable Gold Slider Track */}
-          <div className="relative z-30 mt-9 flex justify-center">
+          <div className="relative z-30 mt-6 flex justify-center">
             <div
               ref={trackRef}
               role="tablist"

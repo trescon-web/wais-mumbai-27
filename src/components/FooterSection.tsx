@@ -17,7 +17,7 @@ export const FooterSection: React.FC = () => {
     <>
       <footer
         id="footer"
-        className="relative border-t border-[#F4C542]/30 bg-[#030814] pt-14 sm:pt-16 pb-24 lg:pb-12 text-[#C2D0E3]"
+        className="relative border-t border-[#F4C542]/30 bg-[#030814] pt-10 sm:pt-12 pb-20 lg:pb-10 text-[#C2D0E3]"
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
           {/* 4-Column Primary Footer Grid */}

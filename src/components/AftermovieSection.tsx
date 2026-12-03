@@ -85,7 +85,7 @@ export const AftermovieSection: React.FC = () => {
   return (
     <section
       id="aftermovie"
-      className="relative overflow-x-clip border-t border-[#E2E8F0] bg-white py-14 sm:py-18 lg:py-22"
+      className="relative overflow-x-clip border-t border-[#E2E8F0] bg-white py-10 sm:py-12 lg:py-14"
     >
       {/* Editorial Header — Center Aligned Tightly Above Video Stage */}
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
