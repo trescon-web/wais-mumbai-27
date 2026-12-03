@@ -215,30 +215,6 @@ export const SeriesHighlightsSection: React.FC = () => {
             onPointerUp={onPointerUp}
             className="relative overflow-hidden border border-[#E2E8F0]"
           >
-            {/* Subtle Gold Auto-Advance Progress Hairline Along Top Edge */}
-            {!shouldReduceMotion && (
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] overflow-hidden bg-transparent">
-                <motion.div
-                  key={`${activeTab}-${isAutoActive ? 'run' : 'hold'}`}
-                  initial={{ scaleX: 0, opacity: isAutoActive ? 1 : 0 }}
-                  animate={{
-                    scaleX: isAutoActive ? 1 : 0,
-                    opacity: isAutoActive ? 1 : 0,
-                  }}
-                  transition={
-                    isAutoActive
-                      ? {
-                          scaleX: { duration: AUTO_SHIFT_MS / 1000, ease: 'linear' },
-                          opacity: { duration: 0.35, ease: EXECUTIVE_EASE },
-                        }
-                      : { duration: 0.25, ease: EXECUTIVE_EASE }
-                  }
-                  style={{ transformOrigin: '0% 50%' }}
-                  className="h-full w-full bg-gradient-to-r from-[#D49B00]/65 via-[#F4C542] to-[#D49B00]"
-                />
-              </div>
-            )}
-
             <div
               id={`metrics-panel-${activeTab}`}
               role="tabpanel"

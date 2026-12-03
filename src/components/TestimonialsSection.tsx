@@ -9,7 +9,7 @@ import {
 } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
 import { SmartImage } from './SmartImage';
-import { EXECUTIVE_EASE, ScrollReveal } from './ScrollReveal';
+import { ScrollReveal } from './ScrollReveal';
 
 const LOGO_WALL_AUTO_MS = 7000;
 const SLOW_GLIDE_EASE: [number, number, number, number] = [0.25, 0.85, 0.3, 1];
@@ -204,30 +204,6 @@ export const TestimonialsSection: React.FC = () => {
               aria-live="polite"
               className="relative overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]"
             >
-              {/* Subtle Gold Auto-Advance Progress Hairline */}
-              {!shouldReduceMotion && (
-                <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] overflow-hidden bg-transparent">
-                  <motion.div
-                    key={`${logoWallTab}-${isLogoWallAutoActive ? 'run' : 'hold'}`}
-                    initial={{ scaleX: 0, opacity: isLogoWallAutoActive ? 1 : 0 }}
-                    animate={{
-                      scaleX: isLogoWallAutoActive ? 1 : 0,
-                      opacity: isLogoWallAutoActive ? 1 : 0,
-                    }}
-                    transition={
-                      isLogoWallAutoActive
-                        ? {
-                            scaleX: { duration: LOGO_WALL_AUTO_MS / 1000, ease: 'linear' },
-                            opacity: { duration: 0.35, ease: EXECUTIVE_EASE },
-                          }
-                        : { duration: 0.25, ease: EXECUTIVE_EASE }
-                    }
-                    style={{ transformOrigin: '0% 50%' }}
-                    className="h-full w-full bg-gradient-to-r from-[#D49B00]/65 via-[#F4C542] to-[#D49B00]"
-                  />
-                </div>
-              )}
-
               <div
                 id={`logo-wall-panel-${logoWallTab}`}
                 role="tabpanel"
