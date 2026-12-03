@@ -1,16 +1,20 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { Play } from 'lucide-react';
+import { Play, Volume2, VolumeX } from 'lucide-react';
 import { SITE_META } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
 import { ScrollReveal } from './ScrollReveal';
 
 export const AftermovieSection: React.FC = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasActivated, setHasActivated] = useState(false);
+  const [startedMuted, setStartedMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
   const [isCompactViewport, setIsCompactViewport] = useState(false);
+
   const stageRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const isInViewRef = useRef(true);
+  const isInViewRef = useRef(false);
+  const isIframeLoadedRef = useRef(false);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -21,47 +25,85 @@ export const AftermovieSection: React.FC = () => {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Build YouTube embed URL with JS API enabled so we can cleanly pause on scroll-out
+  // Build YouTube embed URL with JS API + playsinline + loop so scroll autoplay works across all browsers
   const youtubeEmbedUrl = useMemo(() => {
     const base = SITE_META.youtubeReelUrl;
+    const videoIdMatch = base.match(/\/embed\/([^?&/]+)/);
+    const videoId = videoIdMatch ? videoIdMatch[1] : '';
     const separator = base.includes('?') ? '&' : '?';
     const originParam =
       typeof window !== 'undefined' && window.location.origin
         ? `&origin=${encodeURIComponent(window.location.origin)}`
         : '';
-    return `${base}${separator}enablejsapi=1${originParam}`;
-  }, []);
+    const muteParam = startedMuted ? '&mute=1' : '&mute=0';
+    const loopParam = videoId ? `&loop=1&playlist=${videoId}` : '';
+    return `${base}${separator}enablejsapi=1&playsinline=1${muteParam}${loopParam}${originParam}`;
+  }, [startedMuted]);
 
-  const pauseYouTubeVideo = () => {
+  const sendYouTubeCommand = useCallback((func: string, args: unknown[] = []) => {
     const win = iframeRef.current?.contentWindow;
     if (!win) return;
-    const payload = JSON.stringify({
-      event: 'command',
-      func: 'pauseVideo',
-      args: '',
-    });
-    win.postMessage(payload, '*');
-  };
+    win.postMessage(
+      JSON.stringify({
+        event: 'command',
+        func,
+        args,
+      }),
+      '*'
+    );
+  }, []);
 
-  // Automatically pause the aftermovie whenever the user scrolls it out of view (up or down)
+  // Autoplay when scrolled into view; automatically pause whenever scrolled past (down or up)
   useEffect(() => {
     const target = stageRef.current;
-    if (!target || !isPlaying) return;
+    if (!target) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-        isInViewRef.current = visible;
-        if (!visible) {
-          pauseYouTubeVideo();
+        const shouldPlay = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+        const shouldPause = !entry.isIntersecting || entry.intersectionRatio < 0.25;
+
+        if (shouldPlay) {
+          isInViewRef.current = true;
+          if (!hasActivated) {
+            if (!prefersReducedMotion) {
+              setStartedMuted(true);
+              setIsMuted(true);
+              setHasActivated(true);
+            }
+          } else if (isIframeLoadedRef.current) {
+            sendYouTubeCommand('playVideo');
+          }
+        } else if (shouldPause) {
+          isInViewRef.current = false;
+          if (hasActivated && isIframeLoadedRef.current) {
+            sendYouTubeCommand('pauseVideo');
+          }
         }
       },
-      { threshold: [0, 0.25, 0.5] }
+      { threshold: [0, 0.2, 0.25, 0.35, 0.5, 0.75] }
     );
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, [isPlaying]);
+  }, [hasActivated, prefersReducedMotion, sendYouTubeCommand]);
+
+  const handleManualPlay = () => {
+    setStartedMuted(false);
+    setIsMuted(false);
+    setHasActivated(true);
+  };
+
+  const toggleMute = () => {
+    if (isMuted) {
+      sendYouTubeCommand('unMute');
+      sendYouTubeCommand('playVideo');
+      setIsMuted(false);
+    } else {
+      sendYouTubeCommand('mute');
+      setIsMuted(true);
+    }
+  };
 
   // Track scroll progress from bottom entry to viewport center (Apple-style dramatic expansion)
   const { scrollYProgress } = useScroll({
@@ -100,7 +142,7 @@ export const AftermovieSection: React.FC = () => {
         </ScrollReveal>
       </div>
 
-      {/* Apple-Style Scroll-Expanding Full-Width Cinema Viewport (capped at 76svh height so it never overflows vertically) */}
+      {/* Apple-Style Scroll-Expanding Full-Width Cinema Viewport */}
       <div ref={stageRef} className="relative mx-auto w-[95vw] max-w-[1520px]">
         <motion.div
           style={
@@ -116,22 +158,53 @@ export const AftermovieSection: React.FC = () => {
           className="overflow-hidden bg-[#020610] shadow-[0_32px_90px_rgba(7,18,36,0.22)] will-change-transform"
         >
           <div className="relative w-full h-[min(54vw,76svh)] min-h-[240px] overflow-hidden bg-[#020610]">
-            {isPlaying ? (
-              <iframe
-                ref={iframeRef}
-                className="absolute inset-0 h-full w-full"
-                src={youtubeEmbedUrl}
-                onLoad={() => {
-                  if (!isInViewRef.current) pauseYouTubeVideo();
-                }}
-                title="World AI Show India Edition Highlights Video & Event Aftermovie"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            {hasActivated ? (
+              <>
+                <iframe
+                  ref={iframeRef}
+                  className="absolute inset-0 h-full w-full"
+                  src={youtubeEmbedUrl}
+                  onLoad={() => {
+                    isIframeLoadedRef.current = true;
+                    const win = iframeRef.current?.contentWindow;
+                    if (win) {
+                      win.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*');
+                    }
+                    if (isInViewRef.current) {
+                      sendYouTubeCommand('playVideo');
+                    } else {
+                      sendYouTubeCommand('pauseVideo');
+                    }
+                  }}
+                  title="World AI Show India Edition Highlights Video & Event Aftermovie"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+
+                {/* Clean Floating Sound Toggle Pill (since scroll autoplay starts muted per browser policy) */}
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={isMuted ? 'Unmute aftermovie audio' : 'Mute aftermovie audio'}
+                  className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-20 inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-[#030814]/82 px-3.5 text-[12px] font-semibold text-white backdrop-blur-md transition-all hover:border-[#F4C542] hover:text-[#F4C542] active:scale-95"
+                >
+                  {isMuted ? (
+                    <>
+                      <VolumeX className="h-3.5 w-3.5 text-[#F4C542]" aria-hidden="true" />
+                      <span>Unmute</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="h-3.5 w-3.5 text-[#F4C542]" aria-hidden="true" />
+                      <span>Sound On</span>
+                    </>
+                  )}
+                </button>
+              </>
             ) : (
               <button
                 type="button"
-                onClick={() => setIsPlaying(true)}
+                onClick={handleManualPlay}
                 aria-label="Play World AI Show India Highlights and Event Aftermovie"
                 className="group relative block h-full w-full text-left"
               >
