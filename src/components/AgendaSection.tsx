@@ -180,7 +180,7 @@ export const AgendaSection: React.FC = () => {
         if (e.key === 'ArrowLeft') handleStep('prev');
         if (e.key === 'ArrowRight') handleStep('next');
       }}
-      className="relative scroll-mt-20 overflow-x-clip border-t border-[#E2E8F0] bg-white py-[54px] sm:py-[62px] lg:py-[72px]"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-[#E2E8F0] bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Exact Approved Header */}

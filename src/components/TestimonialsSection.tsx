@@ -89,7 +89,7 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-[54px] sm:py-[62px] lg:py-[72px]"
+      className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-16 sm:py-20 lg:py-24"
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
         {/* Section Heading for Past Series Sponsors & Partners */}

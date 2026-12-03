@@ -133,7 +133,7 @@ export const SeriesHighlightsSection: React.FC = () => {
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsFocused(true)}
       onBlur={() => setIsFocused(false)}
-      className="relative border-t border-[#E2E8F0] bg-white py-10 sm:py-12 lg:py-[54px]"
+      className="relative border-t border-[#E2E8F0] bg-white py-14 sm:py-16 lg:py-[72px]"
     >
       <span id="our-reach" className="sr-only" aria-hidden="true" />
 

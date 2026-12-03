@@ -433,7 +433,7 @@ export const AftermovieSection: React.FC<AftermovieSectionProps> = ({
   return (
     <section
       id={id}
-      className={`relative scroll-mt-[60px] overflow-x-clip bg-white py-10 sm:py-11 lg:py-12 ${
+      className={`relative scroll-mt-[60px] overflow-x-clip bg-white py-14 sm:py-16 lg:py-20 ${
         showTopBorder ? 'border-t border-[#E2E8F0]' : ''
       }`}
     >
