@@ -206,14 +206,11 @@ export const PartnerWithUsSection: React.FC = () => {
         </div>
 
         {/* Clean Strategic & Media Partners Strip */}
-        <ScrollReveal y={26} delay={0.08} className="mt-14">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#0B1220]">
+        <ScrollReveal y={26} delay={0.08} className="mt-12">
+          <div className="mb-5 text-center">
+            <h3 className="text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.16em] text-[#0B1220]">
               Strategic &amp; Media Partners
             </h3>
-            <span className="text-[12px] font-medium text-[#64748B]">
-              Global Ecosystem Network
-            </span>
           </div>
 
           <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-[#DCE4EE] bg-[#DCE4EE]">
