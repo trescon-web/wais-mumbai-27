@@ -173,11 +173,11 @@ export const TestimonialsSection: React.FC = () => {
           </div>
         </ScrollReveal>
 
-        {/* ================= SLIDER 2: PAST SERIES ENTERPRISE SPONSORS ================= */}
+        {/* ================= SLIDER 2: PAST SERIES SPONSORS & PARTNERS ================= */}
         <ScrollReveal y={24} className="mb-6 sm:mb-7 text-center">
           <h2 className="type-h2 text-[#071224]">
             Past Series{' '}
-            <span className="text-[#D49B00]">Enterprise Sponsors</span>
+            <span className="text-[#D49B00]">Sponsors &amp; Partners</span>
           </h2>
           <p className="mx-auto mt-2.5 max-w-[56ch] text-[15px] sm:text-[15.5px] leading-relaxed text-[#3D4F69]">
             Global enterprise technology leaders, hyperscalers, and AI pioneers
