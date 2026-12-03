@@ -103,7 +103,7 @@ export const HeroSection: React.FC = () => {
       {/* ================= FOREGROUND EDITORIAL CONFERENCE CONTENT ================= */}
       <div className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-10 py-[clamp(14px,2.8vh,40px)]">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-9 xl:col-span-8">
+          <div className="lg:col-span-11 xl:col-span-10">
             {/* Official Enlarged Hero Banner White Logo (includes 50th Global Edition • India badge) */}
             <div className="mb-[clamp(10px,2vh,24px)]">
               <SmartImage
@@ -120,9 +120,11 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Proportional 2-Line Editorial Tagline */}
-            <h1 className="max-w-[24ch] font-display text-[clamp(22px,min(3.1vw,4.3vh),44px)] font-bold leading-[1.13] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
-              The World&apos;s Longest Running AI Show Series{' '}
-              <span className="text-[#F4C542]">
+            <h1 className="font-display text-[clamp(22px,min(3vw,4.2vh),42px)] font-bold leading-[1.15] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
+              <span className="block sm:whitespace-nowrap">
+                The World&apos;s Longest Running AI Show Series
+              </span>
+              <span className="block text-[#F4C542]">
                 comes back to India.
               </span>
             </h1>
