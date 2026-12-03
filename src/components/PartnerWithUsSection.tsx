@@ -206,14 +206,26 @@ export const PartnerWithUsSection: React.FC = () => {
               const opticalSizeClass =
                 partner.name === 'International Business Times'
                   ? 'max-h-[14px] sm:max-h-[18px] max-w-[76%]'
-                  : partner.name === 'Dailyhunt' || partner.name === 'Metro TV'
-                  ? 'max-h-[26px] sm:max-h-[34px] max-w-[65%]'
+                  : partner.name === 'ACN Newswire'
+                  ? 'max-h-[16px] sm:max-h-[20px] max-w-[74%]'
                   : partner.name === 'Business Standard'
                   ? 'max-h-[15px] sm:max-h-[18px] max-w-[54%]'
                   : partner.name === 'Analytics Insight'
                   ? 'max-h-[16px] sm:max-h-[20px] max-w-[54%]'
                   : partner.name === 'The CEO Magazine'
                   ? 'max-h-[21px] sm:max-h-[26px] max-w-[45%]'
+                  : partner.name === 'TICE'
+                  ? 'max-h-[28px] sm:max-h-[34px] max-w-[50%]'
+                  : partner.name === 'ZEX PR WIRE'
+                  ? 'max-h-[28px] sm:max-h-[34px] max-w-[56%]'
+                  : partner.name === 'MSME Reporter'
+                  ? 'max-h-[34px] sm:max-h-[42px] max-w-[46%]'
+                  : partner.name === 'CIO Tech Outlook' || partner.name === 'News Patrolling'
+                  ? 'max-h-[30px] sm:max-h-[38px] max-w-[54%]'
+                  : partner.name === 'Industry Outlook' || partner.name === 'Business Outreach'
+                  ? 'max-h-[30px] sm:max-h-[38px] max-w-[64%]'
+                  : partner.name === 'Dailyhunt' || partner.name === 'Metro TV'
+                  ? 'max-h-[26px] sm:max-h-[34px] max-w-[65%]'
                   : 'max-h-[20px] sm:max-h-[26px] max-w-[50%]';
 
               return (

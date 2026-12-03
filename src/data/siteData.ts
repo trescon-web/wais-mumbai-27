@@ -516,6 +516,14 @@ export const STRATEGIC_MEDIA_PARTNERS: LogoPartner[] = [
   { name: 'Dailyhunt', image: '/assets/media/dailyhunt.png', remoteImage: '/assets/media/dailyhunt.png' },
   { name: 'siliconindia', image: '/assets/media/siliconindia.png', remoteImage: '/assets/media/siliconindia.png' },
   { name: 'Metro TV', image: '/assets/media/metro-tv.png', remoteImage: '/assets/media/metro-tv.png' },
+  { name: 'ACN Newswire', image: '/assets/media/acn-newswire.png', remoteImage: '/assets/media/acn-newswire.png' },
+  { name: 'CIO Tech Outlook', image: '/assets/media/cio-tech-outlook.png', remoteImage: '/assets/media/cio-tech-outlook.png' },
+  { name: 'Industry Outlook', image: '/assets/media/industry-outlook.png', remoteImage: '/assets/media/industry-outlook.png' },
+  { name: 'TICE', image: '/assets/media/tice.png', remoteImage: '/assets/media/tice.png' },
+  { name: 'Business Outreach', image: '/assets/media/business-outreach.png', remoteImage: '/assets/media/business-outreach.png' },
+  { name: 'MSME Reporter', image: '/assets/media/msme-reporter.png', remoteImage: '/assets/media/msme-reporter.png' },
+  { name: 'News Patrolling', image: '/assets/media/news-patrolling.png', remoteImage: '/assets/media/news-patrolling.png' },
+  { name: 'ZEX PR WIRE', image: '/assets/media/zex-pr-wire.png', remoteImage: '/assets/media/zex-pr-wire.png' },
 ];
 
 // Section 12: FAQ (Synced to exact approved Five Pillars order & 48+ editions)
