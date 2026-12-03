@@ -29,7 +29,7 @@ const SPONSOR_OPTICAL_SCALE: Record<string, string> = {
 };
 
 export const TestimonialsSection: React.FC = () => {
-  const [logoWallTab, setLogoWallTab] = useState<'sponsors' | 'governments'>('sponsors');
+  const [logoWallTab, setLogoWallTab] = useState<'governments' | 'sponsors'>('governments');
   const [isLogoWallHovered, setIsLogoWallHovered] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -38,11 +38,11 @@ export const TestimonialsSection: React.FC = () => {
   const pointerStartX = useRef<number | null>(null);
   const total = TESTIMONIALS.length;
 
-  // Auto-slide logo wall smoothly between Sponsors & Partners and Governments & Bodies every 5.5s
+  // Auto-slide logo wall smoothly between Governments & Bodies and Sponsors & Partners every 5.5s
   useEffect(() => {
     if (isLogoWallHovered || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
-      setLogoWallTab((prev) => (prev === 'sponsors' ? 'governments' : 'sponsors'));
+      setLogoWallTab((prev) => (prev === 'governments' ? 'sponsors' : 'governments'));
     }, 5500);
     return () => window.clearInterval(timer);
   }, [isLogoWallHovered, shouldReduceMotion, logoWallTab]);
@@ -117,13 +117,13 @@ export const TestimonialsSection: React.FC = () => {
             <div className="mb-5 flex justify-center">
               <div
                 role="tablist"
-                aria-label="Past series sponsors, partners, and governments"
-                className="inline-flex rounded-[6px] border border-[#D2EAFC] bg-[#F2F9FF] p-1"
+                aria-label="Past series governments, sponsors, and partners"
+                className="inline-flex max-w-full rounded-[6px] border border-[#D2EAFC] bg-[#F2F9FF] p-1"
               >
                 {(
                   [
-                    { key: 'sponsors', label: 'Sponsors & Partners' },
                     { key: 'governments', label: 'Governments & Bodies' },
+                    { key: 'sponsors', label: 'Sponsors & Partners' },
                   ] as const
                 ).map((tab) => {
                   const isSelected = logoWallTab === tab.key;
@@ -134,7 +134,7 @@ export const TestimonialsSection: React.FC = () => {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setLogoWallTab(tab.key)}
-                      className={`relative rounded-[4px] px-4 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                      className={`relative whitespace-nowrap rounded-[4px] px-2.5 sm:px-4 py-1.5 text-[11.5px] sm:text-[12.5px] font-semibold transition-colors ${
                         isSelected
                           ? 'text-[#F4C542]'
                           : 'text-[#475569] hover:text-[#071224]'
@@ -163,10 +163,33 @@ export const TestimonialsSection: React.FC = () => {
               <div
                 className="flex w-[200%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
                 style={{
-                  transform: `translate3d(${logoWallTab === 'sponsors' ? '0%' : '-50%'}, 0, 0)`,
+                  transform: `translate3d(${logoWallTab === 'governments' ? '0%' : '-50%'}, 0, 0)`,
                 }}
               >
-                {/* Slide 1: Sponsors & Partners */}
+                {/* Slide 1: Governments & Bodies */}
+                <div
+                  aria-hidden={logoWallTab !== 'governments'}
+                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
+                >
+                  {GOVERNMENTS_AND_ASSOCIATIONS.map((partner) => (
+                    <div
+                      key={partner.name}
+                      className="group flex h-[104px] sm:h-[114px] items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
+                      title={partner.name}
+                    >
+                      <SmartImage
+                        src={partner.image}
+                        fallbackSrc={partner.remoteImage}
+                        alt={partner.name}
+                        fallbackText={partner.name}
+                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
+                        className="max-h-[64px] sm:max-h-[76px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Slide 2: Sponsors & Partners */}
                 <div
                   aria-hidden={logoWallTab !== 'sponsors'}
                   className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
@@ -191,29 +214,6 @@ export const TestimonialsSection: React.FC = () => {
                       </div>
                     );
                   })}
-                </div>
-
-                {/* Slide 2: Governments & Bodies */}
-                <div
-                  aria-hidden={logoWallTab !== 'governments'}
-                  className="grid w-1/2 shrink-0 grid-cols-2 sm:grid-cols-4 gap-px bg-[#DCE4EE]"
-                >
-                  {GOVERNMENTS_AND_ASSOCIATIONS.map((partner) => (
-                    <div
-                      key={partner.name}
-                      className="group flex h-[104px] sm:h-[114px] items-center justify-center overflow-hidden bg-white px-3 sm:px-5 py-3 text-center transition-colors hover:bg-[#FAFBFD]"
-                      title={partner.name}
-                    >
-                      <SmartImage
-                        src={partner.image}
-                        fallbackSrc={partner.remoteImage}
-                        alt={partner.name}
-                        fallbackText={partner.name}
-                        fallbackClassName="font-display text-xs font-semibold text-[#071224] text-center"
-                        className="max-h-[64px] sm:max-h-[76px] max-w-[82%] w-auto h-auto object-contain mix-blend-multiply opacity-92 transition-transform duration-300 group-hover:scale-[1.06] group-hover:opacity-100"
-                      />
-                    </div>
-                  ))}
                 </div>
               </div>
             </div>
