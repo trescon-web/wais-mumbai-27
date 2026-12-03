@@ -206,28 +206,23 @@ export const WhosInTheRoomSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Bottom Sponsorship Callout Strip */}
+        {/* Centered Sponsorship CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.56, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[4px] border border-[#D8E2EE] bg-white px-6 py-5 sm:flex-row sm:items-center sm:px-8"
+          className="mt-10 flex justify-center"
         >
-          <p className="text-[14.5px] font-medium text-[#344660]">
-            Position your enterprise solutions in front of all four buying-unit functions through standardized 30-min stage slots and 15-CXO closed boardrooms.
-          </p>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <a
-              href={OFFICIAL_LINKS.sponsor}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 rounded-[4px] bg-[#F4C542] px-4 text-[13px] font-semibold text-[#071224] transition-colors hover:bg-[#E7B62D]"
-            >
-              <span>Enquire for Sponsorship</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
+          <a
+            href={OFFICIAL_LINKS.sponsor}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.26)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+          >
+            <span>Enquire for Sponsorship</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </motion.div>
       </div>
     </section>
