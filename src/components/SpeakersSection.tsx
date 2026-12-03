@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { OFFICIAL_LINKS, PAST_SPEAKERS } from '../data/siteData';
 import { AnimatedVortex } from './AnimatedVortex';
 import { ScrollReveal } from './ScrollReveal';
@@ -34,7 +34,6 @@ const ARCH_AURAS = [
 export const SpeakersSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(2); // CP Gurnani / balanced center start
   const [hoveredRel, setHoveredRel] = useState<number | null>(null);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [tier, setTier] = useState<StageTier>(() =>
     typeof window !== 'undefined' ? getStageTier(window.innerWidth) : 'desktop'
@@ -86,12 +85,12 @@ export const SpeakersSection: React.FC = () => {
 
   // Gentle auto-advance every 4.5s (auto-pauses on hover or reduced motion)
   useEffect(() => {
-    if (!isAutoPlay || isHovered || shouldReduceMotion) return;
+    if (isHovered || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       handleStep('next');
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [isAutoPlay, isHovered, shouldReduceMotion, handleStep]);
+  }, [isHovered, shouldReduceMotion, handleStep]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     pointerStartX.current = e.clientX;
@@ -397,19 +396,6 @@ export const SpeakersSection: React.FC = () => {
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/[0.08] text-white backdrop-blur-sm transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#06183D] active:scale-95"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsAutoPlay((prev) => !prev)}
-            aria-label={isAutoPlay ? 'Pause speaker rotation' : 'Play speaker rotation'}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/[0.08] text-[#CDE1FA] backdrop-blur-sm transition-all hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#06183D]"
-          >
-            {isAutoPlay ? (
-              <Pause className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
-            )}
           </button>
         </ScrollReveal>
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -10,9 +10,7 @@ import {
   GraduationCap,
   HeartPulse,
   Landmark,
-  Pause,
   Plane,
-  Play,
   RadioTower,
   Settings2,
   ShieldCheck,
@@ -41,8 +39,6 @@ const sectorIconMap: Record<string, React.ComponentType<{ className?: string }>>
 };
 
 export const WhosInTheRoomSection: React.FC = () => {
-  const [isPaused, setIsPaused] = useState(false);
-
   const topRowSectors = PRIORITY_SECTORS.slice(0, 6);
   const bottomRowSectors = PRIORITY_SECTORS.slice(6, 12);
 
@@ -132,23 +128,9 @@ export const WhosInTheRoomSection: React.FC = () => {
             <h3 className="font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#071224]">
               PRIORITY INDUSTRIES REPRESENTED
             </h3>
-            <div className="flex items-center gap-3">
-              <span className="font-sans text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#465872]">
-                12 ENTERPRISE SECTORS
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-label={isPaused ? 'Resume sector sliders' : 'Pause sector sliders'}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D8E2EE] bg-white text-[#465872] transition-colors hover:border-[#F4C542] hover:bg-[#F4C542] hover:text-[#071224]"
-              >
-                {isPaused ? (
-                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                ) : (
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-              </button>
-            </div>
+            <span className="font-sans text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#465872]">
+              12 ENTERPRISE SECTORS
+            </span>
           </div>
 
           <div className="relative space-y-3.5 overflow-hidden py-1">
@@ -164,11 +146,7 @@ export const WhosInTheRoomSection: React.FC = () => {
 
             {/* Slider Row 1 — Glides Left */}
             <div className="overflow-hidden">
-              <div
-                className={`marquee-track animate-marquee-left flex w-max ${
-                  isPaused ? 'marquee-paused' : ''
-                }`}
-              >
+              <div className="marquee-track animate-marquee-left flex w-max">
                 {[0, 1].map((dupIdx) => (
                   <div
                     key={dupIdx}
@@ -198,11 +176,7 @@ export const WhosInTheRoomSection: React.FC = () => {
 
             {/* Slider Row 2 — Glides Right */}
             <div className="overflow-hidden">
-              <div
-                className={`marquee-track animate-marquee-right flex w-max ${
-                  isPaused ? 'marquee-paused' : ''
-                }`}
-              >
+              <div className="marquee-track animate-marquee-right flex w-max">
                 {[0, 1].map((dupIdx) => (
                   <div
                     key={dupIdx}

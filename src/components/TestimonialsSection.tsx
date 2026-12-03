@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Pause, Play, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import {
   GOVERNMENTS_AND_ASSOCIATIONS,
   OFFICIAL_LINKS,
@@ -30,7 +30,6 @@ const SPONSOR_OPTICAL_SCALE: Record<string, string> = {
 
 export const TestimonialsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
@@ -48,12 +47,12 @@ export const TestimonialsSection: React.FC = () => {
 
   // Gentle auto-advance every 5.5s (pauses automatically on hover or reduced motion)
   useEffect(() => {
-    if (!isAutoPlay || isHovered || shouldReduceMotion) return;
+    if (isHovered || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       handleStep('next');
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [isAutoPlay, isHovered, shouldReduceMotion, handleStep]);
+  }, [isHovered, shouldReduceMotion, handleStep]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     pointerStartX.current = e.clientX;
@@ -534,19 +533,6 @@ export const TestimonialsSection: React.FC = () => {
               className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7E4FA] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542] active:scale-95"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsAutoPlay((prev) => !prev)}
-              aria-label={isAutoPlay ? 'Pause testimonials autoplay' : 'Play testimonials autoplay'}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7E4FA] bg-white text-[#071224] shadow-xs transition-all hover:border-[#071224] hover:bg-[#071224] hover:text-[#F4C542]"
-            >
-              {isAutoPlay ? (
-                <Pause className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
-              )}
             </button>
           </div>
 
