@@ -128,12 +128,11 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             {/* Highlighted Date & Venue — Clean Minimal Scale + Icons */}
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-3 sm:gap-x-3.5 gap-y-2 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
               <span className="inline-flex items-center gap-2 font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-white">
                 <Calendar className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.dates}</span>
               </span>
-              <span className="h-2 w-2 rounded-full bg-[#F4C542]" aria-hidden="true" />
               <span className="inline-flex items-center gap-1.5 font-display text-[22px] sm:text-[26px] lg:text-[30px] font-bold leading-none tracking-[-0.02em] text-[#F4C542]">
                 <MapPin className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#F4C542]" aria-hidden="true" />
                 <span>{SITE_META.location}</span>
