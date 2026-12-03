@@ -16,7 +16,6 @@ export const OFFICIAL_LINKS = {
 export interface MetricItem {
   value: string;
   label: string;
-  icon: string;
 }
 
 export interface Speaker {
@@ -28,8 +27,6 @@ export interface Speaker {
   image: string;
   remoteImage: string;
   initials: string;
-  sector: string;
-  focusAreas: string[];
 }
 
 export interface TalkingPoint {
@@ -38,7 +35,6 @@ export interface TalkingPoint {
   title: string;
   description: string;
   keyFocus: string[];
-  dayLabel: string;
   image: string;
 }
 
@@ -61,7 +57,6 @@ export interface Testimonial {
   quote: string;
   organization: string;
   partnerType: string;
-  focusTag: string;
 }
 
 export interface LogoPartner {
@@ -77,12 +72,8 @@ export interface FaqItem {
 }
 
 export const SITE_META = {
-  title: 'World AI Show: Mumbai 2027',
-  editionTag: 'THE 50TH GLOBAL EDITION',
-  headline: 'The World’s Longest Running AI Show Series comes back to India',
   subheadline:
     'The premier cross-functional executive conference addressing enterprise AI strategy, production architecture, agentic governance, and verifiable ROI.',
-  dateAndPlace: '20–21 April 2027 · Mumbai',
   dates: '20–21 April 2027',
   location: 'Mumbai',
   logos: {
@@ -99,10 +90,9 @@ export const SITE_META = {
   },
   youtubeReelUrl: 'https://www.youtube.com/embed/ZQ8-RcE79HE?rel=0&modestbranding=1&autoplay=1',
   youtubeAftermovieUrl: 'https://www.youtube.com/embed/voBXbrgV7GU?rel=0&modestbranding=1&autoplay=1',
-  officialBaseUrl: 'https://worldaishow.com/mumbai/enterprise',
 };
 
-// Section 1: Approved Nav (sticky)
+// Navigation
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '#home' },
   { label: 'Agenda', href: '#agenda' },
@@ -111,7 +101,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Networking', href: '#networking' },
 ];
 
-// Section 2: Hero Event Stats Line
+// Hero Event Stats
 export const HERO_EVENT_STATS = [
   { value: '300+', label: 'Qualified CXOs' },
   { value: '45+', label: 'Speakers and Panelists' },
@@ -119,25 +109,25 @@ export const HERO_EVENT_STATS = [
   { value: '5', label: 'Content Pillars' },
 ];
 
-// Section 3: Series Highlights (Approved exact figures)
+// Series Highlights
 export const SERIES_HIGHLIGHTS: MetricItem[] = [
-  { value: '48', label: 'Global Editions', icon: 'award' },
-  { value: '52K+', label: 'C-Level Attendees', icon: 'building' },
-  { value: '2600+', label: 'Speakers', icon: 'mic' },
-  { value: '1650+', label: 'Exhibitors', icon: 'layout-grid' },
-  { value: '830+', label: 'Media Partners', icon: 'radio' },
+  { value: '48', label: 'Global Editions' },
+  { value: '52K+', label: 'C-Level Attendees' },
+  { value: '2600+', label: 'Speakers' },
+  { value: '1650+', label: 'Exhibitors' },
+  { value: '830+', label: 'Media Partners' },
 ];
 
-// Section 4: Our Reach (Approved exact figures)
+// Our Reach
 export const REACH_METRICS: MetricItem[] = [
-  { value: '16M+', label: 'General Media', icon: 'globe' },
-  { value: '19M+', label: 'Targeted Media', icon: 'target' },
-  { value: '220K+', label: 'Twitter', icon: 'share' },
-  { value: '170K+', label: 'LinkedIn', icon: 'briefcase' },
-  { value: '150K+', label: 'Direct Email', icon: 'mail' },
+  { value: '16M+', label: 'General Media' },
+  { value: '19M+', label: 'Targeted Media' },
+  { value: '220K+', label: 'Twitter' },
+  { value: '170K+', label: 'LinkedIn' },
+  { value: '150K+', label: 'Direct Email' },
 ];
 
-// Section 5: Past Series Speakers (Exact approved order of 8 cards)
+// Past Series Speakers
 export const PAST_SPEAKERS: Speaker[] = [
   {
     id: 'sumnesh-joshi',
@@ -148,8 +138,6 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Sumnesh-Joshi.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Sumnesh-Joshi.png',
     initials: 'SJ',
-    sector: 'Public Sector & Sovereign Infrastructure',
-    focusAreas: ['National Digital Public Infrastructure', 'Sovereign AI Policy', 'Telecom Governance'],
   },
   {
     id: 'ashwini-tewari',
@@ -160,8 +148,6 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Ashwini.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Ashwini.png',
     initials: 'AT',
-    sector: 'Banking & Financial Services',
-    focusAreas: ['Enterprise Risk & Compliance', 'Core Banking AI Scale', 'Board-Level ROI'],
   },
   {
     id: 'cp-gurnani',
@@ -172,8 +158,6 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Chander-Prakash.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Chander-Prakash.png',
     initials: 'CG',
-    sector: 'Enterprise AI Transformation',
-    focusAreas: ['Operating-Model Reinvention', 'Global Delivery Architecture', 'C-Suite AI Strategy'],
   },
   {
     id: 'tapan-singhel',
@@ -184,8 +168,6 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Tapan-Singhel.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Tapan-Singhel.png',
     initials: 'TS',
-    sector: 'Insurance & Enterprise Operations',
-    focusAreas: ['Claims Automation', 'Customer Trust Guardrails', 'Human-in-the-Loop Workflows'],
   },
   {
     id: 'kirti-patil',
@@ -196,8 +178,6 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Kirti-Patil.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Kirti-Patil.png',
     initials: 'KP',
-    sector: 'BFSI Technology Architecture',
-    focusAreas: ['Hybrid Cloud & Data Fabrics', 'Production MLOps', 'Regulated AI Systems'],
   },
   {
     id: 'shruti-kashyap',
@@ -208,8 +188,6 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Shruti-Kshyap.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Shruti-Kshyap.png',
     initials: 'SK',
-    sector: 'Consumer Goods & Supply Chain',
-    focusAreas: ['Enterprise Data Sovereignty', 'Supply Chain Intelligence', 'Workforce Enablement'],
   },
   {
     id: 'saumer-kumar-phukan',
@@ -220,8 +198,6 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Saumer.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Saumer.png',
     initials: 'SP',
-    sector: 'Enterprise Compute & Infrastructure',
-    focusAreas: ['AI-Ready Compute Stacks', 'Workload Placement', 'Latency & Edge Optimization'],
   },
   {
     id: 'sangeeta-roy',
@@ -232,12 +208,10 @@ export const PAST_SPEAKERS: Speaker[] = [
     image: '/assets/speakers/Sangeeta-Roy.png?v=2',
     remoteImage: 'https://worldaishow.com/mumbai/enterprise/images/speakers/brandbook-cutouts/Sangeeta-Roy.png',
     initials: 'SR',
-    sector: 'Enterprise Partner Ecosystems',
-    focusAreas: ['Ecosystem Interoperability', 'Production Deployment Playbooks', 'Enterprise Scaling'],
   },
 ];
 
-// Section 6: Five Pillars (Exact verbatim content + futuristic luminous AI concept visuals)
+// Five Pillars
 export const TALKING_POINTS: TalkingPoint[] = [
   {
     index: '01',
@@ -246,7 +220,6 @@ export const TALKING_POINTS: TalkingPoint[] = [
     description:
       'Use-case scale decisions, executive outcome ownership, board-level productivity metrics.',
     keyFocus: ['Use-Case Scale Decisions', 'Executive Outcome Ownership', 'Board-Level Productivity Metrics'],
-    dayLabel: 'DAY 01',
     image: '/images/pillars/enterprise_ai_strategy.jpg',
   },
   {
@@ -256,7 +229,6 @@ export const TALKING_POINTS: TalkingPoint[] = [
     description:
       'Continuous integration, latency, exception handling, and human-in-the-loop workflows.',
     keyFocus: ['Continuous Integration', 'Latency & Exception Handling', 'Human-in-the-Loop Workflows'],
-    dayLabel: 'DAY 01',
     image: '/images/pillars/pilot_to_production_v2.jpg',
   },
   {
@@ -266,7 +238,6 @@ export const TALKING_POINTS: TalkingPoint[] = [
     description:
       'Agent identity, tool permissions, approval gates, auditability, and failure containment.',
     keyFocus: ['Agent Identity & Permissions', 'Approval Gates', 'Auditability & Containment'],
-    dayLabel: 'DAY 02',
     image: '/images/pillars/agentic_ai.jpg',
   },
   {
@@ -276,7 +247,6 @@ export const TALKING_POINTS: TalkingPoint[] = [
     description:
       'Data quality and context retrieval, real-time enterprise access, API fabrics, hybrid/multi-cloud workload placement, interoperability, and data sovereignty.',
     keyFocus: ['Data Quality & Retrieval', 'API Fabrics & Interoperability', 'Hybrid/Multi-Cloud & Sovereignty'],
-    dayLabel: 'DAY 02',
     image: '/images/pillars/data_architecture.jpg',
   },
   {
@@ -286,12 +256,11 @@ export const TALKING_POINTS: TalkingPoint[] = [
     description:
       'Proportionate risk tiering, synthetic media safeguards, and compliance guidelines.',
     keyFocus: ['Proportionate Risk Tiering', 'Synthetic Media Safeguards', 'Compliance Guidelines'],
-    dayLabel: 'DAY 02',
     image: '/images/pillars/governance_security_india.jpg',
   },
 ];
 
-// Section 8: The complete enterprise buying unit (Exact verbatim copy)
+// Who's in the Room
 export const AUDIENCE_PROFILES: AudienceProfile[] = [
   {
     index: '01',
@@ -342,7 +311,7 @@ export const PRIORITY_SECTORS: PrioritySector[] = [
   { name: 'Agriculture', icon: 'sprout' },
 ];
 
-// Section 9: Testimonials + Logo Wall
+// Testimonials & Past Partners
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'microsoft',
@@ -351,7 +320,6 @@ export const TESTIMONIALS: Testimonial[] = [
       "We'd like to acknowledge Trescon for all the great efforts and structured organization with thorough follow ups and accommodation.",
     organization: 'Microsoft',
     partnerType: 'Enterprise Cloud & AI Partner',
-    focusTag: 'Cloud & Copilot Ecosystem',
   },
   {
     id: 'cloudflare',
@@ -360,7 +328,6 @@ export const TESTIMONIALS: Testimonial[] = [
       'It was a great experience to work with Trescon. The team is super-efficient, proactive, and goes above and beyond to make the most out of the situation.',
     organization: 'Cloudflare',
     partnerType: 'Connectivity & Security Partner',
-    focusTag: 'AI Security & Edge Network',
   },
   {
     id: 'sap',
@@ -369,7 +336,6 @@ export const TESTIMONIALS: Testimonial[] = [
       'Ridiculously efficient is the phrase that comes to mind when I think about the team at Trescon. They have a sense of strong motivation and aims for excellence all the time. The team is creative, energetic, solution-oriented and highly motivated with great communication skills.',
     organization: 'SAP',
     partnerType: 'Enterprise Applications Partner',
-    focusTag: 'Core Enterprise Workflows',
   },
   {
     id: 'ddn',
@@ -378,7 +344,6 @@ export const TESTIMONIALS: Testimonial[] = [
       'The thing I like the most is that Trescon has the right mix of users who are exploring AI, and the vendors who have the solutions.',
     organization: 'DDN Storage',
     partnerType: 'AI Data Infrastructure Partner',
-    focusTag: 'High-Scale AI Infrastructure',
   },
 ];
 
@@ -439,7 +404,7 @@ export const STRATEGIC_MEDIA_PARTNERS: LogoPartner[] = [
   { name: 'ZEX PR WIRE', image: '/assets/media/zex-pr-wire.png', remoteImage: '/assets/media/zex-pr-wire.png' },
 ];
 
-// Section 12: FAQ (Synced to exact approved Five Pillars order & 48+ editions)
+// FAQ
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'what-is-wais',
@@ -485,6 +450,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+// Footer
 export const FOOTER_LINKS = {
   event: [
     { label: 'Home', href: '#home' },
@@ -498,10 +464,6 @@ export const FOOTER_LINKS = {
     { label: 'Apply to Speak', href: OFFICIAL_LINKS.speaker },
     { label: 'Apply for Partnership', href: OFFICIAL_LINKS.partnership },
     { label: 'Enquire for Sponsorship', href: OFFICIAL_LINKS.sponsor },
-  ],
-  organiser: [
-    { label: 'Trescon', href: 'https://www.tresconglobal.com/' },
-    { label: 'About Us', href: 'https://tresconglobal.com/about-us/' },
   ],
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/showcase/world-ai-show/', icon: 'linkedin' },

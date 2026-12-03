@@ -1,4 +1,4 @@
-// Auto-extracted exact ellipse geometry from official brandbook Vortex-Extended.svg (2174 x 1143)
+// Exact precomputed ellipse geometry for the World AI Show brandbook vortex (2174 x 1143)
 // Tuple format: [cx, cy, rx, ry, rotationRadians]
 export const VORTEX_VIEWBOX = { width: 2174, height: 1143 } as const;
 

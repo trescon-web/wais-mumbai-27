@@ -5,49 +5,11 @@
   --font-company: "Syne", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-
-  --color-obsidian-cinema: #020610;
-  --color-obsidian: #030814;
-  --color-obsidian-elevated: #081226;
-  --color-obsidian-card: #0D1A33;
-  --color-obsidian-hover: #122344;
-  --color-cobalt-ink: #061A3A;
-
-  --color-porcelain: #F6F8FC;
-  --color-porcelain-muted: #EDF2F8;
-  --color-border-light: #D8E2EE;
-  --color-border-light-strong: #BCCBDF;
-
-  --color-cobalt: #0052A8;
-  --color-cobalt-bright: #0069B8;
-  --color-gold-highlight: #F4C542;
-  --color-gold-hover: #FAD364;
-  --color-cyan-signal: #00C8F8;
-  --color-mint-signal: #3EE6B4;
-  --color-vermilion: #F45D22;
-  --color-vermilion-hover: #FF7038;
-  --color-vermilion-deep: #C43B06;
 }
 
 :root {
-  --bg-obsidian-cinema: #020610;
   --bg-obsidian: #030814;
-  --bg-obsidian-elevated: #081226;
-  --surface-dark-card: #0D1A33;
-  --bg-cobalt-ink: #061A3A;
-  --bg-porcelain: #F6F8FC;
-  --bg-porcelain-muted: #EDF2F8;
-  --accent-cobalt: #0052A8;
-  --accent-gold: #F4C542;
-  --accent-cyan: #00C8F8;
-  --accent-mint: #3EE6B4;
-  --accent-signal: #F45D22;
-  --accent-signal-deep: #C43B06;
-  --border-dark: rgba(244, 247, 251, 0.10);
-  --border-dark-strong: rgba(244, 247, 251, 0.18);
-  --border-light: #D8E2EE;
   --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-data: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
@@ -81,15 +43,7 @@ body {
   }
 }
 
-/* Fluid Typography System */
-.type-hero {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 1.55rem + 3.4vw, 4.75rem);
-  font-weight: 600;
-  line-height: 1.03;
-  letter-spacing: -0.035em;
-}
-
+/* Fluid Typography */
 .type-h2 {
   font-family: var(--font-display);
   font-size: clamp(1.875rem, 1.25rem + 2.1vw, 3.15rem);
@@ -98,75 +52,11 @@ body {
   letter-spacing: -0.028em;
 }
 
-.type-h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.02rem + 0.65vw, 1.55rem);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-}
-
-.type-kpi {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 1.55rem + 2vw, 3.4rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.type-quote {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 1.05rem + 1vw, 1.95rem);
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -0.015em;
-}
-
-.type-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural Grid & Atmospheric Textures */
-.bg-arch-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(244, 247, 251, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 247, 251, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.bg-arch-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(7, 18, 36, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(7, 18, 36, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.bg-hatch-baseline {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(159, 176, 201, 0.35),
-    rgba(159, 176, 201, 0.35) 5px,
-    rgba(159, 176, 201, 0.16) 5px,
-    rgba(159, 176, 201, 0.16) 10px
-  );
-}
-
-.hero-scrim {
-  background:
-    linear-gradient(90deg, #030814 0%, rgba(3, 8, 20, 0.92) 38%, rgba(3, 8, 20, 0.56) 66%, rgba(3, 8, 20, 0.32) 100%),
-    linear-gradient(180deg, rgba(3, 8, 20, 0.78) 0%, rgba(3, 8, 20, 0.12) 32%, rgba(3, 8, 20, 0.94) 100%);
-}
-
+/* Hero & Card Atmospheric Textures */
 .hero-cinema-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   opacity: 0.045;
@@ -181,21 +71,6 @@ body {
   background:
     linear-gradient(102deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 11, 20, 0.52) 42%, rgba(6, 12, 24, 0.16) 76%, rgba(6, 10, 18, 0.34) 100%),
     linear-gradient(180deg, rgba(6, 10, 18, 0.48) 0%, rgba(6, 10, 18, 0.04) 30%, rgba(6, 10, 18, 0.08) 64%, rgba(6, 10, 18, 0.78) 100%);
-}
-
-.studio-pedestal {
-  background: radial-gradient(75% 65% at 50% 34%, #FFFFFF 0%, #EBF1F8 62%, #DDE6F1 100%);
-}
-
-.speaker-torso-mask {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
-}
-
-.organizer-wash {
-  background-color: #061A3A;
-  background-image:
-    radial-gradient(78% 110% at 14% 50%, rgba(0, 105, 184, 0.34) 0%, rgba(0, 200, 248, 0.08) 46%, rgba(6, 26, 58, 0) 80%);
 }
 
 /* Smooth CSS Grid Accordion (hides collapsed descendants from tabbing & AT) */
@@ -223,15 +98,6 @@ body {
 :focus-visible {
   outline: 2px solid #F4C542;
   outline-offset: 3px;
-}
-
-/* Custom subtle scrollbars for horizontal rails */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 /* Smooth GPU-accelerated infinite sector sliders */
@@ -265,10 +131,6 @@ body {
 
 .marquee-track:hover {
   animation-play-state: paused;
-}
-
-.marquee-paused {
-  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
