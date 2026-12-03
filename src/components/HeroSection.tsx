@@ -122,10 +122,11 @@ export const HeroSection: React.FC = () => {
             {/* Proportional 2-Line Editorial Tagline */}
             <h1 className="font-display text-[clamp(24px,min(3.35vw,5vh),48px)] font-bold leading-[1.18] tracking-[-0.025em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.48)]">
               <span className="block sm:whitespace-nowrap">
-                The World&apos;s Longest Running AI Show Series
+                The World&apos;s Longest Running
               </span>
-              <span className="block text-[#F4C542]">
-                comes back to India.
+              <span className="block sm:whitespace-nowrap">
+                AI Show Series{' '}
+                <span className="text-[#F4C542]">comes back to India.</span>
               </span>
             </h1>
 
