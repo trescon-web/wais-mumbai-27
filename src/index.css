@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-company: "Syne", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -91,9 +91,9 @@ section[id] {
 .type-h2 {
   font-family: var(--font-display);
   font-size: clamp(1.875rem, 1.25rem + 2.1vw, 3.15rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
 }
 
 .type-h3 {
