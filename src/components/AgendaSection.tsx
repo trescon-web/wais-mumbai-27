@@ -127,8 +127,8 @@ export const AgendaSection: React.FC = () => {
           onPointerUp={onPointerUp}
           className="select-none cursor-grab active:cursor-grabbing"
         >
-          {/* Generous vertical padding inside clip wrapper so card hover lift & shadows never clip */}
-          <div className="-mx-2 -my-4 overflow-hidden px-2 py-4">
+          {/* Horizontal-only clip + crisp flat resting cards eliminates any grey shadow box artifact on pure white */}
+          <div className="overflow-x-clip py-3 -my-3">
             <div
               className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
               style={{
@@ -142,7 +142,7 @@ export const AgendaSection: React.FC = () => {
                   style={{
                     flex: `0 0 calc((100% - ${(visibleCount - 1) * GAP_PX}px) / ${visibleCount})`,
                   }}
-                  className="group relative flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white shadow-[0_14px_38px_rgba(7,18,36,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0091F0]/60 hover:shadow-[0_24px_56px_rgba(7,18,36,0.12)]"
+                  className="group relative flex flex-col overflow-hidden rounded-[10px] border border-[#DCE4EE] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0091F0]/65 hover:shadow-[0_14px_30px_rgba(7,18,36,0.08)]"
                 >
                   {/* Clean Unmerged Top AI Visual with Crisp Gold Cut */}
                   <div className="pointer-events-none relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-[1/0.86] w-full shrink-0 overflow-hidden border-b-[2px] border-[#F4C542] bg-[#071224]">
