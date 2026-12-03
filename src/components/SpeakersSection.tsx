@@ -308,16 +308,9 @@ export const SpeakersSection: React.FC = () => {
 
                   {/* Fixed-Height Caption Block so ALL Portraits Share a Laser-Straight Horizontal Baseline */}
                   {tier !== 'mobile' && (
-                    <div className="flex h-[96px] w-full flex-col items-center justify-start px-1 pt-3.5">
-                      <div
-                        className={`font-company font-bold uppercase leading-none tracking-[0.06em] text-[#F4C542] transition-all duration-300 ${
-                          isFocused ? 'text-[12px] opacity-100' : 'text-[10.5px] opacity-90'
-                        }`}
-                      >
-                        {speaker.shortOrg}
-                      </div>
+                    <div className="flex h-[100px] w-full flex-col items-center justify-start px-1 pt-3.5">
                       <h3
-                        className={`mt-1.5 font-display font-bold leading-tight tracking-[-0.02em] text-white transition-all duration-300 ${
+                        className={`font-display font-bold leading-tight tracking-[-0.02em] text-white transition-all duration-300 ${
                           isFocused
                             ? 'text-[16.5px] 2xl:text-[18px]'
                             : focusDist === 1
@@ -334,6 +327,13 @@ export const SpeakersSection: React.FC = () => {
                       >
                         {speaker.role}
                       </p>
+                      <div
+                        className={`mt-1.5 font-company font-bold uppercase leading-none tracking-[0.06em] text-[#F4C542] transition-all duration-300 ${
+                          isFocused ? 'text-[12px] opacity-100' : 'text-[10.5px] opacity-90'
+                        }`}
+                      >
+                        {speaker.shortOrg}
+                      </div>
                     </div>
                   )}
                 </motion.button>
@@ -344,15 +344,15 @@ export const SpeakersSection: React.FC = () => {
           {/* Mobile Active Speaker Caption (Clean, Uncramped Below the 3-Card Trio) */}
           {tier === 'mobile' && (
             <div className="mx-auto mt-5 max-w-[300px] text-center">
-              <div className="font-company text-[12.5px] font-bold uppercase leading-none tracking-[0.07em] text-[#F4C542]">
-                {activeSpeaker.shortOrg}
-              </div>
-              <h3 className="mt-1.5 font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-white">
+              <h3 className="font-display text-[20px] font-bold leading-snug tracking-[-0.02em] text-white">
                 {activeSpeaker.name}
               </h3>
               <p className="mt-1 text-[13.5px] leading-[1.48] text-[#C4DBF8]">
                 {activeSpeaker.role}
               </p>
+              <div className="mt-2 font-company text-[12.5px] font-bold uppercase leading-none tracking-[0.07em] text-[#F4C542]">
+                {activeSpeaker.shortOrg}
+              </div>
             </div>
           )}
           </div>
