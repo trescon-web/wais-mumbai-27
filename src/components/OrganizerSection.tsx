@@ -31,11 +31,6 @@ export const OrganizerSection: React.FC = () => {
                 className="h-16 sm:h-20 w-auto"
               />
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#9FB0C9]">
-              <span>48+ GLOBAL EDITIONS</span>
-              <span className="h-1 w-1 rounded-full bg-[#F4C542]" aria-hidden="true" />
-              <span>52K+ CXOS</span>
-            </div>
           </ScrollReveal>
 
           <ScrollReveal y={26} delay={0.1} className="lg:col-span-8">
