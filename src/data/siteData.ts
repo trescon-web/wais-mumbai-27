@@ -32,25 +32,6 @@ export interface Speaker {
   focusAreas: string[];
 }
 
-export interface BenchmarkMetric {
-  id: string;
-  headline: string;
-  category: string;
-  primaryLabel: string;
-  primaryValue: number;
-  secondaryLabel: string;
-  secondaryValue: number;
-  source: string;
-}
-
-export interface PositioningPillar {
-  index: string;
-  tag: string;
-  title: string;
-  description: string;
-  hasRoadmap?: boolean;
-}
-
 export interface TalkingPoint {
   index: string;
   shortTitle: string;
@@ -105,12 +86,10 @@ export const SITE_META = {
   dates: '20–21 April 2027',
   location: 'Mumbai',
   logos: {
-    primary: '/assets/logos/wais-27-enterprise-mumbai-b1.svg',
     headerDark: '/assets/logos/wais-27-enterprise-mumbai-b1.svg',
     heroWhite: '/assets/logos/wais-27-enterprise-mumbai-w1.svg',
     heroBannerWhite: '/assets/logos/wais-27-enterprise-mumbai-hero.png',
     footerWhite: '/assets/logos/wais-global-series-02.svg',
-    globalSeriesDark: '/assets/logos/wais-global-series-dark.svg',
     trescon: '/assets/logos/Trescon-org.svg',
     remoteHeaderDark: 'https://worldaishow.com/mumbai/enterprise/logos/wais-27-enterprise-mumbai-b1.svg',
     remoteHeroWhite: 'https://worldaishow.com/mumbai/enterprise/logos/wais-27-enterprise-mumbai-w1.svg',
@@ -309,72 +288,6 @@ export const TALKING_POINTS: TalkingPoint[] = [
     keyFocus: ['Proportionate Risk Tiering', 'Synthetic Media Safeguards', 'Compliance Guidelines'],
     dayLabel: 'DAY 02',
     image: '/images/pillars/governance_security_india.jpg',
-  },
-];
-
-// Section 7: Why this room (Approved 4 pillars + Deloitte 2026 benchmarks context)
-export const POSITIONING_PILLARS: PositioningPillar[] = [
-  {
-    index: '01',
-    tag: 'Production focus',
-    title: 'Not an awareness conference',
-    description:
-      'We do not debate whether AI will transform enterprise. We address the integration, monitoring, and workflow redesign required after launch.',
-  },
-  {
-    index: '02',
-    tag: 'Executive buying group',
-    title: 'Not a developer hackathon',
-    description:
-      'It gathers the cross-functional enterprise buying group: CIOs, CAIOs, CDOs, COOs, CISOs, and transformation leaders.',
-  },
-  {
-    index: '03',
-    tag: 'Editorial integrity',
-    title: 'Not an uncapped vendor showcase',
-    description:
-      'Editorial integrity is preserved. Sponsored sessions are standardized at 30 minutes, vetted for implementation proof, and strictly capped.',
-  },
-  {
-    index: '04',
-    tag: 'India series launchpad',
-    title: 'Not a one-off event',
-    description:
-      'It is the launchpad of the World AI Show Series in India, building momentum directly toward the national Series Finale in late 2027.',
-    hasRoadmap: true,
-  },
-];
-
-export const BENCHMARKS: BenchmarkMetric[] = [
-  {
-    id: 'adoption',
-    headline: '40% vs 28%',
-    category: 'India AI adoption vs global benchmark',
-    primaryLabel: 'India Enterprise Adoption',
-    primaryValue: 40,
-    secondaryLabel: 'Global Benchmark',
-    secondaryValue: 28,
-    source: 'Deloitte, State of AI in the Enterprise: India Insights (2026)',
-  },
-  {
-    id: 'redesign',
-    headline: '44% vs 17%',
-    category: 'Process redesign vs reinvention',
-    primaryLabel: 'Selected-process redesign',
-    primaryValue: 44,
-    secondaryLabel: 'Fundamental business-model reinvention',
-    secondaryValue: 17,
-    source: 'Deloitte, State of AI in the Enterprise: India Insights (2026)',
-  },
-  {
-    id: 'agentic',
-    headline: '74% vs 21%',
-    category: 'Agentic AI ambition vs governance',
-    primaryLabel: 'Expect moderate+ agentic AI within 2 years',
-    primaryValue: 74,
-    secondaryLabel: 'Mature governance for autonomous agents',
-    secondaryValue: 21,
-    source: 'Deloitte, State of AI in the Enterprise',
   },
 ];
 
