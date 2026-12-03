@@ -65,15 +65,15 @@ export function App() {
           {/* 11. FAQ */}
           <FaqSection />
 
-          {/* 12. Watch Aftermovie Showcase (Below FAQs) */}
+          {/* 12. Watch World AI Show 2019 Aftermovie Showcase (Below FAQs) */}
           <AftermovieSection
             id="aftermovie"
             widgetId={2}
-            headingLead="Watch"
-            headingAccent="Aftermovie"
+            headingLead="Watch World AI Show"
+            headingAccent="2019 Aftermovie"
             videoUrl={SITE_META.youtubeAftermovieUrl}
-            videoTitle="World AI Show Mumbai Official Event Aftermovie"
-            posterCaption="WORLD AI SHOW MUMBAI — OFFICIAL AFTERMOVIE"
+            videoTitle="Watch World AI Show 2019 Aftermovie"
+            posterCaption="WORLD AI SHOW 2019 — OFFICIAL AFTERMOVIE"
             showTopBorder={true}
           />
 
