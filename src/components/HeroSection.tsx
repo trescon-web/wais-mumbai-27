@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Calendar, MapPin, Pause, Play } from 'lucide-react';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 import { HERO_EVENT_STATS, OFFICIAL_LINKS, SITE_META } from '../data/siteData';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -147,19 +147,17 @@ export const HeroSection: React.FC = () => {
               </span>
             </h1>
 
-            {/* Highlighted Event Date, Location & Edition Bar */}
-            <div className="mt-6 sm:mt-7 inline-flex max-w-full flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-2 rounded-[4px] border border-[#F4C542]/40 border-l-[3px] border-l-[#F4C542] bg-[#060A12]/72 px-4 py-2.5 sm:px-5 sm:py-3 shadow-[0_14px_36px_rgba(0,0,0,0.44)] backdrop-blur-md">
-              <span className="inline-flex items-center gap-2 font-display text-[19px] sm:text-[23px] lg:text-[26px] font-bold leading-none tracking-[-0.015em] text-white">
-                <Calendar className="h-4.5 w-4.5 sm:h-5 sm:w-5 shrink-0 text-[#F4C542]" aria-hidden="true" />
-                <span>{SITE_META.dates}</span>
+            {/* Minimalist Typographic Event Date, Location & Edition Line — Scale-Driven Hierarchy */}
+            <div className="mt-6 sm:mt-7 inline-flex flex-wrap items-baseline gap-x-3.5 sm:gap-x-5 gap-y-2 border-b border-white/20 pb-4 sm:pb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.48)]">
+              <span className="font-display text-[22px] sm:text-[28px] lg:text-[32px] font-bold leading-none tracking-[-0.02em] text-white">
+                {SITE_META.dates}
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F4C542]" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5 font-display text-[19px] sm:text-[23px] lg:text-[26px] font-bold leading-none tracking-[-0.015em] text-white">
-                <MapPin className="h-4.5 w-4.5 sm:h-5 sm:w-5 shrink-0 text-[#F4C542]" aria-hidden="true" />
-                <span>{SITE_META.location}</span>
+              <span className="self-center h-1.5 w-1.5 rounded-full bg-white/55" aria-hidden="true" />
+              <span className="font-display text-[22px] sm:text-[28px] lg:text-[32px] font-bold leading-none tracking-[-0.02em] text-white">
+                {SITE_META.location}
               </span>
-              <span className="hidden sm:inline-block h-5 w-px bg-white/28" aria-hidden="true" />
-              <span className="font-display text-[15.5px] sm:text-[18px] lg:text-[20px] font-semibold leading-none tracking-[-0.01em] text-[#F4C542]">
+              <span className="hidden sm:inline-block self-center h-6 w-px bg-white/28" aria-hidden="true" />
+              <span className="font-sans text-[15px] sm:text-[18px] lg:text-[20px] font-medium leading-none tracking-[0.01em] text-white/78">
                 The Enterprise Edition
               </span>
             </div>
