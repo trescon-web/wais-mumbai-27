@@ -28,11 +28,8 @@ export function App() {
           {/* 2. Hero */}
           <HeroSection />
 
-          {/* 3 & 4. Combined Series Highlights / Our Reach Tabbed Band */}
+          {/* 3 & 4. Combined Series Highlights / Our Reach Auto-Shifting Band */}
           <SeriesHighlightsSection />
-
-          {/* Big Highlights Video & Event Aftermovie Showcase */}
-          <AftermovieSection />
 
           {/* 5. Past Series Speakers */}
           <SpeakersSection />
@@ -54,6 +51,9 @@ export function App() {
 
           {/* 11. FAQ */}
           <FaqSection />
+
+          {/* 12. What Clients Say About Us Video Showcase */}
+          <AftermovieSection />
 
           {/* Organised by Trescon Signature Band */}
           <OrganizerSection />
