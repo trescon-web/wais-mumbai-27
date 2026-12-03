@@ -293,7 +293,7 @@ export const TALKING_POINTS: TalkingPoint[] = [
       'Data quality and context retrieval, real-time enterprise access, API fabrics, hybrid/multi-cloud workload placement, interoperability, and data sovereignty.',
     keyFocus: ['Data Quality & Retrieval', 'API Fabrics & Interoperability', 'Hybrid/Multi-Cloud & Sovereignty'],
     dayLabel: 'DAY 02',
-    image: '/images/pillars/ai_pillar_4_architecture.jpg',
+    image: '/images/pillars/data_architecture.jpg',
   },
   {
     index: '05',
