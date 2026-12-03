@@ -93,36 +93,12 @@ export const TestimonialsSection: React.FC = () => {
       className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-12 sm:py-14 lg:py-16"
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
-        {/* Section Header + CTA */}
-        <ScrollReveal
-          y={26}
-          className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
-        >
-          <div>
-            <h2 className="type-h2 text-[#071224]">Testimonials</h2>
-            <p className="mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#3D4F69]">
-              Trusted by global technology leaders and sovereign institutions for structured organisation, disciplined follow-up, and measurable executive outcomes.
-            </p>
-          </div>
-
-          <a
-            href={OFFICIAL_LINKS.sponsor}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] shadow-xs transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
-          >
-            <span>Enquire Now</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
-        </ScrollReveal>
-
         {/* ================= PART 1: AUTO-SLIDING LOGO WALL OF PAST SERIES PARTNERS & SPONSORS ================= */}
         <ScrollReveal
           y={32}
           scale={0.985}
           duration={0.65}
-          delay={0.06}
-          className="mb-14 rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
+          className="rounded-[10px] border border-[#C7E4FA] bg-white/95 p-5 sm:p-7 shadow-[0_14px_40px_rgba(7,18,36,0.06)] backdrop-blur-md"
         >
           <div
             onMouseEnter={() => setIsLogoWallHovered(true)}
@@ -130,9 +106,9 @@ export const TestimonialsSection: React.FC = () => {
           >
             <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold text-[#071224]">
+                <h2 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#071224]">
                   Past Series Partners &amp; Sponsors
-                </h3>
+                </h2>
                 <p className="mt-1 text-[13.5px] text-[#475569]">
                   Global enterprise technology leaders and public sector institutions
                 </p>
@@ -241,6 +217,19 @@ export const TestimonialsSection: React.FC = () => {
               </div>
             </div>
           </div>
+        </ScrollReveal>
+
+        {/* Centered Enquire Now CTA Below Logo Wall */}
+        <ScrollReveal y={18} delay={0.06} className="mt-7 mb-14 flex justify-center">
+          <a
+            href={OFFICIAL_LINKS.sponsor}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#F4C542] px-7 text-[14.5px] font-semibold text-[#071224] shadow-[0_10px_28px_rgba(244,197,66,0.26)] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
+          >
+            <span>Enquire Now</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </ScrollReveal>
 
         {/* ================= PART 2: 3D DEPTH COVERFLOW PARTNER TESTIMONIALS ================= */}
