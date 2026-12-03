@@ -8,6 +8,7 @@ export const OFFICIAL_LINKS = {
   sponsor: 'https://worldaishow.com/mumbai/enterprise/sponsorship-enquiry',
   speaker: 'https://worldaishow.com/mumbai/enterprise/speaker-enquiry',
   partnership: 'https://worldaishow.com/mumbai/enterprise/media-enquiry',
+  associationPartner: 'https://worldaishow.com/mumbai/enterprise/attend/association-partner/',
   agenda: 'https://worldaishow.com/mumbai/enterprise/agenda',
   standards: 'https://worldaishow.com/mumbai/enterprise/attend/sponsor',
 } as const;

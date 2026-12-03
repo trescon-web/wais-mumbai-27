@@ -180,7 +180,7 @@ export const PartnerWithUsSection: React.FC = () => {
 
               <div className="mt-8 pt-2">
                 <a
-                  href={OFFICIAL_LINKS.partnership}
+                  href={OFFICIAL_LINKS.associationPartner}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group/btn inline-flex h-12 items-center gap-2.5 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
