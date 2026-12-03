@@ -98,7 +98,7 @@ export const WhosInTheRoomSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.56, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex flex-col justify-between bg-white p-6 transition-colors hover:bg-[#FAFBFD]"
+                className="group flex flex-col justify-between bg-white p-6 transition-colors duration-300 hover:bg-[#E2F2FE]"
               >
                 <div>
                   <div className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-[#F4C542]/60 bg-[#F4C542]/18 text-[#071224] transition-colors group-hover:border-[#F4C542] group-hover:bg-[#F4C542] group-hover:text-[#071224]">
