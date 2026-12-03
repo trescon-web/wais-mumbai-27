@@ -383,12 +383,11 @@ export const AgendaSection: React.FC = () => {
                     </button>
                   </div>
 
-                  {/* Bottom-Right Pocket (under Slots 2 & 3: 56%..100%) — Exact Reference Progress Line + 1 2 3 4 5 */}
-                  <div className="pointer-events-auto absolute right-0 bottom-2 z-20 flex w-[44%] items-center justify-end gap-7 pl-6">
-                    {/* Thin Progress Track with Brand Gold Active Fill */}
+                  {/* Bottom-Right Pocket (under Slots 2 & 3: 56%..100%) — Clean Animated Progress Line */}
+                  <div className="pointer-events-auto absolute right-0 bottom-5 z-20 flex w-[44%] items-center justify-end pl-6">
                     <div
                       aria-hidden="true"
-                      className="relative h-[2px] flex-1 max-w-[230px] overflow-hidden bg-[#DCE4EE]"
+                      className="relative h-[2px] flex-1 max-w-[260px] overflow-hidden bg-[#DCE4EE]"
                     >
                       <motion.div
                         className="absolute inset-y-0 left-0 bg-[#D49B00]"
@@ -396,43 +395,15 @@ export const AgendaSection: React.FC = () => {
                         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                       />
                     </div>
-
-                    {/* Oversized Active Number + Subtle Sibling Numbers */}
-                    <div
-                      role="tablist"
-                      aria-label="Talking points navigation"
-                      className="flex items-baseline gap-3.5"
-                    >
-                      {TALKING_POINTS.map((pillar, idx) => {
-                        const isCurrent = idx === activeIndex;
-                        return (
-                          <button
-                            key={pillar.index}
-                            type="button"
-                            role="tab"
-                            aria-selected={isCurrent}
-                            aria-label={`Show talking point ${idx + 1}: ${pillar.title}`}
-                            onClick={() => goToIndex(idx)}
-                            className={`font-display leading-none transition-all duration-300 ${
-                              isCurrent
-                                ? 'text-[34px] xl:text-[38px] font-bold text-[#071224]'
-                                : 'text-[15px] font-medium text-[#94A3B8] hover:text-[#071224]'
-                            }`}
-                          >
-                            {idx + 1}
-                          </button>
-                        );
-                      })}
-                    </div>
                   </div>
                 </>
               )}
             </div>
           </div>
 
-          {/* Mobile & Tablet Navigation Bar (Same Reference Progress Line + Oversized Active Number) */}
+          {/* Mobile & Tablet Navigation Bar */}
           {mode !== 'desktop' && (
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-7 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -464,44 +435,15 @@ export const AgendaSection: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex flex-1 items-center justify-end gap-4 sm:gap-6">
-                <div
-                  aria-hidden="true"
-                  className="relative h-[2px] flex-1 max-w-[140px] sm:max-w-[190px] overflow-hidden bg-[#DCE4EE]"
-                >
-                  <motion.div
-                    className="absolute inset-y-0 left-0 bg-[#D49B00]"
-                    animate={{ width: `${progressPercent}%` }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </div>
-
-                <div
-                  role="tablist"
-                  aria-label="Talking points navigation"
-                  className="flex items-baseline gap-2.5 sm:gap-3"
-                >
-                  {TALKING_POINTS.map((pillar, idx) => {
-                    const isCurrent = idx === activeIndex;
-                    return (
-                      <button
-                        key={pillar.index}
-                        type="button"
-                        role="tab"
-                        aria-selected={isCurrent}
-                        aria-label={`Show talking point ${idx + 1}: ${pillar.title}`}
-                        onClick={() => goToIndex(idx)}
-                        className={`font-display leading-none transition-all duration-300 ${
-                          isCurrent
-                            ? 'text-[28px] sm:text-[32px] font-bold text-[#071224]'
-                            : 'text-[14px] font-medium text-[#94A3B8] hover:text-[#071224]'
-                        }`}
-                      >
-                        {idx + 1}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div
+                aria-hidden="true"
+                className="relative h-[2px] flex-1 max-w-[180px] sm:max-w-[220px] overflow-hidden bg-[#DCE4EE]"
+              >
+                <motion.div
+                  className="absolute inset-y-0 left-0 bg-[#D49B00]"
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
               </div>
             </div>
           )}
