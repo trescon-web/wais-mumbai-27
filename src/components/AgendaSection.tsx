@@ -343,13 +343,10 @@ export const AgendaSection: React.FC = () => {
                           transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute inset-x-0 bottom-0 z-10 px-6 py-6 sm:px-8 sm:py-7 xl:px-10 xl:py-8"
                         >
-                          {/* Sharp Emblem Index Badge + Day Label */}
-                          <div className="mb-2 flex items-center gap-2.5">
+                          {/* Sharp Emblem Index Number Badge */}
+                          <div className="mb-2.5">
                             <span className="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-[#F4C542] font-display text-[11px] font-bold tracking-tight text-[#071224]">
                               {pillar.index}
-                            </span>
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4C542]">
-                              {pillar.dayLabel}
                             </span>
                           </div>
 
