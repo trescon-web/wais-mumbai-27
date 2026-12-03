@@ -158,7 +158,7 @@ export const HeroSection: React.FC = () => {
               </span>
               <span className="block sm:whitespace-nowrap">
                 AI Show Series{' '}
-                <span className="whitespace-nowrap text-[#F4C542]">comes back to India.</span>
+                <span className="whitespace-nowrap text-[#F4C542]">comes back to India</span>
               </span>
             </h1>
 

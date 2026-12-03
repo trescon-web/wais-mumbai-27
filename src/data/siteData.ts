@@ -98,7 +98,7 @@ export interface FaqItem {
 export const SITE_META = {
   title: 'World AI Show: Mumbai 2027',
   editionTag: 'THE 50TH GLOBAL EDITION',
-  headline: 'The World’s Longest Running AI Show Series comes back to India.',
+  headline: 'The World’s Longest Running AI Show Series comes back to India',
   subheadline:
     'The premier cross-functional executive conference addressing enterprise AI strategy, production architecture, agentic governance, and verifiable ROI.',
   dateAndPlace: '20–21 April 2027 · Mumbai',
