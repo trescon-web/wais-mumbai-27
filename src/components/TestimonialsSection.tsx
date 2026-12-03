@@ -106,12 +106,12 @@ export const TestimonialsSection: React.FC = () => {
           </div>
 
           <a
-            href={OFFICIAL_LINKS.delegate}
+            href={OFFICIAL_LINKS.sponsor}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#F4C542] px-6 text-[14px] font-semibold text-[#071224] shadow-xs transition-all hover:bg-[#E7B62D] active:scale-[0.98]"
           >
-            <span>Book Tickets</span>
+            <span>Enquire Now</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
         </ScrollReveal>
