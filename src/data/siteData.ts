@@ -142,7 +142,7 @@ export const HERO_EVENT_STATS = [
 
 // Section 3: Series Highlights (Approved exact figures)
 export const SERIES_HIGHLIGHTS: MetricItem[] = [
-  { value: '48+', label: 'Global Editions', icon: 'award' },
+  { value: '48', label: 'Global Editions', icon: 'award' },
   { value: '52K+', label: 'C-Level Attendees', icon: 'building' },
   { value: '2600+', label: 'Speakers', icon: 'mic' },
   { value: '1650+', label: 'Exhibitors', icon: 'layout-grid' },
@@ -568,7 +568,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'organiser',
     question: 'Who organises the World AI Show Series?',
     answer:
-      "World AI Show: Mumbai 2027 is organised by Trescon, the team behind the world's longest-running AI summit series — with 48+ global editions, 52K+ C-level attendees, 2,600+ speakers, 1,650+ exhibitors, and 830+ media partners.",
+      "World AI Show: Mumbai 2027 is organised by Trescon, the team behind the world's longest-running AI summit series — with 48 global editions, 52K+ C-level attendees, 2,600+ speakers, 1,650+ exhibitors, and 830+ media partners.",
   },
 ];
 
