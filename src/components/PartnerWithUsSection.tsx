@@ -217,13 +217,15 @@ export const PartnerWithUsSection: React.FC = () => {
             {STRATEGIC_MEDIA_PARTNERS.map((partner, idx) => {
               const opticalSizeClass =
                 partner.name === 'International Business Times'
-                  ? 'max-h-[11px] sm:max-h-[13.5px] max-w-[58%]'
+                  ? 'max-h-[14px] sm:max-h-[18px] max-w-[76%]'
+                  : partner.name === 'CNN Indonesia'
+                  ? 'max-h-[36px] sm:max-h-[44px] max-w-[46%]'
+                  : partner.name === 'Dailyhunt' || partner.name === 'Metro TV'
+                  ? 'max-h-[26px] sm:max-h-[34px] max-w-[65%]'
                   : partner.name === 'Business Standard'
                   ? 'max-h-[15px] sm:max-h-[18px] max-w-[54%]'
                   : partner.name === 'Analytics Insight'
                   ? 'max-h-[16px] sm:max-h-[20px] max-w-[54%]'
-                  : partner.name === 'CNN Indonesia'
-                  ? 'max-h-[28px] sm:max-h-[34px] max-w-[34%]'
                   : partner.name === 'The CEO Magazine'
                   ? 'max-h-[21px] sm:max-h-[26px] max-w-[45%]'
                   : 'max-h-[20px] sm:max-h-[26px] max-w-[50%]';
