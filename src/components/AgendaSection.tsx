@@ -23,30 +23,27 @@ interface SlotGeometry {
 
 function getSlotGeometry(rel: number, mode: BreakpointMode): SlotGeometry {
   if (mode === 'desktop') {
-    // Stage height = 280px; inactive ribbon = 172px vertically centered (top: 54px)
-    // Flush 0px-gap layout: [21% prev] [35% HERO] [22% next1] [22% next2] = 100%
+    // Stage height = 280px; inactive ribbon = 176px vertically centered (top: 52px)
+    // Symmetrical 3-card flush 0px-gap layout: [28% prev] [44% HERO] [28% next] = 100%
     if (rel === -1) {
-      return { left: '0%', width: '21%', top: 54, height: 172, zIndex: 10, isHero: false };
+      return { left: '0%', width: '28%', top: 52, height: 176, zIndex: 10, isHero: false };
     }
     if (rel === 0) {
-      return { left: '21%', width: '35%', top: 0, height: 280, zIndex: 30, isHero: true };
+      return { left: '28%', width: '44%', top: 0, height: 280, zIndex: 30, isHero: true };
     }
-    if (rel === 1) {
-      return { left: '56%', width: '22%', top: 54, height: 172, zIndex: 12, isHero: false };
-    }
-    return { left: '78%', width: '22%', top: 54, height: 172, zIndex: 11, isHero: false };
+    return { left: '72%', width: '28%', top: 52, height: 176, zIndex: 12, isHero: false };
   }
 
   if (mode === 'tablet') {
     // Stage height = 252px; inactive ribbon = 160px vertically centered (top: 46px)
-    // Flush 3-slot layout: [20% prev] [54% HERO] [26% next1] = 100%
+    // Symmetrical 3-card flush layout: [24% prev] [52% HERO] [24% next] = 100%
     if (rel === -1) {
-      return { left: '0%', width: '20%', top: 46, height: 160, zIndex: 10, isHero: false };
+      return { left: '0%', width: '24%', top: 46, height: 160, zIndex: 10, isHero: false };
     }
     if (rel === 0) {
-      return { left: '20%', width: '54%', top: 0, height: 252, zIndex: 30, isHero: true };
+      return { left: '24%', width: '52%', top: 0, height: 252, zIndex: 30, isHero: true };
     }
-    return { left: '74%', width: '26%', top: 46, height: 160, zIndex: 12, isHero: false };
+    return { left: '76%', width: '24%', top: 46, height: 160, zIndex: 12, isHero: false };
   }
 
   // Mobile: Stage height = 248px; flush peeking side cards + sleek widescreen hero
@@ -60,10 +57,7 @@ function getSlotGeometry(rel: number, mode: BreakpointMode): SlotGeometry {
   return { left: '91%', width: '21%', top: 42, height: 164, zIndex: 12, isHero: false };
 }
 
-function getVisibleOffsets(mode: BreakpointMode): number[] {
-  if (mode === 'desktop') return [-1, 0, 1, 2];
-  return [-1, 0, 1];
-}
+const VISIBLE_OFFSETS = [-1, 0, 1] as const;
 
 export const AgendaSection: React.FC = () => {
   const [mode, setMode] = useState<BreakpointMode>(() =>
@@ -129,8 +123,7 @@ export const AgendaSection: React.FC = () => {
   };
 
   const stageHeight = mode === 'desktop' ? 280 : mode === 'tablet' ? 252 : 248;
-  const visibleOffsets = getVisibleOffsets(mode);
-  const visibleCards = visibleOffsets.map((rel) => {
+  const visibleCards = VISIBLE_OFFSETS.map((rel) => {
     const idx = (activeIndex + rel + total) % total;
     return {
       rel,
@@ -205,8 +198,10 @@ export const AgendaSection: React.FC = () => {
               <AnimatePresence initial={false} custom={direction}>
                 {visibleCards.map(({ idx, pillar, geom }) => {
                   const isHero = geom.isHero;
-                  const restingTop = mode === 'desktop' ? 54 : mode === 'tablet' ? 46 : 42;
-                  const restingHeight = mode === 'desktop' ? 172 : mode === 'tablet' ? 160 : 164;
+                  const restingTop = mode === 'desktop' ? 52 : mode === 'tablet' ? 46 : 42;
+                  const restingHeight = mode === 'desktop' ? 176 : mode === 'tablet' ? 160 : 164;
+                  const sideWidth = mode === 'desktop' ? '28%' : mode === 'tablet' ? '24%' : '21%';
+                  const offLeft = mode === 'desktop' ? '-28%' : mode === 'tablet' ? '-24%' : '-21%';
 
                   return (
                     <motion.article
@@ -224,8 +219,8 @@ export const AgendaSection: React.FC = () => {
                                 zIndex: geom.zIndex,
                               }
                             : {
-                                left: customDir > 0 ? '100%' : '-22%',
-                                width: '22%',
+                                left: customDir > 0 ? '100%' : offLeft,
+                                width: sideWidth,
                                 top: restingTop,
                                 height: restingHeight,
                                 opacity: 0,
@@ -243,8 +238,8 @@ export const AgendaSection: React.FC = () => {
                           shouldReduceMotion
                             ? { opacity: 0 }
                             : {
-                                left: customDir > 0 ? '-22%' : '100%',
-                                width: '22%',
+                                left: customDir > 0 ? offLeft : '100%',
+                                width: sideWidth,
                                 top: restingTop,
                                 height: restingHeight,
                                 opacity: 0,
@@ -348,11 +343,11 @@ export const AgendaSection: React.FC = () => {
                 })}
               </AnimatePresence>
 
-              {/* Desktop Bottom Pockets — tucked cleanly into the 54px space beneath the shorter side cards */}
+              {/* Desktop Bottom Pockets — tucked cleanly into the 52px space beneath the symmetrical side cards */}
               {mode === 'desktop' && (
                 <>
-                  {/* Bottom-Left Pocket (under Slot 0: 0%..21%) — Prev / Next / Play-Pause */}
-                  <div className="pointer-events-auto absolute bottom-0.5 left-0 z-20 flex w-[21%] items-center gap-2 pr-4">
+                  {/* Bottom-Left Pocket (under Left Card: 0%..28%) — Prev / Next / Play-Pause */}
+                  <div className="pointer-events-auto absolute bottom-2 left-0 z-20 flex w-[28%] items-center gap-2 pr-4">
                     <button
                       type="button"
                       onClick={() => handleStep('prev')}
@@ -383,11 +378,11 @@ export const AgendaSection: React.FC = () => {
                     </button>
                   </div>
 
-                  {/* Bottom-Right Pocket (under Slots 2 & 3: 56%..100%) — Clean Animated Progress Line */}
-                  <div className="pointer-events-auto absolute right-0 bottom-4 z-20 flex w-[44%] items-center justify-end pl-6">
+                  {/* Bottom-Right Pocket (under Right Card: 72%..100%) — Clean Animated Progress Line */}
+                  <div className="pointer-events-auto absolute right-0 bottom-5 z-20 flex w-[28%] items-center justify-end pl-6">
                     <div
                       aria-hidden="true"
-                      className="relative h-[2px] flex-1 max-w-[260px] overflow-hidden bg-[#DCE4EE]"
+                      className="relative h-[2px] flex-1 max-w-[240px] overflow-hidden bg-[#DCE4EE]"
                     >
                       <motion.div
                         className="absolute inset-y-0 left-0 bg-[#D49B00]"
