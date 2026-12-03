@@ -49,7 +49,7 @@ export const OrganizerSection: React.FC = () => {
               Organised by Trescon
             </h2>
             <p className="mt-3 text-[15.5px] leading-[1.68] text-[#C2D0E3]">
-              World AI Show: Mumbai 2027 is organised by Trescon, the team behind the world&apos;s longest-running AI summit series — convening 52,000+ C-level executives and 2,600+ speakers across 48+ global editions.
+              World AI Show draws on the legacy of the world&apos;s longest-running AI show series, having convened over 52,000 C-level executives and 2,600 speakers across 48 editions worldwide.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
