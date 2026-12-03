@@ -93,6 +93,17 @@ export const TestimonialsSection: React.FC = () => {
       className="relative overflow-hidden border-t border-[#D2EAFC] bg-[#EBF6FE] py-12 sm:py-14 lg:py-16"
     >
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
+        {/* Section Heading for Past Series Partners & Sponsors */}
+        <ScrollReveal y={24} className="mb-8 sm:mb-9 text-center">
+          <h2 className="type-h2 text-[#071224]">
+            Past Series{' '}
+            <span className="text-[#D49B00]">Partners &amp; Sponsors</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-[54ch] text-[15.5px] leading-relaxed text-[#3D4F69]">
+            Global enterprise technology leaders and public sector institutions
+          </p>
+        </ScrollReveal>
+
         {/* ================= PART 1: AUTO-SLIDING LOGO WALL OF PAST SERIES PARTNERS & SPONSORS ================= */}
         <ScrollReveal
           y={32}
@@ -104,16 +115,7 @@ export const TestimonialsSection: React.FC = () => {
             onMouseEnter={() => setIsLogoWallHovered(true)}
             onMouseLeave={() => setIsLogoWallHovered(false)}
           >
-            <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div>
-                <h2 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#071224]">
-                  Past Series Partners &amp; Sponsors
-                </h2>
-                <p className="mt-1 text-[13.5px] text-[#475569]">
-                  Global enterprise technology leaders and public sector institutions
-                </p>
-              </div>
-
+            <div className="mb-5 flex justify-center">
               <div
                 role="tablist"
                 aria-label="Past series sponsors and governments"
