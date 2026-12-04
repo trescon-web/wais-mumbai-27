@@ -101,9 +101,9 @@ export const HeroSection: React.FC = () => {
           style={{ y: videoY, scale: videoScale }}
           className="absolute inset-0 h-full w-full will-change-transform isolate"
         >
-          {/* Licensed unwatermarked fluid lines background video */}
+          {/* Licensed unwatermarked clean geometric fluid lines background video */}
           <video
-            key="wais-mumbai-hero-fluid"
+            key="wais-mumbai-hero-clean-fluid"
             ref={videoRef}
             autoPlay
             loop
@@ -112,7 +112,7 @@ export const HeroSection: React.FC = () => {
             preload="auto"
             className="hero-video-grade h-full w-full object-cover object-center"
           >
-            <source src={assetUrl('/videos/wais-mumbai-hero-fluid.mp4')} type="video/mp4" />
+            <source src={assetUrl('/videos/wais-mumbai-hero-clean-fluid.mp4')} type="video/mp4" />
             <source src={assetUrl('/videos/wais-mumbai-hero-ambient.mp4')} type="video/mp4" />
           </video>
           <div className="hero-brand-duotone absolute inset-0" />
