@@ -101,9 +101,9 @@ export const HeroSection: React.FC = () => {
           style={{ y: videoY, scale: videoScale }}
           className="absolute inset-0 h-full w-full will-change-transform isolate"
         >
-          {/* Temporary Envato watermarked preview for local evaluation — replace with licensed file before production */}
+          {/* Licensed unwatermarked fluid lines background video */}
           <video
-            key="wais-mumbai-hero-envato-preview-2"
+            key="wais-mumbai-hero-fluid"
             ref={videoRef}
             autoPlay
             loop
@@ -112,10 +112,7 @@ export const HeroSection: React.FC = () => {
             preload="auto"
             className="hero-video-grade h-full w-full object-cover object-center"
           >
-            <source
-              src="https://video-previews.elements.envatousercontent.com/4763b221-1521-4d15-b3b0-0dc55226edbe/watermarked_preview/watermarked_preview.mp4"
-              type="video/mp4"
-            />
+            <source src={assetUrl('/videos/wais-mumbai-hero-fluid.mp4')} type="video/mp4" />
             <source src={assetUrl('/videos/wais-mumbai-hero-ambient.mp4')} type="video/mp4" />
           </video>
           <div className="hero-brand-duotone absolute inset-0" />
